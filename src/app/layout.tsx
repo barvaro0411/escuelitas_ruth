@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Familjen_Grotesk, Nunito } from "next/font/google";
+import { Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import ScrollToTop from "@/components/ui/ScrollToTop";
-import SmoothScroll from "@/components/ui/SmoothScroll";
 import ScrollProgressBar from "@/components/ui/ScrollProgressBar";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import EnrollmentBar from "@/components/ui/EnrollmentBar";
@@ -27,10 +26,10 @@ const nunito = Nunito({
   display: "swap",
 });
 
-// Familjen Grotesk: gestos abiertos y una «a» de doble piso que da carácter
-// sin perder el registro institucional.
-const familjenGrotesk = Familjen_Grotesk({
-  variable: "--font-familjen",
+// Fredoka: redondeada, cálida y legible; conecta con el espíritu cercano del
+// logo de Escuelitas Ruth manteniendo orden y nitidez en titulares.
+const fredoka = Fredoka({
+  variable: "--font-fredoka",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   display: "swap",
@@ -118,7 +117,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${nunito.variable} ${familjenGrotesk.variable} antialiased`}
+        className={`${nunito.variable} ${fredoka.variable} antialiased`}
       >
         <JsonLd data={schoolJsonLd} />
         <a
@@ -128,7 +127,6 @@ export default function RootLayout({
           Saltar al contenido principal
         </a>
         <Toaster position="top-center" richColors />
-        <SmoothScroll />
         <ScrollProgressBar />
         <ScrollReveal />
         <Header />

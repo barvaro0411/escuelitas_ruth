@@ -198,3 +198,22 @@ export function getCampusById(id: CampusId) {
 export function getLevelById(id: LevelId) {
   return schoolLevels.find((level) => level.id === id);
 }
+
+/**
+ * Preguntas frecuentes de portada compartidas entre el HTML visible y el
+ * marcado JSON-LD para evitar divergencias editoriales o de SEO.
+ */
+export const homeFaqs = [
+  {
+    q: "¿Qué es el TEL?",
+    a: "Es una dificultad en el desarrollo del lenguaje que puede afectar la expresión, la comprensión o la construcción de frases en la etapa infantil.",
+  },
+  {
+    q: "¿Qué documentos necesito para matricular?",
+    a: "Principalmente el certificado de nacimiento para todo trámite. Si no cuentas con una evaluación fonoaudiológica previa, nosotros te orientamos y la realizamos en la escuela sin costo.",
+  },
+  {
+    q: "¿Cuál es el costo?",
+    a: "La escuela es 100% gratuita para las familias. No se cobra matrícula, mensualidad ni materiales de estudio, ya que cuenta con subvención estatal del MINEDUC.",
+  },
+] as const;

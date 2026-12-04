@@ -15,8 +15,10 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
   const counts = useMemo(
     () => ({
       all: images.length,
-      celebraciones: images.filter((img) => img.category === "Celebraciones").length,
-      vascongados: images.filter((img) => img.campusId === "vascongados").length,
+      celebraciones: images.filter((img) => img.category === "Celebraciones")
+        .length,
+      vascongados: images.filter((img) => img.campusId === "vascongados")
+        .length,
       gambino: images.filter((img) => img.campusId === "gambino").length,
     }),
     [images],
@@ -25,10 +27,18 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
   const filterTabs = useMemo(
     () =>
       [
-        { id: "all", label: "Todas las fotos", count: counts.all },
-        { id: "celebraciones", label: "🎉 Celebraciones y Vida Escolar", count: counts.celebraciones },
-        { id: "vascongados", label: "🏫 Sede Vascongados", count: counts.vascongados },
-        { id: "gambino", label: "🏫 Sede Gambino", count: counts.gambino },
+        { id: "all", label: "Todas", count: counts.all },
+        {
+          id: "celebraciones",
+          label: "Celebraciones y Vida Escolar",
+          count: counts.celebraciones,
+        },
+        {
+          id: "vascongados",
+          label: "Sede Vascongados",
+          count: counts.vascongados,
+        },
+        { id: "gambino", label: "Sede Gambino", count: counts.gambino },
       ].filter((tab) => tab.count > 0),
     [counts],
   );
@@ -46,7 +56,8 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
     return images;
   }, [activeFilter, images]);
 
-  const selected = selectedIndex === null ? null : filteredImages[selectedIndex];
+  const selected =
+    selectedIndex === null ? null : filteredImages[selectedIndex];
 
   const handleFilterChange = (filterId: string) => {
     setActiveFilter(filterId);
@@ -61,7 +72,9 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
   const showPrevious = useCallback(
     () =>
       setSelectedIndex((index) =>
-        index === null ? null : (index - 1 + filteredImages.length) % filteredImages.length,
+        index === null
+          ? null
+          : (index - 1 + filteredImages.length) % filteredImages.length,
       ),
     [filteredImages.length],
   );
@@ -81,7 +94,8 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
-      if (event.key === "ArrowLeft" && filteredImages.length > 1) showPrevious();
+      if (event.key === "ArrowLeft" && filteredImages.length > 1)
+        showPrevious();
       if (event.key === "ArrowRight" && filteredImages.length > 1) showNext();
       if (event.key === "Tab" && dialogRef.current) {
         const controls = [
@@ -109,12 +123,12 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
 
   if (images.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-primary/25 bg-surface-sunk p-8 text-center">
+      <div className="rounded-[1.75rem] border-2 border-dashed border-border bg-surface-sunk/60 p-8 text-center">
         <ImageIcon
           className="mx-auto h-8 w-8 text-primary"
           aria-hidden="true"
         />
-        <p className="mt-3 font-display text-xl font-extrabold text-ink">
+        <p className="mt-3 font-display text-xl font-bold text-ink">
           Galería preparada para nuevas fotografías
         </p>
         <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted">
@@ -127,10 +141,13 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
 
   return (
     <>
-      {/* Selector interactivo de categorías */}
       {filterTabs.length > 1 && (
-        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar fotografías por categoría o sede">
+        <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label="Filtrar fotografías por categoría o sede"
+          >
             {filterTabs.map((tab) => {
               const isActive = activeFilter === tab.id;
               return (
@@ -139,10 +156,10 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => handleFilterChange(tab.id)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold transition-all sm:text-sm cursor-pointer ${
                     isActive
-                      ? "bg-primary text-white shadow-sm ring-2 ring-primary/20"
-                      : "border border-border bg-surface text-ink hover:border-primary/40 hover:bg-surface-sunk"
+                      ? "bg-primary text-white shadow-[0_3px_0_#082f49]"
+                      : "border-2 border-border bg-surface text-ink hover:border-sky-bright hover:bg-surface-sunk"
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -150,7 +167,7 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
                     className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
                       isActive
                         ? "bg-white/20 text-white"
-                        : "bg-surface-sunk text-muted"
+                        : "bg-surface-sunk text-primary"
                     }`}
                   >
                     {tab.count}
@@ -159,7 +176,7 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
               );
             })}
           </div>
-          <p aria-live="polite" className="text-xs font-semibold text-muted">
+          <p aria-live="polite" className="text-xs font-bold text-muted">
             Mostrando {filteredImages.length}{" "}
             {filteredImages.length === 1 ? "fotografía" : "fotografías"}
           </p>
@@ -179,10 +196,10 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
               openerRef.current = event.currentTarget;
               setSelectedIndex(index);
             }}
-            className="group overflow-hidden rounded-2xl border border-border bg-surface text-left shadow-xs transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:border-primary/40 hover:shadow-md cursor-pointer"
+            className="bento-tile group overflow-hidden border-2 border-border bg-surface p-3 text-left cursor-pointer"
             aria-label={`Ampliar fotografía: ${image.title}`}
           >
-            <div className="relative aspect-[4/3] overflow-hidden bg-surface-sunk">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-surface-sunk">
               <Image
                 src={image.src}
                 alt={image.alt}
@@ -190,48 +207,37 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
               />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-primary-dark/55 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                aria-hidden="true"
-              />
               <span
-                className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg bg-primary-dark/85 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-xs backdrop-blur-xs transition-all duration-200 group-hover:bg-action group-hover:text-primary-dark"
+                className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-paper/95 px-3 py-1 text-[11px] font-extrabold text-ink shadow-sm transition-colors group-hover:bg-action"
                 aria-hidden="true"
               >
                 <Expand className="h-3 w-3" />
                 <span>Ampliar</span>
               </span>
             </div>
-            <div className="p-4">
-              <div className="flex items-center gap-2">
-                <span
-                  className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                    image.category === "Celebraciones"
-                      ? "bg-amber-100 text-amber-900 border border-amber-200"
-                      : image.campusId === "vascongados"
-                      ? "bg-blue-100 text-blue-900 border border-blue-200"
-                      : image.campusId === "gambino"
-                      ? "bg-emerald-100 text-emerald-900 border border-emerald-200"
-                      : "bg-surface-sunk text-primary border border-border"
-                  }`}
-                >
-                  {image.category === "Celebraciones"
-                    ? "Celebración"
-                    : image.campusId === "vascongados"
+            <div className="px-2 pb-1.5 pt-3.5">
+              <span
+                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                  image.category === "Celebraciones"
+                    ? "bg-surface-warm text-ink ring-1 ring-action-line"
+                    : "bg-surface-sunk text-primary"
+                }`}
+              >
+                {image.category === "Celebraciones"
+                  ? "Celebración"
+                  : image.campusId === "vascongados"
                     ? "Sede Vascongados"
                     : image.campusId === "gambino"
-                    ? "Sede Gambino"
-                    : image.category}
-                </span>
-              </div>
-              <p className="mt-2 font-display text-base font-extrabold text-ink sm:text-lg leading-snug">
+                      ? "Sede Gambino"
+                      : image.category}
+              </span>
+              <p className="mt-2 font-display text-base font-bold leading-snug text-ink sm:text-lg">
                 {image.title}
               </p>
             </div>
           </button>
         ))}
       </div>
-
 
       {selected && (
         <div
@@ -251,12 +257,12 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
               ref={closeButtonRef}
               type="button"
               onClick={close}
-              className="ml-auto mb-3 flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-surface text-primary-dark transition-colors hover:bg-action"
+              className="mb-3 ml-auto flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-surface text-primary-dark transition-colors hover:bg-action"
               aria-label="Cerrar galería"
             >
               <X className="h-6 w-6" aria-hidden="true" />
             </button>
-            <div className="relative min-h-0 flex-1 overflow-hidden rounded-2xl bg-black/25">
+            <div className="relative min-h-0 flex-1 overflow-hidden rounded-3xl bg-black/25">
               <Image
                 src={selected.src}
                 alt={selected.alt}
@@ -268,7 +274,7 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
             </div>
             <div className="mt-3 flex items-center justify-between gap-3 text-white">
               <div>
-                <p className="font-display text-lg font-extrabold">
+                <p className="font-display text-lg font-bold">
                   {selected.title}
                 </p>
                 <p className="text-xs font-semibold text-white/80 sm:text-sm">

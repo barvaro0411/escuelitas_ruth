@@ -1,41 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  /* ── Dirección visual: Celeste & Amarillo Escuelitas Ruth ───────────
-     Identidad institucional basada en los delantales y estructura física:
-     Celeste luminoso y confiable, Amarillo alegre de acción y neutros limpios. */
+  /* ── Dirección visual: Bento Cálido & Ilustrado · Escuelitas Ruth ─────
+     Fiel a los colores reales de la escuela y su logo:
+     Crema soleado, celeste cielo confiable y amarillo alegre táctil. */
 
-  /* Neutros */
-  --paper: #f8fafc; /* fondo de página limpio y fresco */
-  --surface: #ffffff; /* bloques sobre el fondo */
-  --surface-sunk: #e0f2fe; /* bloque celeste suave para destacar secciones */
-  --ink: #0f172a; /* texto principal de alto contraste */
-  --muted: #475569; /* texto secundario */
-  --border: #bae6fd; /* filetes celestes suaves */
+  /* Neutros cálidos y luminosos */
+  --paper: #fffdf7; /* fondo crema muy suave inspirado en el logo */
+  --surface: #ffffff; /* tarjetas Bento nítidas */
+  --surface-sunk: #eaf6ff; /* celeste aireado para bloques y secciones */
+  --surface-warm: #fef9dc; /* amarillo mantequilla suave para bloques cálidos */
+  --ink: #0f2942; /* tinta azul marino cálida de alto contraste */
+  --muted: #466079; /* texto secundario legible (WCAG AA sobre blanco/crema) */
+  --border: #cbe6f9; /* bordes celeste cielo suaves */
 
-  /* Celeste & Azul institucional (Delantales y estructura) */
-  --primary: #0369a1; /* Azul celeste institucional con contraste accesible WCAG AA */
-  --primary-dark: #075985; /* Azul celeste profundo para encabezados y alto contraste */
+  /* Celeste & Azul institucional (Delantales, muros y logo) */
+  --primary: #0369a1; /* Azul celeste institucional WCAG AA */
+  --primary-dark: #0c4a6e; /* Azul marino profundo y cálido */
+  --sky-bright: #38bdf8; /* Celeste alegre para acentos y marcos */
 
-  /* Acento institucional con contraste accesible WCAG AA */
+  /* Acento institucional */
   --accent: #0369a1;
 
-  /* Amarillo de marca: Acción, calidez y alegría */
-  --action: #facc15; /* Amarillo escolar alegre */
-  --action-hover: #eab308; /* Amarillo dorado al interactuar */
-  --action-ink: #0f172a; /* Texto oscuro para legibilidad total */
-  --accent-on-dark: #fde047; /* Amarillo luminoso sobre fondos celestes/oscuros */
-  /* Amarillos de superficie: reservados para la franja de matrícula, el único
-     bloque cálido del sitio. Si algo es amarillo, es matrícula. */
-  --action-tint: #fffdf2; /* crema muy claro, borde superior de la franja */
-  --action-soft: #fef3c7; /* ámbar suave, base de la franja */
-  --action-line: #fcd34d; /* filete ámbar para separar la franja del resto */
+  /* Amarillo escolar de marca: Acción, sol y alegría */
+  --action: #facc15; /* Amarillo sol vibrante */
+  --action-hover: #f5b800; /* Amarillo cálido al interactuar */
+  --action-ink: #0f2942; /* Texto oscuro de máximo contraste */
+  --accent-on-dark: #fde047; /* Amarillo luminoso sobre fondos oscuros */
+  --action-tint: #fffceb; /* crema soleado */
+  --action-soft: #fef3c7; /* ámbar mantequilla */
+  --action-line: #fcd34d; /* filete dorado suave */
 
   /* Semántico */
   --danger: #b91c1c;
 
-  --font-familjen: "Familjen Grotesk", sans-serif;
-  --font-nunito: "Nunito", sans-serif;
+  --font-fredoka: "Fredoka", "Nunito", ui-rounded, sans-serif;
+  --font-nunito: "Nunito", ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme inline {
@@ -43,12 +43,14 @@
   --color-background: var(--paper);
   --color-surface: var(--surface);
   --color-surface-sunk: var(--surface-sunk);
+  --color-surface-warm: var(--surface-warm);
   --color-ink: var(--ink);
   --color-foreground: var(--ink);
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
+  --color-sky-bright: var(--sky-bright);
   --color-accent: var(--accent);
   --color-action: var(--action);
   --color-action-hover: var(--action-hover);
@@ -59,37 +61,15 @@
   --color-action-line: var(--action-line);
   --color-danger: var(--danger);
   --font-sans: var(--font-nunito);
-  --font-display: var(--font-familjen);
+  --font-display: var(--font-fredoka);
 }
 
-/* ===== Base & Smooth Scroll Experience (Lenis & Custom Scrollbar) ===== */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
-}
-
+/* ===== Base & Custom Scrollbar ===== */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
 }
 
-/* Barra de scroll moderna y suave */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -100,19 +80,19 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #93c5fd; /* Celeste suave */
+  background: #7dd3fc;
   border-radius: 9999px;
   border: 2px solid var(--paper);
-  transition: background-color 0.25s ease, transform 0.2s ease;
+  transition: background-color 0.25s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary); /* Celeste vivo al interactuar */
+  background: var(--primary);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #93c5fd var(--paper);
+  scrollbar-color: #7dd3fc var(--paper);
 }
 
 body {
@@ -134,18 +114,12 @@ html[data-fiestas-patrias="true"] .fiestas-only {
 }
 
 html[data-fiestas-patrias="true"] .fiestas-hero {
-  padding-top: 11rem;
+  padding-top: 9.5rem;
 }
 
 @media (min-width: 640px) {
   html[data-fiestas-patrias="true"] .fiestas-hero {
-    padding-top: 12rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  html[data-fiestas-patrias="true"] .fiestas-hero {
-    min-height: 900px;
+    padding-top: 10.5rem;
   }
 }
 
@@ -161,56 +135,179 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-familjen), "Familjen Grotesk", sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.018em;
+  font-family: var(--font-fredoka), "Fredoka", "Nunito", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
-/* ===== Animaciones personalizadas & Scroll Reveal =====
+/* ===== Destacador cálido tipo marcador escolar ===== */
+.marker-yellow {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  padding-inline: 0.22em;
+}
 
-   Un único observador (`ScrollReveal`) marca `is-revealed`. El estado inicial
-   se aplica solo bajo `html.js`: sin JavaScript el contenido se ve completo y
-   nunca queda una sección invisible.
+.marker-yellow::before {
+  content: "";
+  position: absolute;
+  inset: 0.12em -0.04em 0.04em;
+  z-index: -1;
+  border-radius: 0.35em 0.5em 0.3em 0.45em;
+  background: #fef08a;
+  transform: rotate(-0.8deg);
+}
 
-   - `data-reveal`            un elemento entra por sí solo.
-   - `data-reveal="left|right|zoom"` cambia la dirección; `left` y `right`
-                              solo desde `lg`, con las columnas lado a lado.
-   - `data-reveal-group`      la rejilla entra escalonada; se observa el
-                              contenedor y los hijos heredan el retardo. */
+/* ===== Superficie Bento cálida ===== */
+.bento-tile {
+  border-radius: 1.75rem;
+  transition:
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease;
+}
+
+.bento-tile:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 18px 34px -14px rgba(12, 74, 110, 0.14),
+    0 4px 10px -4px rgba(15, 41, 66, 0.05);
+}
+
+.bento-frame-sky {
+  box-shadow: 0 8px 0 #bae6fd;
+}
+
+.bento-frame-yellow {
+  box-shadow: 0 8px 0 #fde047;
+}
+
+/* ===== Botones táctiles (reemplazan el brillo SaaS genérico) ===== */
+.btn-action-glow {
+  position: relative;
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.18s ease;
+  box-shadow: 0 4px 0 #ca8a04;
+}
+
+.btn-action-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #ca8a04;
+}
+
+.btn-action-glow:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #ca8a04;
+}
+
+.btn-primary-glow {
+  position: relative;
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.18s ease;
+  box-shadow: 0 4px 0 #082f49;
+}
+
+.btn-primary-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #082f49;
+}
+
+.btn-primary-glow:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #082f49;
+}
+
+.btn-soft-tactile {
+  transition:
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+  box-shadow: 0 3px 0 #bae6fd;
+}
+
+.btn-soft-tactile:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 5px 0 #7dd3fc;
+}
+
+.btn-soft-tactile:active {
+  transform: translateY(1.5px);
+  box-shadow: 0 1px 0 #bae6fd;
+}
+
+.btn-instagram {
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-instagram:hover {
+  transform: translateY(-2px);
+  border-color: rgba(236, 72, 153, 0.55);
+  background-image: linear-gradient(
+    135deg,
+    rgba(131, 58, 180, 0.94),
+    rgba(253, 29, 29, 0.94),
+    rgba(252, 176, 69, 0.94)
+  );
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px -4px rgba(225, 48, 108, 0.4);
+}
+
+.btn-instagram:hover svg {
+  color: #ffffff !important;
+}
+
+.card-interactive {
+  transition:
+    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-4px);
+  border-color: #7dd3fc;
+  box-shadow:
+    0 18px 34px -14px rgba(12, 74, 110, 0.14),
+    0 4px 10px -4px rgba(15, 41, 66, 0.05);
+}
+
+/* ===== Animaciones personalizadas & Scroll Reveal ===== */
 .js [data-reveal],
 .js [data-reveal-group] > * {
   opacity: 0;
-  transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 26px), 0)
+  transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 22px), 0)
     scale(var(--reveal-scale, 1));
   transition:
-    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
 
-/* Las entradas laterales esperan a `lg`, donde las rejillas pasan a dos
-   columnas. En una sola columna el bloque ocupa todo el ancho y los 30 px lo
-   sacaban de la pantalla: la portada medía 405 px en un celular de 390 y el
-   navegador la alejaba para que cupiera. Por debajo entran como las demás.
-   Se usa la variante de Tailwind y no 1024px porque `lg` está en rem: con la
-   letra del navegador agrandada, el cambio de columnas llega más tarde. */
 .js [data-reveal="left"] {
   @variant lg {
-    --reveal-x: -30px;
+    --reveal-x: -24px;
     --reveal-y: 0;
   }
 }
 
 .js [data-reveal="right"] {
   @variant lg {
-    --reveal-x: 30px;
+    --reveal-x: 24px;
     --reveal-y: 0;
   }
 }
 
 .js [data-reveal="zoom"] {
-  --reveal-y: 16px;
-  --reveal-scale: 0.96;
+  --reveal-y: 14px;
+  --reveal-scale: 0.97;
 }
 
 .js [data-reveal].is-revealed,
@@ -220,27 +317,26 @@ h6 {
   will-change: auto;
 }
 
-/* Escalonado de rejillas: cada tarjeta entra 90 ms después de la anterior. */
 .js [data-reveal-group] > *:nth-child(2) {
-  --reveal-delay: 90ms;
+  --reveal-delay: 80ms;
 }
 .js [data-reveal-group] > *:nth-child(3) {
-  --reveal-delay: 180ms;
+  --reveal-delay: 160ms;
 }
 .js [data-reveal-group] > *:nth-child(4) {
-  --reveal-delay: 270ms;
+  --reveal-delay: 240ms;
 }
 .js [data-reveal-group] > *:nth-child(5) {
-  --reveal-delay: 360ms;
+  --reveal-delay: 320ms;
 }
 .js [data-reveal-group] > *:nth-child(n + 6) {
-  --reveal-delay: 420ms;
+  --reveal-delay: 380ms;
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -249,7 +345,7 @@ h6 {
 }
 
 .animate-fade-up {
-  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-delay-100 {
@@ -265,6 +361,7 @@ h6 {
   animation-delay: 400ms;
 }
 
+/* ===== Decoración estacional Fiestas Patrias ===== */
 @keyframes fiestas-bunting-wave {
   0%,
   100% {
@@ -308,7 +405,6 @@ h6 {
   transform-origin: 20% 80%;
 }
 
-/* Caída estacional breve: termina invisible y no vuelve a ejecutarse. */
 @keyframes fiestas-gentle-fall {
   0% {
     opacity: 0;
@@ -372,6 +468,42 @@ h6 {
   }
 }
 
+/* ===== Patrones suaves de fondo ===== */
+.dot-pattern {
+  background-image: radial-gradient(
+    rgba(3, 105, 161, 0.12) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 24px 24px;
+}
+
+.dot-pattern-amber {
+  background-image: radial-gradient(
+    rgba(202, 138, 4, 0.15) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 22px 22px;
+}
+
+.matricula-band {
+  background: linear-gradient(
+    180deg,
+    var(--action-tint) 0%,
+    var(--action-soft) 100%
+  );
+}
+
+/* Espacio inferior para barra móvil fija */
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  body {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+}
+
 @media (prefers-reduced-motion: reduce), (update: slow) {
   .fiestas-falling-decorations {
     display: none;
@@ -392,277 +524,19 @@ h6 {
     transition-duration: 0.01ms !important;
   }
 
-  .animate-fade-up {
-    animation: none;
-  }
-
+  .animate-fade-up,
   .fiestas-bunting-flag,
   .fiestas-kite,
   .fiestas-handkerchief {
-    animation: none;
+    animation: none !important;
   }
-}
 
-/* ===== Pattern background utilities ===== */
-.dot-pattern {
-  background-image: radial-gradient(
-    rgba(2, 132, 199, 0.15) 1px,
-    transparent 1px
-  );
-  background-size: 24px 24px;
-}
-
-/* ===== UI Micro-interactions & Tactile Buttons ===== */
-.btn-action-glow {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow:
-    0 4px 14px -2px rgba(250, 204, 21, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-
-.btn-action-glow::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -60%;
-  width: 40%;
-  height: 200%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.55),
-    transparent
-  );
-  transform: rotate(25deg);
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
-}
-
-.btn-action-glow:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 10px 24px -3px rgba(250, 204, 21, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
-}
-
-.btn-action-glow:hover::after {
-  transform: translateX(380%) rotate(25deg);
-}
-
-.btn-action-glow:active {
-  transform: translateY(0) scale(0.98);
-  box-shadow: 0 2px 8px -1px rgba(250, 204, 21, 0.35);
-}
-
-.btn-primary-glow {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow:
-    0 4px 14px -2px rgba(3, 105, 161, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.btn-primary-glow:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px -3px rgba(3, 105, 161, 0.45);
-}
-
-.btn-primary-glow:active {
-  transform: translateY(0) scale(0.98);
-  box-shadow: 0 2px 8px -1px rgba(3, 105, 161, 0.25);
-}
-
-.btn-instagram {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-instagram:hover {
-  transform: translateY(-2px) scale(1.03);
-  border-color: rgba(236, 72, 153, 0.6);
-  background-image: linear-gradient(
-    135deg,
-    rgba(131, 58, 180, 0.92),
-    rgba(253, 29, 29, 0.92),
-    rgba(252, 176, 69, 0.92)
-  );
-  color: #ffffff !important;
-  box-shadow: 0 8px 20px -4px rgba(225, 48, 108, 0.45);
-}
-
-.btn-instagram:hover svg {
-  color: #ffffff !important;
-}
-
-.card-interactive {
-  transition:
-    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.22s ease;
-}
-
-.card-interactive:hover {
-  transform: translateY(-5px);
-  border-color: rgba(3, 105, 161, 0.38);
-  box-shadow:
-    0 16px 32px -6px rgba(3, 105, 161, 0.15),
-    0 4px 12px -2px rgba(15, 23, 42, 0.06);
-}
-
-@keyframes voice-draw {
-  0% {
-    stroke-dashoffset: 1;
-    opacity: 0.3;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-
-.voice-contour-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: voice-draw 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-}
-
-@keyframes radar-pulse {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.8;
-  }
-  50% {
-    transform: scale(1.35);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.35);
-    opacity: 0;
-  }
-}
-
-.animate-radar-pulse {
-  animation: radar-pulse 3s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
   .btn-action-glow:hover,
   .btn-primary-glow:hover,
+  .btn-soft-tactile:hover,
   .btn-instagram:hover,
-  .card-interactive:hover {
+  .card-interactive:hover,
+  .bento-tile:hover {
     transform: none !important;
   }
-
-  .btn-action-glow::after {
-    display: none !important;
-  }
-
-  .animate-radar-pulse,
-  .voice-contour-draw {
-    animation: none !important;
-  }
-}
-
-
-/* ===== Franja de matrícula =====
-   Es el único bloque cálido de todo el sitio: si algo es amarillo, es
-   matrícula. El resto de la página se mantiene en celestes y blancos para que
-   esta franja destaque sola, sin subir el ruido general. */
-.matricula-band {
-  background: radial-gradient(
-    118% 78% at 50% -12%,
-    #ffffff 0%,
-    var(--action-tint) 32%,
-    var(--action-soft) 100%
-  );
-}
-
-.dot-pattern-amber {
-  background-image: radial-gradient(
-    rgba(180, 83, 9, 0.16) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
-}
-
-/* ===== Señal de scroll del hero =====
-   Indica que la página continúa: en móvil el hero ocupa toda la pantalla y
-   nada sugería que debajo estaban las sedes y la matrícula. */
-@keyframes scroll-cue {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.55;
-  }
-  50% {
-    transform: translateY(7px);
-    opacity: 1;
-  }
-}
-
-.animate-scroll-cue {
-  animation: scroll-cue 2.1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* ===== Parallax del hero =====
-   Animación ligada al scroll, sin JavaScript ni listeners. Los navegadores que
-   no implementan `animation-timeline` simplemente muestran la foto fija. */
-@keyframes hero-parallax {
-  from {
-    transform: translate3d(0, -3.5%, 0) scale(1.1);
-  }
-  to {
-    transform: translate3d(0, 6.5%, 0) scale(1.1);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-parallax {
-      animation: hero-parallax linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-      will-change: transform;
-    }
-  }
-}
-
-/* La barra fija de matrícula no debe tapar el final del pie de página ni el
-   objetivo de un enlace interno o de un salto con teclado. */
-@media (max-width: 1023px) {
-  html {
-    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
-  }
-
-  body {
-    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-scroll-cue {
-    animation: none !important;
-  }
-
-  .hero-parallax {
-    animation: none !important;
-  }
-}
-
-/* ===== Legibilidad del hero sobre fotografía =====
-   El velo azul del hero se redujo para que la fotografía del equipo con los
-   niños sea visible: es la prueba emocional que la familia necesita ver antes
-   de leer nada. Con menos velo, el texto queda parcialmente sobre zonas claras
-   de la imagen, así que la sombra sostiene el contraste sin volver a taparla.
-   Se usa sombra y no un bloque opaco para no reintroducir el problema. */
-.drop-shadow-hero {
-  text-shadow:
-    0 2px 12px rgb(7 89 133 / 0.55),
-    0 1px 3px rgb(7 89 133 / 0.4);
-}
-
-.drop-shadow-hero-soft {
-  text-shadow: 0 1px 8px rgb(7 89 133 / 0.5);
 }

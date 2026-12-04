@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import AgeCalculator from "@/components/sections/AgeCalculator";
 import SedesSelector from "@/components/sections/SedesSelector";
+import CTASection from "@/components/sections/CTASection";
 import ResponseNote from "@/components/ui/ResponseNote";
 import JsonLd from "@/components/seo/JsonLd";
 import {
@@ -77,6 +78,64 @@ const faqsConchali = [
   },
 ];
 
+const guarantees = [
+  {
+    icon: WalletCards,
+    title: "$0 Costo Total",
+    body: "Escuela particular subvencionada 100% gratuita por el Estado. No cobramos matrícula, mensualidades ni cuotas de centro de padres.",
+    foot: "Gratuidad Oficial MINEDUC",
+    tone: "border-action-line bg-surface-warm shadow-[0_6px_0_#fde047]",
+    iconTone: "bg-action text-action-ink shadow-[0_3px_0_#ca8a04]",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Evaluación TEL Gratuita",
+    body: "¿No tienes diagnóstico? Nuestras fonoaudiólogas evalúan a tu hijo en la escuela sin costo alguno para orientar si requiere apoyo.",
+    foot: "Sin necesidad de informe previo",
+    tone: "border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]",
+    iconTone: "bg-primary text-white shadow-[0_3px_0_#082f49]",
+  },
+  {
+    icon: PackageCheck,
+    title: "Materiales Incluidos",
+    body: "Todos los útiles, cuadernos y materiales pedagógicos son entregados directamente en la sala de clases. Sin listas costosas.",
+    foot: "Alivio al presupuesto familiar",
+    tone: "border-border bg-surface shadow-[0_6px_0_#cbe6f9]",
+    iconTone: "bg-surface-sunk text-primary ring-2 ring-border",
+  },
+  {
+    icon: Users,
+    title: "Grupos Reducidos",
+    body: "Atención cercana de Educadora Diferencial y sesiones continuas con Fonoaudióloga para avanzar con seguridad y cariño.",
+    foot: "Mayor avance y cuidado",
+    tone: "border-action-line/80 bg-surface shadow-[0_6px_0_#fde047]",
+    iconTone: "bg-surface-warm text-ink ring-2 ring-action-line",
+  },
+];
+
+const admissionSteps = [
+  {
+    step: "1",
+    title: "Contáctanos por WhatsApp o Teléfono",
+    body: "Nos indicas la fecha de nacimiento de tu hijo(a), tu jornada de preferencia (mañana o tarde) y la sede que te queda más cómoda.",
+  },
+  {
+    step: "2",
+    title: "Agendamos la Evaluación Fonoaudiológica Gratuita",
+    body: "Vienes a la escuela junto a tu hijo(a). Una fonoaudióloga especializada realizará una sesión lúdica y cercana sin costo.",
+  },
+  {
+    step: "3",
+    title: "Entrega de Resultados y Orientación",
+    body: "Te explicamos con total claridad el diagnóstico y cómo la escuela ayudará a su desarrollo comunicativo, social y pedagógico.",
+  },
+  {
+    step: "4",
+    title: "Matrícula Oficial y Bienvenida",
+    body: "Se formaliza la ficha de ingreso ($0 costo) con los documentos básicos y tu hijo queda listo para iniciar el año escolar 2027.",
+  },
+];
+
 export default function MatriculasConchaliPage() {
   const breadcrumbsJsonLd = buildBreadcrumbsJsonLd([
     { name: "Inicio", url: "/" },
@@ -88,78 +147,66 @@ export default function MatriculasConchaliPage() {
       <JsonLd data={breadcrumbsJsonLd} />
 
       <div className="overflow-hidden bg-paper">
-        {/* ── HERO SECTION HUMANO & OFICIAL ── */}
         <PageHero
-          variant="light"
           ctaZone="hero-conchali"
           eyebrow="Reconocido por MINEDUC · RBD 10375-6 y 26106-8"
           eyebrowIcon={ShieldCheck}
           title={
             <>
-              Educación y Fonoaudiología{" "}
-              <span className="text-primary underline decoration-action decoration-4 underline-offset-4">
-                100% Gratuita
-              </span>{" "}
-              en Conchalí
+              Matrículas 2027{" "}
+              <span className="marker-yellow text-ink">100% Gratuitas</span> en
+              Conchalí
             </>
           }
           lead={
             <>
               Especialistas en niños y niñas de{" "}
-              <strong>3 a 5 años 11 meses</strong> con dificultades del lenguaje
-              (TEL). Te orientamos y realizamos la{" "}
-              <strong>evaluación fonoaudiológica sin costo</strong> en nuestras
-              escuelas.
+              <strong className="text-ink">3 a 5 años 11 meses</strong> con
+              dificultades del lenguaje (TEL). Realizamos la{" "}
+              <strong className="text-ink">
+                evaluación fonoaudiológica sin costo
+              </strong>{" "}
+              en nuestras escuelas.
             </>
           }
           aside={
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-4 border-white bg-surface">
+            <div className="flex h-full flex-col gap-3.5">
+              <figure className="relative flex-1 min-h-60 overflow-hidden rounded-[2rem] border-2 border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]">
                 <Image
-                  src="/hero-children.jpg"
-                  alt="Niños aprendiendo felices en Escuela de Lenguaje Ruth Conchalí"
+                  src="/dia-del-profesor-vascongados-1.jpg"
+                  alt="Educadoras y párvulos en Escuela de Lenguaje Ruth en Conchalí"
                   fill
-                  sizes="(min-width: 1024px) 40vw, 90vw"
-                  className="object-cover"
+                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  className="object-cover object-[center_35%]"
                   priority
                 />
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-primary-dark/95 from-15% via-primary-dark/70 via-40% to-transparent"
-                  aria-hidden="true"
-                />
+                <figcaption className="absolute bottom-3 left-3 rounded-full bg-paper/95 px-3 py-1 text-xs font-extrabold text-ink shadow-xs">
+                  Ambiente cálido y cercano · Conchalí
+                </figcaption>
+              </figure>
 
-                <div className="absolute inset-x-4 bottom-4 text-white">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-accent-on-dark">
-                    Ambiente cálido y seguro
-                  </p>
-                  <p className="text-sm font-extrabold leading-snug sm:text-base">
-                    Salas acondicionadas y apoyo fonoaudiológico continuo
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-4 flex items-center gap-3 rounded-2xl border border-border bg-surface p-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <div className="flex items-center gap-3.5 rounded-[1.5rem] border-2 border-action-line bg-surface-warm p-4 shadow-[0_4px_0_#fde047]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-action text-action-ink shadow-[0_2px_0_#ca8a04]">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="text-xs">
-                  <p className="font-extrabold text-ink">
-                    2 Sedes en Conchalí:
+                  <p className="font-display text-sm font-bold text-ink">
+                    2 Sedes en Conchalí
                   </p>
-                  <p className="text-muted">
-                    Sede Vascongados 4314 · Sede Gral. Gambino 4613
+                  <p className="font-semibold text-muted">
+                    Vascongados 4314 · Gral. Gambino 4613
                   </p>
                 </div>
               </div>
             </div>
           }
         >
-          <div className="mb-8 grid grid-cols-1 gap-2.5 text-xs font-semibold text-muted sm:grid-cols-2 sm:text-sm">
+          <div className="mb-6 grid grid-cols-1 gap-2 text-xs font-bold text-ink/85 sm:grid-cols-2 sm:text-sm">
             {[
               "Sin cobro de matrícula ni mensualidades",
               "Útiles y materiales escolares incluidos",
               "Fonoaudiólogas y Educadoras Especialistas",
-              "2 Sedes céntricas en Conchalí",
+              "Jornadas de Mañana y Tarde",
             ].map((punto) => (
               <div key={punto} className="flex items-center gap-2">
                 <CheckCircle2
@@ -171,347 +218,192 @@ export default function MatriculasConchaliPage() {
             ))}
           </div>
 
-          <div className="space-y-3">
+          <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
             <a
               href={mainWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-xl bg-action px-7 py-4 text-center text-base font-extrabold text-primary-dark transition-all hover:bg-action-hover btn-action-glow sm:w-auto"
+              className="btn-action-glow group inline-flex min-h-13 items-center justify-center gap-2.5 rounded-2xl bg-action px-6 py-3.5 text-center text-base font-extrabold text-action-ink hover:bg-action-hover cursor-pointer"
             >
-              <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-600 animate-radar-pulse" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-600" />
-              </span>
-              <MessageCircle className="h-6 w-6 shrink-0 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
+              <MessageCircle
+                className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                aria-hidden="true"
+              />
               <span>Consultar disponibilidad por WhatsApp</span>
             </a>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold text-muted">
-              <span className="flex items-center gap-1.5">
-                <span
-                  className="h-2 w-2 rounded-full bg-primary"
-                  aria-hidden="true"
-                />
-                Atención directa para familias
-              </span>
-              <span aria-hidden="true">·</span>
-              <a
-                href={siteConfig.contact.phone.href}
-                className="inline-flex items-center gap-1 font-extrabold text-primary hover:underline"
-              >
-                <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
-                Llamar al {siteConfig.contact.phone.label}
-              </a>
-            </div>
-
-            <ResponseNote tone="light" />
+            <a
+              href={siteConfig.contact.phone.href}
+              className="btn-soft-tactile inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface-sunk/65 px-5 py-3.5 text-sm font-extrabold text-primary hover:border-sky-bright"
+            >
+              <PhoneCall className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{siteConfig.contact.phone.label}</span>
+            </a>
           </div>
+
+          <ResponseNote tone="light" />
         </PageHero>
 
-        {/* ── PILARES DE CONFIANZA: GARANTÍAS PARA LA FAMILIA ── */}
-        <section
-          data-reveal
-          className="py-16 sm:py-20 bg-surface border-b border-border"
-        >
+        {/* Garantías Bento */}
+        <section data-reveal className="bg-paper py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider mb-3">
+            <div className="mb-9 max-w-2xl">
+              <span className="inline-flex rounded-full border border-border bg-surface-sunk px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
                 ¿Por qué elegir Escuela Ruth?
               </span>
-              <h2 className="font-extrabold text-ink font-display tracking-tight text-3xl sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
                 Lo que toda familia necesita saber antes de postular
               </h2>
             </div>
 
             <div
               data-reveal-group
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+              className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4"
             >
-              {/* Garantía 1 */}
-              <div className="rounded-2xl border border-primary/25 bg-surface-sunk p-6 flex flex-col justify-between card-interactive">
-                <div>
-                  <div className="h-12 w-12 rounded-2xl bg-primary text-white flex items-center justify-center mb-4">
-                    <WalletCards className="h-6 w-6" />
-                  </div>
-                  <h3 className="font-extrabold text-ink font-display mb-2 text-base">
-                    $0 Costo Total
-                  </h3>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                    Escuela particular subvencionada 100% gratuita por el
-                    Estado. No cobramos matrícula, mensualidades ni cuotas de
-                    centro de padres.
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-primary/60 text-[11px] font-extrabold text-primary">
-                  ✓ Gratuidad Oficial MINEDUC
-                </div>
-              </div>
-
-              {/* Garantía 2 */}
-              <div className="rounded-2xl border-2 border-primary/10 bg-surface-sunk p-6 flex flex-col justify-between card-interactive">
-                <div>
-                  <div className="h-12 w-12 rounded-2xl bg-primary text-white flex items-center justify-center mb-4">
-                    <ClipboardCheck className="h-6 w-6" />
-                  </div>
-                  <h3 className="font-extrabold text-ink font-display mb-2 text-base">
-                    Evaluación TEL Gratuita
-                  </h3>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                    ¿No tienes diagnóstico? Nuestras fonoaudiólogas evalúan a tu
-                    hijo en la escuela sin costo alguno para determinar si
-                    requiere apoyo.
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-border/80 text-[11px] font-extrabold text-primary">
-                  ✓ Sin necesidad de informe previo
-                </div>
-              </div>
-
-              {/* Garantía 3 */}
-              <div className="rounded-2xl border-2 border-primary/10 bg-surface-sunk p-6 flex flex-col justify-between card-interactive">
-                <div>
-                  <div className="h-12 w-12 rounded-2xl bg-accent text-white flex items-center justify-center mb-4">
-                    <PackageCheck className="h-6 w-6" />
-                  </div>
-                  <h3 className="font-extrabold text-ink font-display mb-2 text-base">
-                    Materiales Incluidos
-                  </h3>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                    Todos los útiles, cuadernos y materiales pedagógicos son
-                    entregados directamente en la sala de clases. Sin listas
-                    costosas.
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-border/80 text-[11px] font-extrabold text-accent">
-                  ✓ Alivio al presupuesto familiar
-                </div>
-              </div>
-
-              {/* Garantía 4 */}
-              <div className="rounded-2xl border-2 border-primary/10 bg-surface-sunk p-6 flex flex-col justify-between card-interactive">
-                <div>
-                  <div className="h-12 w-12 rounded-2xl bg-primary-dark text-white flex items-center justify-center mb-4">
-                    <Users className="h-6 w-6" />
-                  </div>
-                  <h3 className="font-extrabold text-ink font-display mb-2 text-base">
-                    Grupos Reducidos
-                  </h3>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                    Máximo 15 niños por sala con atención personalizada de una
-                    Educadora Diferencial y sesiones continuas con
-                    Fonoaudióloga.
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-border/80 text-[11px] font-extrabold text-primary-dark">
-                  ✓ Mayor avance y cuidado
-                </div>
-              </div>
+              {guarantees.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <article
+                    key={item.title}
+                    className={`bento-tile flex flex-col justify-between border-2 p-6 ${item.tone}`}
+                  >
+                    <div>
+                      <div
+                        className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${item.iconTone}`}
+                      >
+                        <Icon className="h-6 w-6" aria-hidden="true" />
+                      </div>
+                      <h3 className="font-display text-xl font-bold text-ink">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">
+                        {item.body}
+                      </p>
+                    </div>
+                    <p className="mt-4 border-t border-border/60 pt-3 text-xs font-extrabold text-primary">
+                      ✓ {item.foot}
+                    </p>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* ── CALCULADORA DE NIVEL (MICROINTERACCIÓN) ── */}
         <AgeCalculator />
 
-        {/* ── PROCESO TRANSPARENTE "PASO A PASO" ── */}
+        {/* Proceso Paso a Paso en contenedor Bento */}
         <section
           data-cta="pasos-conchali"
           data-reveal
-          className="py-16 sm:py-24 bg-surface border-b border-border"
+          className="bg-paper py-12 sm:py-16"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-              <div className="lg:col-span-5">
-                <span className="inline-block px-3.5 py-1 rounded-full bg-surface-sunk text-primary-dark text-xs font-semibold uppercase tracking-wider mb-3">
-                  Proceso de Admisión 2027
-                </span>
-                <h2 className="font-extrabold text-ink font-display tracking-tight leading-tight mb-4 text-3xl sm:text-4xl">
-                  Postular es simple y te acompañamos en cada etapa
-                </h2>
-                <p className="text-sm sm:text-base text-muted leading-relaxed mb-6">
-                  Sabemos que el proceso escolar puede generar dudas. Te
-                  explicamos los 4 pasos claros para asegurar la vacante de tu
-                  hijo(a) sin trámites innecesarios.
-                </p>
-
-                <div className="p-4 rounded-2xl bg-surface-sunk border border-border/80 mb-6">
-                  <p className="text-xs text-muted leading-relaxed">
-                    💡 <strong>Importante:</strong> Los cupos por nivel (Medio
-                    Mayor, Pre-Kínder y Kínder) son limitados por normativa del
-                    MINEDUC para garantizar grupos pequeños.
+            <div className="matricula-band rounded-[2.25rem] border-2 border-action-line p-6 sm:p-9 lg:p-11">
+              <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+                <div className="lg:col-span-5">
+                  <span className="inline-flex rounded-full bg-primary-dark px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-accent-on-dark">
+                    Proceso de Admisión 2027
+                  </span>
+                  <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
+                    Postular es simple y te acompañamos en cada etapa
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-ink/80 sm:text-base">
+                    Te explicamos los 4 pasos claros para revisar cupo, evaluar
+                    sin costo y matricular sin trámites innecesarios.
                   </p>
-                </div>
 
-                <a
-                  href={mainWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-primary text-white font-extrabold text-sm sm:text-base hover:bg-primary-dark transition-all btn-primary-glow"
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  <span>Consultar disponibilidad por WhatsApp</span>
-                </a>
-              </div>
-
-              <div className="lg:col-span-7">
-                <div data-reveal-group className="space-y-4">
-                  {/* Paso 1 */}
-                  <div className="p-5 sm:p-6 rounded-2xl border border-border bg-surface flex items-start gap-4 card-interactive">
-                    <div className="h-10 w-10 rounded-xl bg-primary text-white flex items-center justify-center font-extrabold text-base shrink-0">
-                      1
-                    </div>
-                    <div>
-                      <h3 className="font-extrabold text-ink font-display mb-1 text-base">
-                        Contáctanos por WhatsApp o Teléfono
-                      </h3>
-                      <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                        Nos indicas la fecha de nacimiento de tu hijo(a), tu
-                        jornada de preferencia (mañana o tarde) y la sede que te
-                        queda más cómoda.
-                      </p>
-                    </div>
+                  <div className="mt-5 rounded-2xl border-2 border-action-line bg-surface p-4">
+                    <p className="text-xs font-semibold leading-relaxed text-muted">
+                      <strong className="text-ink">Importante:</strong> Los
+                      cupos por nivel (Medio Mayor, Pre-Kínder y Kínder) son
+                      limitados por normativa del MINEDUC para garantizar grupos
+                      pequeños.
+                    </p>
                   </div>
 
-                  {/* Paso 2 */}
-                  <div className="p-5 sm:p-6 rounded-2xl border border-border bg-surface flex items-start gap-4 card-interactive">
-                    <div className="h-10 w-10 rounded-xl bg-primary text-white flex items-center justify-center font-extrabold text-base shrink-0">
-                      2
-                    </div>
-                    <div>
-                      <h3 className="font-extrabold text-ink font-display mb-1 text-base">
-                        Agendamos la Evaluación Fonoaudiológica Gratuita
-                      </h3>
-                      <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                        Vienes a la escuela junto a tu hijo(a). Una
-                        fonoaudióloga especializada realizará una sesión lúdica
-                        y cercana para evaluar su lenguaje sin ningún costo.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Paso 3 */}
-                  <div className="p-5 sm:p-6 rounded-2xl border border-border bg-surface flex items-start gap-4 card-interactive">
-                    <div className="h-10 w-10 rounded-xl bg-primary text-white flex items-center justify-center font-extrabold text-base shrink-0">
-                      3
-                    </div>
-                    <div>
-                      <h3 className="font-extrabold text-ink font-display mb-1 text-base">
-                        Entrega de Resultados y Orientación
-                      </h3>
-                      <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                        Te explicamos con total claridad el diagnóstico y cómo
-                        la escuela ayudará a su desarrollo comunicativo, social
-                        y pedagógico.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Paso 4 */}
-                  <div className="p-5 sm:p-6 rounded-2xl border border-primary/25 bg-surface-sunk flex items-start gap-4 card-interactive">
-                    <div className="h-10 w-10 rounded-xl bg-primary text-white flex items-center justify-center font-extrabold text-base shrink-0">
-                      4
-                    </div>
-                    <div>
-                      <h3 className="font-extrabold text-ink font-display mb-1 text-base">
-                        Matrícula Oficial y Bienvenida
-                      </h3>
-                      <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                        Se formaliza la ficha de ingreso ($0 costo) y tu hijo
-                        queda matriculado con su vacante asegurada para el año
-                        escolar 2027.
-                      </p>
-                    </div>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <a
+                      href={mainWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary-glow inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3 text-sm font-extrabold text-white hover:bg-primary-dark"
+                    >
+                      <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                      <span>Consultar por WhatsApp</span>
+                    </a>
+                    <Link
+                      href="/admision"
+                      className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-1.5 rounded-2xl border-2 border-border bg-surface px-5 py-3 text-sm font-extrabold text-primary hover:border-primary"
+                    >
+                      <span>Ver requisitos</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                   </div>
                 </div>
+
+                <ol data-reveal-group className="space-y-3.5 lg:col-span-7">
+                  {admissionSteps.map((item) => (
+                    <li
+                      key={item.step}
+                      className="bento-tile flex items-start gap-4 border-2 border-action-line/80 bg-surface p-5 shadow-[0_4px_0_#fde047]"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary-dark font-display text-lg font-bold text-accent-on-dark shadow-[0_3px_0_#082f49]">
+                        {item.step}
+                      </span>
+                      <div>
+                        <h3 className="font-display text-lg font-bold text-ink">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">
+                          {item.body}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ── SEDES EN CONCHALÍ (TRANSPARENCIA TOTAL) ── */}
         <SedesSelector />
 
-        {/* ── FAQ: RESOLUCIÓN DE MIEDOS Y DUDAS ── */}
-        <section
-          data-reveal
-          className="py-16 sm:py-20 bg-surface border-b border-border"
-        >
+        {/* FAQ Bento */}
+        <section data-reveal className="bg-paper py-12 sm:py-16">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-10">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-surface-sunk text-primary-dark text-xs font-semibold uppercase tracking-wider mb-3">
-                Dudas Frecuentes
+            <div className="mb-8 text-center">
+              <span className="inline-flex rounded-full border border-border bg-surface-sunk px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
+                Dudas frecuentes
               </span>
-              <h2 className="font-extrabold text-ink font-display tracking-tight text-3xl sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
                 Preguntas comunes de los apoderados
               </h2>
             </div>
 
             <div data-reveal-group className="space-y-4">
               {faqsConchali.map((faq) => (
-                <div
+                <article
                   key={faq.question}
-                  className="rounded-2xl border border-border p-5 sm:p-6 bg-surface-sunk card-interactive"
+                  className="bento-tile border-2 border-border bg-surface p-6 shadow-[0_4px_0_#bae6fd]"
                 >
-                  <h3 className="font-extrabold text-ink font-display flex items-start gap-3 mb-2 text-base">
-                    <HelpCircle className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <h3 className="flex items-start gap-3 font-display text-lg font-bold text-ink">
+                    <HelpCircle
+                      className="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                      aria-hidden="true"
+                    />
                     <span>{faq.question}</span>
                   </h3>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed pl-8">
+                  <p className="mt-2 pl-8 text-sm leading-relaxed text-muted">
                     {faq.answer}
                   </p>
-                </div>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ── CTA FINAL CÁLIDO & CONFIABLE ── */}
-        <section
-          id="consulta-final"
-          data-cta="cierre-conchali"
-          data-reveal
-          className="py-16 sm:py-20 bg-gradient-to-r from-primary-dark via-primary to-primary-dark text-white relative overflow-hidden"
-        >
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-accent-on-dark text-xs font-semibold uppercase tracking-widest mb-4">
-              Consulta disponibilidad por nivel y jornada
-            </span>
-
-            <h2 className="font-extrabold font-display tracking-tight mb-5 leading-tight text-3xl sm:text-4xl">
-              Asegura el cupo escolar de tu hijo(a) para 2027
-            </h2>
-
-            <p className="text-base sm:text-xl text-white/80 leading-relaxed max-w-2xl mx-auto mb-8">
-              Escríbenos hoy por WhatsApp. Te orientamos con los requisitos y
-              coordinamos tu visita para la evaluación fonoaudiológica sin
-              costo.
-            </p>
-
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
-              <a
-                href={mainWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-xl bg-action px-7 py-4 text-base font-extrabold text-primary-dark transition-all hover:bg-action-hover btn-action-glow sm:w-auto"
-              >
-                <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-600 animate-radar-pulse" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-600" />
-                </span>
-                <MessageCircle className="h-6 w-6 transition-transform duration-200 group-hover:scale-110" />
-                <span>Consultar disponibilidad por WhatsApp</span>
-              </a>
-
-              <Link
-                href="/admision"
-                className="group inline-flex min-h-14 w-full sm:w-auto items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-white font-extrabold text-base transition-all hover:-translate-y-0.5"
-              >
-                <span>Ver requisitos de admisión</span>
-                <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </div>
-        </section>
+        <CTASection />
       </div>
     </>
   );

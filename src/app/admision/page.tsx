@@ -1,17 +1,20 @@
 import { Metadata } from "next";
 import PageHero from "@/components/layout/PageHero";
 import {
-  ClipboardCheck,
-  CheckCircle,
-  Info,
   ArrowRight,
+  CalendarClock,
+  CheckCircle,
+  ClipboardCheck,
+  Info,
   MessageCircle,
+  ShieldCheck,
+  Users,
 } from "lucide-react";
 import Link from "next/link";
 import JsonLd from "@/components/seo/JsonLd";
 import { createWhatsAppUrl, buildBreadcrumbsJsonLd } from "@/lib/site";
 import StepByStepAdmission from "@/components/sections/StepByStepAdmission";
-import ResponseNote from "@/components/ui/ResponseNote";
+import CTASection from "@/components/sections/CTASection";
 
 export const metadata: Metadata = {
   title: "Admisión y Matrículas 2027",
@@ -60,153 +63,178 @@ export default function AdmisionPage() {
   return (
     <>
       <JsonLd data={breadcrumbsJsonLd} />
-      <PageHero
-        variant="light"
-        eyebrow="Matrículas 2027"
-        eyebrowIcon={ClipboardCheck}
-        title={
-          <>
-            Admisión 2027{" "}
-            <span className="text-primary">sin costo para tu familia</span>
-          </>
-        }
-        lead="Te orientamos paso a paso para consultar cupo, agendar evaluación gratuita y completar la matrícula sin trámites innecesarios."
-      />
+      <div className="overflow-hidden bg-paper">
+        <PageHero
+          ctaZone="hero-admision"
+          eyebrow="Matrículas 2027 · Conchalí"
+          eyebrowIcon={ClipboardCheck}
+          title={
+            <>
+              Admisión 2027{" "}
+              <span className="marker-yellow text-ink">sin costo</span> para tu
+              familia
+            </>
+          }
+          lead="Te orientamos paso a paso para consultar cupo, agendar la evaluación fonoaudiológica gratuita y completar la matrícula sin trámites difíciles."
+          aside={
+            <div className="grid h-full grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-1">
+              <div className="flex items-center gap-4 rounded-[1.75rem] border-2 border-action-line bg-surface-warm p-5 shadow-[0_5px_0_#fde047]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-action font-display text-xl font-bold text-action-ink shadow-[0_3px_0_#ca8a04]">
+                  $0
+                </div>
+                <div>
+                  <p className="font-display text-lg font-bold text-ink">
+                    100% Gratuita MINEDUC
+                  </p>
+                  <p className="text-xs font-semibold text-muted">
+                    Sin matrícula, mensualidad ni cobro de materiales.
+                  </p>
+                </div>
+              </div>
 
-      <div className="pb-24 pt-16 overflow-hidden relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Steps */}
-          <div className="mb-24">
-            <StepByStepAdmission
-              title="¿Cómo es el proceso de admisión?"
-              subtitle="En 3 etapas claras sabrás el nivel que le corresponde a tu hijo(a), agendarás su evaluación fonoaudiológica sin costo y asegurarás su cupo 2027."
-              variant="inline"
-              className="py-0"
-            />
-          </div>
-
-          {/* Requirements and Info */}
-          <div
-            id="requisitos"
-            data-reveal
-            className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-24 items-center scroll-mt-32"
-          >
-            <div className="relative rounded-2xl border border-border bg-surface p-8 lg:p-10">
-              <h2 className="font-extrabold text-ink mb-8 text-3xl sm:text-4xl">
-                ¿Qué documentos necesitas?
-              </h2>
-              <ul data-reveal-group className="space-y-6">
-                {documents.map((doc) => (
-                  <li
-                    key={doc}
-                    className="flex items-start bg-surface-sunk p-4 rounded-2xl border border-white"
-                  >
-                    <CheckCircle className="h-6 w-6 text-primary mr-4 shrink-0" />
-                    <span className="text-lg font-semibold text-muted">
-                      {doc}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-10 p-6 bg-surface-sunk rounded-2xl border border-accent/30 flex items-start">
-                <Info className="h-8 w-8 text-primary-dark mr-4 shrink-0" />
-                <p className="text-sm text-primary-dark leading-relaxed">
-                  <span className="block text-lg font-bold mb-1">
-                    ¿No tienes diagnóstico?
-                  </span>
-                  No te preocupes, sabemos que las evaluaciones externas pueden
-                  ser costosas. Nosotros contamos con fonoaudióloga y
-                  realizaremos el informe fonoaudiológico totalmente gratis.
-                </p>
+              <div className="flex items-center gap-4 rounded-[1.75rem] border-2 border-sky-bright/70 bg-surface-sunk p-5 shadow-[0_5px_0_#bae6fd]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-[0_3px_0_#082f49]">
+                  <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="font-display text-lg font-bold text-ink">
+                    Sin diagnóstico previo
+                  </p>
+                  <p className="text-xs font-semibold text-muted">
+                    Nuestras fonoaudiólogas evalúan en la escuela sin costo.
+                  </p>
+                </div>
               </div>
             </div>
-
-            <div
-              data-reveal-group
-              className="flex flex-col justify-center space-y-10"
+          }
+        >
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a
+              href={admissionWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-action-glow inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl bg-action px-6 py-3.5 text-base font-extrabold text-action-ink hover:bg-action-hover"
             >
-              <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-accent text-white text-xs font-semibold uppercase tracking-widest mb-3">
-                  Requisitos
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              <span>Consultar cupos por WhatsApp</span>
+            </a>
+            <Link
+              href="/contacto"
+              className="btn-soft-tactile inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface-sunk/65 px-5 py-3.5 text-base font-extrabold text-primary hover:border-sky-bright"
+            >
+              <span>Formulario de contacto</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </PageHero>
+
+        <StepByStepAdmission
+          title="¿Cómo es el proceso de admisión?"
+          subtitle="En 3 etapas claras sabrás el nivel que le corresponde a tu hijo(a), agendarás su evaluación fonoaudiológica sin costo y formalizarás su ingreso 2027."
+        />
+
+        {/* Requisitos y documentos en formato Bento */}
+        <section
+          id="requisitos"
+          data-reveal
+          className="scroll-mt-28 bg-paper py-12 sm:py-16"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+              <div className="rounded-[2rem] border-2 border-border bg-surface p-6 shadow-[0_6px_0_#bae6fd] sm:p-9 lg:col-span-7">
+                <span className="inline-flex rounded-full bg-surface-sunk px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
+                  Documentación simple
                 </span>
-                <h3 className="font-extrabold text-ink mb-3 text-xl">
-                  ¿Quiénes pueden matricularse?
-                </h3>
-                <p className="text-lg text-muted leading-relaxed">
-                  Niños y niñas que presenten un Trastorno Específico del
-                  Lenguaje (TEL) y que tengan entre 3 años y 5 años 11 meses al
-                  31 de marzo del año escolar.
-                </p>
+                <h2 className="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl">
+                  ¿Qué documentos necesitas?
+                </h2>
+                <ul data-reveal-group className="mt-6 space-y-3">
+                  {documents.map((doc) => (
+                    <li
+                      key={doc}
+                      className="flex items-start gap-3.5 rounded-2xl border-2 border-border bg-paper p-4"
+                    >
+                      <CheckCircle
+                        className="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                        aria-hidden="true"
+                      />
+                      <span className="text-base font-bold text-ink">
+                        {doc}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 flex items-start gap-3.5 rounded-2xl border-2 border-action-line bg-surface-warm p-5">
+                  <Info
+                    className="mt-0.5 h-6 w-6 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
+                  <div className="text-sm leading-relaxed text-ink/85">
+                    <p className="font-display text-base font-bold text-ink">
+                      ¿No tienes diagnóstico?
+                    </p>
+                    <p className="mt-1">
+                      No te preocupes: sabemos que las evaluaciones externas
+                      pueden ser costosas. En Escuelitas Ruth contamos con
+                      fonoaudiólogas que realizan el informe totalmente gratis.
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              <div className="relative p-8 rounded-2xl bg-primary-dark text-white hover:-translate-y-1 transition-transform">
-                <h3 className="font-extrabold mb-3 text-xl">
-                  Costo de Matrícula
-                </h3>
-                <p className="text-lg leading-relaxed opacity-90">
-                  En Escuelitas Ruth{" "}
-                  <span className="text-accent-on-dark font-extrabold">
-                    no cobramos matrícula ni mensualidad
-                  </span>
-                  . Somos una escuela 100% gratuita financiada por el Ministerio
-                  de Educación.
-                </p>
-              </div>
+              <div data-reveal-group className="space-y-4 lg:col-span-5">
+                <article className="bento-tile border-2 border-border bg-surface-sunk/70 p-6">
+                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-white shadow-[0_3px_0_#082f49]">
+                    <Users className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-ink">
+                    ¿Quiénes pueden matricularse?
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    Niños y niñas que presenten Trastorno Específico del
+                    Lenguaje (TEL) y tengan entre{" "}
+                    <strong className="text-ink">
+                      3 años y 5 años 11 meses
+                    </strong>{" "}
+                    cumplidos al 31 de marzo del año escolar.
+                  </p>
+                </article>
 
-              <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-accent text-white text-xs font-semibold uppercase tracking-widest mb-3">
-                  Horarios
-                </span>
-                <h3 className="font-extrabold text-ink mb-3 text-xl">
-                  Horarios de las Jornadas
-                </h3>
-                <p className="text-lg text-muted leading-relaxed">
-                  Jornada de mañana de 08:15 a 12:15 y jornada de tarde de 13:30
-                  a 17:15, de lunes a viernes.
-                </p>
+                <article className="bento-tile border-2 border-action-line bg-surface-warm p-6 shadow-[0_5px_0_#fde047]">
+                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-action font-display text-lg font-bold text-action-ink shadow-[0_3px_0_#ca8a04]">
+                    $0
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-ink">
+                    Costo de Matrícula y Mensualidad
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink/85">
+                    En Escuelitas Ruth{" "}
+                    <strong>no cobramos matrícula ni mensualidad</strong>. Somos
+                    una escuela 100% gratuita financiada por el Ministerio de
+                    Educación.
+                  </p>
+                </article>
+
+                <article className="bento-tile border-2 border-border bg-surface p-6">
+                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-surface-sunk text-primary ring-2 ring-border">
+                    <CalendarClock className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-ink">
+                    Horarios de las Jornadas
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    <strong className="text-ink">Mañana:</strong> 08:15 a 12:15
+                    hrs · <strong className="text-ink">Tarde:</strong> 13:30 a
+                    17:15 hrs, de lunes a viernes en ambas sedes.
+                  </p>
+                </article>
               </div>
             </div>
           </div>
+        </section>
 
-          {/* CTA */}
-          <div
-            id="consulta-final"
-            data-cta="cierre-admision"
-            data-reveal
-            className="rounded-2xl bg-gradient-to-r from-primary-dark via-primary to-primary-dark p-10 text-center text-white sm:p-14"
-          >
-            <div className="relative z-10">
-              <h2 className="font-extrabold mb-6 tracking-tight text-3xl sm:text-4xl">
-                ¿Tienes alguna duda?
-              </h2>
-              <p className="text-lg sm:text-xl mb-10 font-semibold max-w-2xl mx-auto text-white/90">
-                Escríbenos ahora y revisamos contigo edad, nivel, cupo
-                disponible y fecha para evaluación.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href={admissionWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Abrir WhatsApp para consultar disponibilidad 2027"
-                  className="group inline-flex min-h-14 items-center justify-center rounded-xl bg-action px-8 py-4 text-base font-extrabold text-primary-dark transition-all hover:bg-action-hover btn-action-glow"
-                >
-                  <MessageCircle className="mr-3 h-6 w-6 transition-transform duration-200 group-hover:scale-110" />
-                  Consultar disponibilidad
-                </a>
-                <Link
-                  href="/contacto"
-                  className="group inline-flex min-h-14 items-center justify-center rounded-xl border border-white/35 bg-white/10 px-8 py-4 text-base font-extrabold text-white transition-all hover:bg-white/20 hover:-translate-y-0.5"
-                >
-                  Formulario de contacto
-                  <ArrowRight className="ml-3 h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-              </div>
-              <ResponseNote tone="dark" align="center" className="mx-auto mt-6 max-w-lg" />
-            </div>
-          </div>
-        </div>
+        <CTASection />
       </div>
     </>
   );

@@ -27,19 +27,19 @@ export const metadata: Metadata = {
 
 export default function PrivacidadPage() {
   return (
-    <>
+    <div className="overflow-hidden bg-paper">
       <PageHero
-        variant="light"
         eyebrow="Información legal"
         eyebrowIcon={ShieldCheck}
         title="Política de Privacidad"
+        lead="Cómo cuidamos la información que compartes al consultar por cupos o evaluación fonoaudiológica."
       />
 
-      <div className="bg-paper py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="space-y-5 text-base leading-relaxed text-muted">
-            <p>
-              <strong>Última actualización:</strong> 1 de septiembre de 2026.
+      <div className="bg-paper pb-18 pt-4">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="space-y-5 rounded-[2rem] border-2 border-border bg-surface p-6 text-base leading-relaxed text-muted shadow-[0_6px_0_#bae6fd] sm:p-9">
+            <p className="inline-flex rounded-full bg-surface-sunk px-3.5 py-1 text-xs font-extrabold text-primary">
+              Última actualización: 1 de septiembre de 2026
             </p>
             <p>
               Escuela de Lenguaje Ruth es responsable de la atención de las
@@ -76,39 +76,38 @@ export default function PrivacidadPage() {
               no sean necesarios para tu consulta.
             </p>
             <p>
-              <strong>Métricas de uso.</strong> El sitio utiliza Vercel Web
-              Analytics y Speed Insights para medir de forma agregada y sin
-              cookies el número de visitas, la página de origen, el país, el tipo
-              de dispositivo y los clics en los botones de contacto (WhatsApp,
-              correo y teléfono). No se registran nombres, direcciones IP
-              completas ni datos que identifiquen a una persona, y la información
-              no se cruza con otros sitios. Su finalidad es entender qué
-              contenidos ayudan a las familias y mejorar el proceso de admisión.
+              <strong className="text-ink">Métricas de uso.</strong> El sitio
+              utiliza Vercel Web Analytics y Speed Insights para medir de forma
+              agregada y sin cookies el número de visitas, la página de origen,
+              el país, el tipo de dispositivo y los clics en los botones de
+              contacto (WhatsApp, correo y teléfono). No se registran nombres,
+              direcciones IP completas ni datos que identifiquen a una persona.
             </p>
             <p>
               Puedes solicitar información, acceso, corrección o eliminación de
-              los datos enviados escribiendo a {siteConfig.contact.email.label}
-              {" "}o llamando al {siteConfig.contact.phone.label}. La escuela
-              podrá solicitar antecedentes mínimos para verificar la identidad y
+              los datos enviados escribiendo a {siteConfig.contact.email.label}{" "}
+              o llamando al {siteConfig.contact.phone.label}. La escuela podrá
+              solicitar antecedentes mínimos para verificar la identidad y
               responderá conforme a la normativa aplicable.
             </p>
             <p>
               Esta información describe el funcionamiento técnico actual del
               sitio y debe ser validada periódicamente por la dirección de la
-              escuela y su asesoría jurídica, especialmente antes de incorporar
-              nuevos formularios, analítica o plataformas externas.
+              escuela y su asesoría jurídica.
             </p>
-          </div>
 
-          <Link
-            href="/contacto"
-            className="mt-9 inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-extrabold text-white transition-colors hover:bg-primary-dark"
-          >
-            Volver a contacto
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+            <div className="pt-3">
+              <Link
+                href="/contacto"
+                className="btn-primary-glow inline-flex min-h-12 items-center gap-2 rounded-2xl bg-primary px-6 py-3 text-sm font-extrabold text-white hover:bg-primary-dark"
+              >
+                <span>Volver a contacto</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

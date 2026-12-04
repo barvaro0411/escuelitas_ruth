@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Building2,
   CalendarClock,
   Camera,
   CheckCircle2,
@@ -17,180 +16,182 @@ import { campuses } from "@/content/school-data";
 
 export default function SedesSelector() {
   return (
-    <section data-cta="sedes" className="border-b border-border bg-surface py-14 sm:py-18">
+    <section
+      id="sedes"
+      data-cta="sedes"
+      className="scroll-mt-24 bg-paper py-14 sm:py-18"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-12 max-w-3xl text-center" data-reveal>
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-primary">
-            <MapPin className="h-4 w-4 text-action" aria-hidden="true" />
-            Dos Sedes en Conchalí
+        <div
+          className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+          data-reveal
+        >
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-sunk px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              Dos sedes en Conchalí
+            </span>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              Elige la sede más cercana a tu hogar
+            </h2>
+            <p className="mt-2.5 text-base leading-relaxed text-muted">
+              Ambas sedes cuentan con educación gratuita, patios techados y
+              equipo fonoaudiológico en jornadas de mañana y tarde.
+            </p>
           </div>
-          <h2 className="mb-3 font-display font-extrabold tracking-tight text-ink text-3xl sm:text-4xl">
-            Elige la sede más cercana a tu hogar
-          </h2>
-          <p className="text-base leading-relaxed text-muted sm:text-lg">
-            Compara direcciones, jornadas y cómo llegar antes de consultar
-            disponibilidad.
-          </p>
+          <Link
+            href="/sedes"
+            className="group inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-extrabold text-primary hover:text-primary-dark"
+          >
+            <span>Ver galería de sedes</span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </Link>
         </div>
 
-        <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2" data-reveal-group>
-          {campuses.map((campus) => {
+        <div
+          className="grid gap-6 md:grid-cols-2"
+          data-reveal-group
+        >
+          {campuses.map((campus, index) => {
             const coverImage = campus.gallery[0];
             const whatsappUrl = createWhatsAppUrl({
               source: "campus",
               campusId: campus.id,
             });
+            const frameClass =
+              index === 0
+                ? "border-sky-bright/70 shadow-[0_6px_0_#bae6fd]"
+                : "border-action-line shadow-[0_6px_0_#fde047]";
 
             return (
               <article
                 key={campus.rbd}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface shadow-xs card-interactive"
+                className="bento-tile group flex flex-col justify-between overflow-hidden border-2 border-border bg-surface p-3.5 sm:p-4"
               >
                 <div>
-                  {/* Banner superior con foto o cabecera institucional */}
-                  {coverImage ? (
-                    <div className="relative h-52 w-full overflow-hidden bg-primary-dark">
+                  {/* Foto real nítida sin velo oscuro */}
+                  {coverImage && (
+                    <div
+                      className={`relative h-56 w-full overflow-hidden rounded-[1.35rem] border-2 bg-surface-sunk sm:h-60 ${frameClass}`}
+                    >
                       <Image
                         src={coverImage.src}
                         alt={`Fachada de ${campus.name}`}
                         fill
-                        sizes="(max-width: 768px) 100vw, 500px"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/90 via-primary-dark/40 to-transparent" />
-                      <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-primary-dark/80 px-3 py-1 text-xs font-extrabold text-white backdrop-blur-sm">
-                          <ShieldCheck className="h-3.5 w-3.5 text-action" aria-hidden="true" />
+                      <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1 text-xs font-extrabold text-ink shadow-sm backdrop-blur-xs">
+                          <ShieldCheck
+                            className="h-3.5 w-3.5 text-primary"
+                            aria-hidden="true"
+                          />
                           RBD {campus.rbd}
                         </span>
                         <Link
                           href={`/sedes#${campus.id}`}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-primary-dark/80 px-3 py-1 text-[11px] font-extrabold text-white backdrop-blur-sm transition-colors hover:border-action hover:text-accent-on-dark"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-primary-dark/90 px-3 py-1 text-xs font-extrabold text-white shadow-sm backdrop-blur-xs transition-colors hover:bg-primary"
                         >
-                          <Camera className="h-3 w-3 text-accent-on-dark" aria-hidden="true" />
+                          <Camera
+                            className="h-3.5 w-3.5 text-accent-on-dark"
+                            aria-hidden="true"
+                          />
                           <span>{campus.gallery.length} fotos</span>
                         </Link>
-                      </div>
-                      <div className="absolute bottom-4 left-4 right-4 text-white">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-accent-on-dark">
-                          {campus.id === "vascongados" ? "Sede Principal" : "Sede Conchalí"}
-                        </p>
-                        <h3 className="font-display text-2xl font-extrabold leading-tight text-white">
-                          {campus.name}
-                        </h3>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="relative bg-gradient-to-br from-primary-dark to-[#0f2b80] p-6 sm:p-7 text-white">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-extrabold text-white">
-                          <ShieldCheck className="h-3.5 w-3.5 text-action" aria-hidden="true" />
-                          RBD {campus.rbd}
-                        </span>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-action px-3 py-1 text-[11px] font-extrabold text-primary-dark">
-                          Cupos 2027
-                        </span>
-                      </div>
-                      <div className="mt-6 flex items-center gap-3">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white">
-                          <Building2 className="h-6 w-6" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-wider text-accent-on-dark">
-                            Sede Conchalí
-                          </p>
-                          <h3 className="font-display text-2xl font-extrabold leading-tight text-white">
-                            {campus.name}
-                          </h3>
-                        </div>
                       </div>
                     </div>
                   )}
 
-                  {/* Cuerpo de la tarjeta */}
-                  <div className="p-6 sm:p-7">
+                  {/* Contenido */}
+                  <div className="px-2 pb-2 pt-5 sm:px-3">
                     <FiestasPatriasMode>
-                      <p className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#b4232e]/15 bg-red-50 px-3 py-1 text-xs font-extrabold text-[#9f1d29]">
+                      <p className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#b4232e]/20 bg-red-50 px-3 py-1 text-xs font-extrabold text-[#9f1d29]">
                         <span aria-hidden="true">★</span>
                         ¡Celebramos Chile!
                       </p>
                     </FiestasPatriasMode>
 
-                    <div className="flex items-start justify-between gap-3 text-sm font-bold text-primary mb-3">
-                      <div className="flex items-start gap-2.5">
-                        <MapPin
-                          className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                          aria-hidden="true"
-                        />
-                        <div>
-                          <span>{campus.address}</span>
-                          <span className="block text-xs font-semibold text-muted mt-0.5">
-                            {campus.reference}
-                          </span>
-                        </div>
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
+                          {campus.id === "vascongados"
+                            ? "Sede Principal · Conchalí"
+                            : "Sede Conchalí"}
+                        </p>
+                        <h3 className="mt-0.5 font-display text-2xl font-bold text-ink">
+                          {campus.name}
+                        </h3>
                       </div>
                       <a
                         href={campus.mapHref}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Cómo llegar a ${campus.name} en Google Maps`}
-                        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-paper px-2.5 py-1.5 text-[11px] font-bold text-primary transition-colors hover:border-primary hover:bg-surface-sunk"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-full border-2 border-border bg-paper px-3 py-1.5 text-xs font-extrabold text-primary transition-colors hover:border-primary hover:bg-surface-sunk"
                       >
+                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Mapa</span>
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />
                       </a>
                     </div>
 
-                    <p className="text-sm leading-relaxed text-muted">
-                      {campus.description}
+                    <p className="mt-2 text-sm font-bold text-ink/90">
+                      {campus.address}
+                      <span className="block text-xs font-semibold text-muted">
+                        {campus.reference}
+                      </span>
                     </p>
 
-                    <div className="mt-5 rounded-xl border border-border/80 bg-surface-sunk p-4 space-y-2.5">
-                      <p className="text-xs font-bold uppercase tracking-wider text-primary">
-                        Información de la sede:
-                      </p>
-                      <ul className="space-y-2 text-xs font-semibold text-ink/80">
-                        <li className="flex items-center gap-2">
-                          <CalendarClock
+                    <div className="mt-4 space-y-2 rounded-2xl bg-surface-sunk/75 p-4">
+                      <div className="flex items-center gap-2 text-xs font-bold text-ink">
+                        <CalendarClock
+                          className="h-4 w-4 shrink-0 text-primary"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          Jornadas: Mañana (08:15–12:15) y Tarde (13:30–17:15)
+                        </span>
+                      </div>
+                      {campus.highlights.slice(0, 2).map((highlight) => (
+                        <div
+                          key={highlight}
+                          className="flex items-center gap-2 text-xs font-semibold text-muted"
+                        >
+                          <CheckCircle2
                             className="h-4 w-4 shrink-0 text-primary"
                             aria-hidden="true"
                           />
-                          <span>
-                            <strong>Jornadas:</strong> Mañana (08:15–12:15) y
-                            Tarde (13:30–17:15)
-                          </span>
-                        </li>
-                        {campus.highlights.slice(0, 2).map((highlight) => (
-                          <li key={highlight} className="flex items-center gap-2">
-                            <CheckCircle2
-                              className="h-4 w-4 shrink-0 text-primary"
-                              aria-hidden="true"
-                            />
-                            <span>{highlight}</span>
-                          </li>
-                        ))}
-                      </ul>
+                          <span>{highlight}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
 
-                {/* Footer de botones */}
-                <div className="p-6 sm:p-7 pt-0 space-y-2.5">
+                {/* Acciones */}
+                <div className="space-y-2.5 px-2 pb-2 pt-3 sm:px-3">
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Abrir WhatsApp para consultar cupos en ${campus.name}`}
-                    className="flex w-full min-h-12 items-center justify-center gap-2 rounded-xl bg-action px-4 py-3 text-sm font-extrabold text-primary-dark transition-all hover:bg-action-hover active:scale-[0.98] btn-action-glow text-center cursor-pointer"
+                    className="btn-action-glow flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-action px-4 py-3 text-center text-sm font-extrabold text-action-ink hover:bg-action-hover cursor-pointer"
                   >
-                    <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <MessageCircle
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
                     <span>Consultar cupos en {campus.shortName}</span>
                   </a>
 
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <Link
                       href={`/contacto?sede=${campus.id}`}
-                      className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-primary/25 bg-surface-sunk px-3 py-2 text-xs font-extrabold text-primary transition-colors hover:border-primary hover:bg-surface text-center"
+                      className="flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border-2 border-border bg-paper px-3 py-2 text-center text-xs font-extrabold text-primary transition-colors hover:border-primary hover:bg-surface-sunk"
                     >
                       <span>Dejar mis datos</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -199,10 +200,13 @@ export default function SedesSelector() {
                     <Link
                       href={`/sedes#${campus.id}`}
                       aria-label={`Conocer información completa de ${campus.name}`}
-                      className="group/link inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-bold text-ink transition-colors hover:border-primary hover:text-primary text-center"
+                      className="group/link inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border-2 border-border bg-surface px-3 py-2 text-center text-xs font-bold text-ink transition-colors hover:border-primary hover:text-primary"
                     >
                       <span>Ver fotos y detalles</span>
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-1" aria-hidden="true" />
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </Link>
                   </div>
                 </div>
@@ -211,23 +215,29 @@ export default function SedesSelector() {
           })}
         </div>
 
-        {/* Banner de comunas vecinas */}
-        <div className="mx-auto mt-8 flex max-w-5xl flex-col items-center justify-between gap-4 rounded-2xl border border-primary/20 bg-surface-sunk/60 p-6 text-center shadow-xs sm:flex-row sm:p-7 sm:text-left">
+        {/* Banner Bento comunas vecinas */}
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-[2rem] border-2 border-border bg-surface-sunk/80 p-6 text-center sm:flex-row sm:p-7 sm:text-left">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary">
-              Familias de comunas cercanas en Santiago Norte
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
+              Familias de Santiago Norte
             </p>
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-              Si vives en <strong>Huechuraba, Renca, Recoleta, Independencia o Quilicura</strong>,
-              también te orientamos sobre vacantes y el proceso de admisión.
+            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+              ¿Vives en{" "}
+              <strong className="text-ink">
+                Huechuraba, Renca, Recoleta, Independencia o Quilicura
+              </strong>
+              ? También te orientamos sobre vacantes y cómo llegar.
             </p>
           </div>
           <Link
             href="/matriculas-2027-santiago-norte"
-            className="group inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-primary/25 bg-surface px-4 py-2.5 text-sm font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white"
+            className="btn-soft-tactile group inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border-2 border-border bg-surface px-5 py-2.5 text-sm font-extrabold text-primary hover:border-primary"
           >
             <span>Ver rutas Santiago Norte</span>
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </div>

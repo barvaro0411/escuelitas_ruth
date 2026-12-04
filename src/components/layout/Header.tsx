@@ -16,6 +16,8 @@ const navigation = [
   { name: "Sedes", href: "/sedes" },
   { name: "Vida Escolar", href: "/vida-escolar" },
   { name: "Familias", href: "/familias" },
+  { name: "Nosotros", href: "/nosotros" },
+  { name: "Contacto", href: "/contacto" },
 ];
 
 const headerWhatsAppUrl = createWhatsAppUrl({ source: "header" });
@@ -33,7 +35,7 @@ export default function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => setScrolled(window.scrollY > 16);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -59,47 +61,41 @@ export default function Header() {
     };
   }, [mobileMenuOpen]);
 
-  const isHome = pathname === "/";
-  const isSolid = scrolled || !isHome;
-
   return (
     <header data-cta="cabecera" className="fixed inset-x-0 top-0 z-50">
       <FiestasPatriasMode>
         <FiestasPatriasBanner />
       </FiestasPatriasMode>
-      <nav
-        aria-label="Navegación principal"
-        className={`border-b transition-[background-color,border-color,box-shadow,padding] duration-300 ${
-          isSolid
-            ? "border-border bg-white/95 py-3 shadow-[0_8px_30px_rgb(3,105,161,0.08)] backdrop-blur-md"
-            : "border-white/15 bg-primary-dark/90 py-3.5 backdrop-blur-sm"
-        }`}
-      >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+
+      <div className="mx-auto max-w-7xl px-3 pt-2.5 sm:px-6 lg:px-8">
+        <nav
+          aria-label="Navegación principal"
+          className={`flex items-center justify-between gap-3 rounded-full border-2 px-3 py-2 transition-[background-color,border-color,box-shadow] duration-250 sm:px-4 ${
+            scrolled
+              ? "border-border bg-surface/95 shadow-[0_12px_28px_-14px_rgba(12,74,110,0.22)] backdrop-blur-md"
+              : "border-border/80 bg-paper/92 shadow-[0_6px_20px_-12px_rgba(12,74,110,0.12)] backdrop-blur-md"
+          }`}
+        >
           <Link
             href="/"
-            className="group flex shrink-0 items-center gap-3"
+            className="group flex shrink-0 items-center gap-2.5 pl-0.5"
             aria-label="Ir al inicio de Escuela de Lenguaje Ruth"
           >
-            <div className="relative h-11 w-11 sm:h-12 sm:w-12 shrink-0 overflow-hidden rounded-2xl border-2 border-action bg-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#fffdf5] ring-2 ring-sky-bright transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11">
               <Image
                 src="/logo.jpg"
                 alt="Logo Escuela de Lenguaje Ruth"
                 fill
-                sizes="48px"
-                className="object-contain p-0.5"
+                sizes="44px"
+                className="scale-[1.12] object-cover"
                 priority
               />
             </div>
             <div className="flex flex-col leading-tight">
-              <span
-                className={`font-display text-lg font-extrabold tracking-tight sm:text-xl ${isSolid ? "text-ink" : "text-white"}`}
-              >
+              <span className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
                 Escuelitas Ruth
               </span>
-              <span
-                className={`text-[10px] font-semibold uppercase tracking-[0.1em] ${isSolid ? "text-primary" : "text-accent-on-dark"}`}
-              >
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.11em] text-primary lg:hidden xl:block">
                 Escuela de Lenguaje Gratuita
               </span>
             </div>
@@ -113,14 +109,10 @@ export default function Header() {
                   key={item.name}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative whitespace-nowrap rounded-xl px-2.5 py-2 text-[13px] font-semibold transition-all duration-200 after:absolute after:bottom-0.5 after:left-2.5 after:right-2.5 after:h-0.5 after:rounded-full after:bg-action after:transition-transform after:duration-250 xl:px-3.5 xl:text-sm xl:after:left-3.5 xl:after:right-3.5 ${
+                  className={`whitespace-nowrap rounded-full px-2 py-2 text-xs font-bold transition-colors xl:px-3 xl:text-[13px] ${
                     active
-                      ? isSolid
-                        ? "bg-surface-sunk/80 text-primary after:scale-x-100"
-                        : "bg-white/12 text-white after:scale-x-100"
-                      : isSolid
-                        ? "text-muted after:scale-x-0 hover:bg-surface-sunk/50 hover:text-primary hover:after:scale-x-100"
-                        : "text-white/85 after:scale-x-0 hover:bg-white/10 hover:text-white hover:after:scale-x-100"
+                      ? "bg-surface-sunk text-primary ring-1 ring-border"
+                      : "text-muted hover:bg-surface-sunk/70 hover:text-primary"
                   }`}
                 >
                   {item.name}
@@ -134,13 +126,9 @@ export default function Header() {
               rel="noopener noreferrer"
               aria-label="Instagram oficial de Escuelitas Ruth"
               title="Visitar Instagram oficial @escuelitasruthoficial_"
-              className={`btn-instagram ml-1.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border active:scale-95 cursor-pointer xl:ml-2 xl:h-11 xl:w-11 ${
-                isSolid
-                  ? "border-border bg-surface text-pink-600"
-                  : "border-white/30 bg-white/10 text-white"
-              }`}
+              className="btn-instagram ml-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-border bg-surface text-pink-600 cursor-pointer xl:ml-1.5 xl:h-10 xl:w-10"
             >
-              <Instagram size={18} aria-hidden="true" />
+              <Instagram size={16} aria-hidden="true" />
             </a>
 
             <a
@@ -148,13 +136,9 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Abrir WhatsApp para consultar disponibilidad 2027"
-              className="ml-1.5 inline-flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-action bg-action px-3.5 py-2 text-[13px] font-extrabold text-primary-dark transition-all hover:bg-action-hover btn-action-glow cursor-pointer xl:ml-2 xl:min-h-11 xl:px-4 xl:py-2.5 xl:text-sm"
+              className="btn-action-glow ml-1 inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-action px-3.5 py-2 text-xs font-extrabold text-action-ink hover:bg-action-hover cursor-pointer xl:ml-1.5 xl:px-4.5 xl:text-sm"
             >
-              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-600 animate-radar-pulse" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
-              </span>
-              <MessageCircle size={16} aria-hidden="true" />
+              <MessageCircle size={15} aria-hidden="true" />
               <span>Consultar cupos</span>
             </a>
           </div>
@@ -162,24 +146,20 @@ export default function Header() {
           <button
             ref={menuButtonRef}
             type="button"
-            className={`flex h-11 w-11 items-center justify-center rounded-xl border transition-colors lg:hidden ${
-              isSolid
-                ? "border-border bg-surface text-muted hover:border-primary hover:text-primary"
-                : "border-white/40 bg-transparent text-white hover:border-action hover:text-accent-on-dark"
-            }`}
+            className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-border bg-surface text-ink transition-colors hover:border-primary hover:bg-surface-sunk hover:text-primary lg:hidden cursor-pointer"
             onClick={() => setMobileMenuOpen((open) => !open)}
             aria-controls="mobile-navigation"
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
           >
-            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
-        </div>
-      </nav>
+        </nav>
+      </div>
 
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 top-[4.5rem] -z-10 bg-primary-dark/40 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 top-[4.5rem] -z-10 bg-primary-dark/35 backdrop-blur-xs lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
@@ -189,67 +169,47 @@ export default function Header() {
         id="mobile-navigation"
         aria-hidden={!mobileMenuOpen}
         inert={!mobileMenuOpen}
-        className={`border-b border-border bg-white/98 backdrop-blur-md shadow-xl transition-all duration-300 ease-in-out lg:hidden ${
+        className={`mx-3 mt-2 overflow-hidden rounded-3xl border-2 border-border bg-paper/98 shadow-xl backdrop-blur-md transition-all duration-250 ease-out sm:mx-6 lg:hidden ${
           mobileMenuOpen
-            ? "max-h-[calc(100dvh-5rem)] overflow-y-auto opacity-100"
-            : "pointer-events-none max-h-0 overflow-hidden opacity-0"
+            ? "max-h-[calc(100dvh-5.5rem)] overflow-y-auto opacity-100"
+            : "pointer-events-none max-h-0 border-transparent opacity-0"
         }`}
       >
-        <div className="mx-auto max-w-7xl space-y-1.5 px-4 pb-6 pt-4">
-          <p className="border-l-2 border-action px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] text-primary">
-            Consulta cupos 2027 en Conchalí
+        <div className="space-y-1.5 p-4 pb-5">
+          <p className="inline-flex items-center rounded-full bg-surface-warm px-3 py-1 text-xs font-extrabold text-ink">
+            Cupos 2027 · Conchalí · 100% Gratuita
           </p>
-          {navigation.map((item) => {
-            const active = isActiveRoute(pathname, item.href);
-            return (
-              <Link
-                key={item.name}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                aria-current={active ? "page" : undefined}
-                className={`block rounded-xl border-l-2 px-4 py-3 text-base font-semibold transition-colors ${
-                  active
-                    ? "border-action bg-surface-sunk text-primary"
-                    : "border-transparent text-muted hover:border-action/60 hover:bg-surface-sunk hover:text-primary"
-                }`}
-              >
-                {item.name}
-              </Link>
-            );
-          })}
-          <Link
-            href="/nosotros"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-current={isActiveRoute(pathname, "/nosotros") ? "page" : undefined}
-            className={`block rounded-xl border-l-2 px-4 py-3 text-base font-semibold transition-colors ${
-              isActiveRoute(pathname, "/nosotros")
-                ? "border-action bg-surface-sunk text-primary"
-                : "border-transparent text-muted hover:border-action/60 hover:bg-surface-sunk hover:text-primary"
-            }`}
-          >
-            Nosotros y Equipo
-          </Link>
-          <Link
-            href="/contacto"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-current={isActiveRoute(pathname, "/contacto") ? "page" : undefined}
-            className={`block rounded-xl border-l-2 px-4 py-3 text-base font-semibold transition-colors ${
-              isActiveRoute(pathname, "/contacto")
-                ? "border-action bg-surface-sunk text-primary"
-                : "border-transparent text-muted hover:border-action/60 hover:bg-surface-sunk hover:text-primary"
-            }`}
-          >
-            Contacto
-          </Link>
+
+          <div className="grid grid-cols-1 gap-1 pt-1">
+            {navigation.map((item) => {
+              const active = isActiveRoute(pathname, item.href);
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`block rounded-2xl px-4 py-2.5 text-base font-bold transition-colors ${
+                    active
+                      ? "bg-surface-sunk text-primary"
+                      : "text-ink/85 hover:bg-surface-sunk/60 hover:text-primary"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+          </div>
+
           <a
             href={headerWhatsAppUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Abrir WhatsApp para consultar disponibilidad 2027"
-            className="mt-3 flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-action px-5 py-4 text-base font-extrabold text-primary-dark transition-all hover:bg-action-hover btn-action-glow"
+            className="btn-action-glow mt-3 flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-action px-5 py-3.5 text-base font-extrabold text-action-ink hover:bg-action-hover"
           >
-            <MessageCircle size={20} aria-hidden="true" />
+            <MessageCircle size={19} aria-hidden="true" />
             Consultar disponibilidad por WhatsApp
           </a>
 
@@ -257,7 +217,7 @@ export default function Header() {
             <a
               href={siteConfig.contact.phone.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface-sunk px-4 py-2.5 text-xs font-bold text-primary transition-colors hover:border-primary"
+              className="flex min-h-11 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface px-4 py-2 text-xs font-extrabold text-primary transition-colors hover:border-primary hover:bg-surface-sunk"
             >
               <PhoneCall size={15} aria-hidden="true" />
               <span>Llamar: {siteConfig.contact.phone.label}</span>
@@ -268,14 +228,18 @@ export default function Header() {
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Instagram de Escuelitas Ruth"
-              className="btn-instagram flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface-sunk px-4 py-2.5 text-xs font-bold text-muted"
+              className="btn-instagram flex min-h-11 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface px-4 py-2 text-xs font-extrabold text-muted"
             >
-              <Instagram size={16} className="text-pink-600" aria-hidden="true" />
+              <Instagram
+                size={15}
+                className="text-pink-600"
+                aria-hidden="true"
+              />
               <span>@escuelitasruthoficial_</span>
             </a>
           </div>
 
-          <p className="pt-2 text-center text-[11px] font-semibold text-muted">
+          <p className="pt-2 text-center text-xs font-semibold text-muted">
             {siteConfig.contact.hours}
           </p>
         </div>

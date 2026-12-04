@@ -7,31 +7,16 @@ import FAQPreview from "@/components/sections/FAQPreview";
 import CTASection from "@/components/sections/CTASection";
 import JsonLd from "@/components/seo/JsonLd";
 import { buildFaqJsonLd } from "@/lib/site";
+import { homeFaqs } from "@/content/school-data";
 import FiestasPatriasMode from "@/components/seasonal/FiestasPatriasMode";
 import FiestasPatriasSection from "@/components/seasonal/FiestasPatriasSection";
-import WeeklyUpdates from "@/components/sections/WeeklyUpdates";
-import ImportantDates from "@/components/sections/ImportantDates";
+import HomeUpdatesBand from "@/components/sections/HomeUpdatesBand";
 import CommunityPreview from "@/components/sections/CommunityPreview";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import SpeechChecklist from "@/components/sections/SpeechChecklist";
 
-const homeFaqs = [
-  {
-    q: "¿Qué es el TEL?",
-    a: "Es una dificultad en el desarrollo del lenguaje que puede afectar la expresión, la comprensión o la construcción de frases en la etapa infantil.",
-  },
-  {
-    q: "¿Qué documentos necesito para matricular?",
-    a: "Principalmente el certificado de nacimiento para todo trámite. Si no cuentas con una evaluación fonoaudiológica previa, nosotros te orientamos y la realizamos en la escuela sin costo.",
-  },
-  {
-    q: "¿Cuál es el costo?",
-    a: "La escuela es 100% gratuita para las familias. No se cobra matrícula, mensualidades ni materiales de estudio, ya que cuenta con subvención estatal del MINEDUC.",
-  },
-];
-
 export default function Home() {
-  const faqJsonLd = buildFaqJsonLd(homeFaqs);
+  const faqJsonLd = buildFaqJsonLd([...homeFaqs]);
 
   return (
     <>
@@ -45,8 +30,7 @@ export default function Home() {
       <FiestasPatriasMode>
         <FiestasPatriasSection />
       </FiestasPatriasMode>
-      <WeeklyUpdates hideWhenEmpty />
-      <ImportantDates hideWhenEmpty compact />
+      <HomeUpdatesBand />
       <CommunityPreview />
       <TestimonialsSection />
       <SpeechChecklist />

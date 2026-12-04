@@ -19,9 +19,7 @@ type TeamArea = {
   description: string;
   keyPoints: string[];
   icon: typeof MessageCircle;
-  accentGradient: string;
-  badgeStyle: string;
-  borderStyle: string;
+  cardTone: string;
   iconBg: string;
 };
 
@@ -31,246 +29,227 @@ const teamAreasData: TeamArea[] = [
     role: "Fonoaudiólogas Clínicas y Educacionales",
     badge: "En ambas sedes",
     description:
-      "Profesionales tituladas e inscritas en el Registro Nacional de Prestadores de Salud. Encargadas de la evaluación diagnóstica de ingreso y terapias de estimulación del lenguaje.",
+      "Profesionales tituladas encargadas de la evaluación diagnóstica de ingreso y terapias de estimulación del lenguaje.",
     keyPoints: [
       "Evaluaciones fonoaudiológicas integrales sin costo",
       "Salas de fonoaudiología equipadas en cada sede",
-      "Plan de Apoyo Individualizado (PEI) y seguimiento continuo",
+      "Plan de Apoyo Individualizado y seguimiento continuo",
     ],
     icon: MessageCircle,
-    accentGradient: "from-sky-500 to-cyan-400",
-    badgeStyle: "bg-sky-100 text-sky-800 border-sky-300",
-    borderStyle: "border-sky-200/80 hover:border-sky-400",
-    iconBg: "bg-sky-100 text-sky-700",
+    cardTone: "border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]",
+    iconBg: "bg-primary text-white shadow-[0_3px_0_#082f49]",
   },
   {
     title: "Educación Diferencial",
     role: "Profesoras Especialistas en TEL",
-    badge: "Docencia Especializada",
+    badge: "Docencia especializada",
     description:
-      "Educadoras diferenciales dedicadas por completo a las salas de Medio Mayor, Pre-Kínder y Kínder. Adaptan las bases curriculares con metodologías lúdicas y fonoaudiológicas.",
+      "Educadoras diferenciales dedicadas a Medio Mayor, Pre-Kínder y Kínder, adaptando las bases curriculares con metodologías lúdicas.",
     keyPoints: [
       "Planificaciones pedagógicas adaptadas por nivel",
       "Talleres de conciencia fonológica y apresto escolar",
       "Grupos reducidos por sala para mayor dedicación",
     ],
     icon: GraduationCap,
-    accentGradient: "from-amber-400 to-yellow-400",
-    badgeStyle: "bg-amber-100 text-amber-900 border-amber-300",
-    borderStyle: "border-amber-200/80 hover:border-amber-400",
-    iconBg: "bg-amber-100 text-amber-800",
+    cardTone: "border-action-line bg-surface-warm shadow-[0_6px_0_#fde047]",
+    iconBg: "bg-action text-action-ink shadow-[0_3px_0_#ca8a04]",
   },
   {
     title: "Asistentes de Aula",
     role: "Técnicas en Educación Parvularia",
-    badge: "Cuidado y Afecto",
+    badge: "Cuidado y afecto",
     description:
-      "Técnicas con vocación y calidez que acompañan permanentemente a los párvulos en sala, rutinas de higiene, colación compartida, recreos y contención socioemocional.",
+      "Técnicas con vocación y calidez que acompañan a los párvulos en sala, rutinas de autonomía, colación y recreos.",
     keyPoints: [
       "Acompañamiento cercano durante toda la jornada",
       "Fomento de hábitos de autonomía y autocuidado",
       "Supervisión atenta en patios techados de juegos",
     ],
     icon: Heart,
-    accentGradient: "from-pink-500 to-rose-400",
-    badgeStyle: "bg-pink-100 text-pink-800 border-pink-300",
-    borderStyle: "border-pink-200/80 hover:border-pink-400",
-    iconBg: "bg-pink-100 text-pink-700",
+    cardTone: "border-border bg-surface shadow-[0_6px_0_#cbe6f9]",
+    iconBg: "bg-surface-sunk text-primary ring-2 ring-border",
   },
   {
     title: "Dirección y Convivencia",
     role: "Gestión Pedagógica y Familia",
-    badge: "Vínculo con el Hogar",
+    badge: "Vínculo cercano",
     description:
-      "Equipo de liderazgo enfocado en mantener una comunicación abierta y transparente con padres y apoderados, velando por la gratuidad MINEDUC y el bienestar integral de la comunidad.",
+      "Equipo directivo enfocado en mantener comunicación abierta con apoderados y velar por la gratuidad MINEDUC y el bienestar escolar.",
     keyPoints: [
       "Atención directa y personalizada a los apoderados",
-      "Talleres de parentalidad y orientación en el hogar",
-      "Gestión de matrículas, beneficios y convenios de apoyo",
+      "Orientación para reforzar el lenguaje en el hogar",
+      "Gestión transparente de matrículas y cupos",
     ],
     icon: Users,
-    accentGradient: "from-emerald-500 to-teal-400",
-    badgeStyle: "bg-emerald-100 text-emerald-800 border-emerald-300",
-    borderStyle: "border-emerald-200/80 hover:border-emerald-400",
-    iconBg: "bg-emerald-100 text-emerald-800",
+    cardTone: "border-action-line/80 bg-surface shadow-[0_6px_0_#fde047]",
+    iconBg: "bg-surface-warm text-ink ring-2 ring-action-line",
   },
 ];
 
 export default function TeamSection() {
   return (
-    <section className="py-16 sm:py-24" aria-labelledby="team-title">
+    <section
+      className="bg-paper py-12 sm:py-16"
+      aria-labelledby="team-title"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-action/40 bg-action/25 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-primary-dark shadow-xs mb-3">
-            <HeartHandshake className="h-4 w-4 text-amber-500" aria-hidden="true" />
-            <span>Comunidad y Vocación</span>
-          </div>
+        <div className="max-w-2xl" data-reveal>
+          <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-sunk px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
+            <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
+            Comunidad y vocación
+          </span>
           <h2
             id="team-title"
-            className="font-display font-extrabold tracking-tight text-ink text-3xl sm:text-4xl lg:text-5xl"
+            className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl"
           >
             Nuestro Equipo Multidisciplinario
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+          <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
             Un trabajo coordinado y afectuoso entre fonoaudiólogas, educadoras
-            diferenciales, técnicas en párvulos y equipo directivo para acompañar
-            el desarrollo de cada niño y niña en nuestras dos sedes de Conchalí.
+            diferenciales, técnicas en párvulos y dirección en nuestras dos
+            sedes de Conchalí.
           </p>
         </div>
 
-        {/* Tarjeta institucional de equidad y respaldo entre ambas sedes */}
-        <div className="mx-auto mt-12 max-w-5xl rounded-3xl border-2 border-primary/20 bg-gradient-to-br from-surface via-surface-sunk/40 to-surface p-5 sm:p-8 lg:p-10 shadow-sm">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-border/70 pb-8">
+        {/* Tarjeta Bento resumen de equidad entre sedes */}
+        <div className="mt-8 rounded-[2.25rem] border-2 border-border bg-surface-sunk/65 p-6 sm:p-8 lg:p-9">
+          <div className="flex flex-col items-start justify-between gap-6 border-b border-border pb-7 md:flex-row md:items-center">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-extrabold text-primary mb-3">
-                <Sparkles className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-extrabold text-primary ring-1 ring-border">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 Mismo estándar de calidad y cariño en ambas sedes
               </span>
-              <h3 className="font-display font-extrabold text-ink text-2xl sm:text-3xl leading-snug">
+              <h3 className="mt-3 font-display text-2xl font-bold leading-snug text-ink sm:text-3xl">
                 Equipos completos y dedicados en Conchalí
               </h3>
-              <p className="mt-2 text-sm sm:text-base leading-relaxed text-muted">
+              <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
                 Tanto en Sede Vascongados como en Sede General Gambino contamos
-                con equipos profesionales independientes, estables y
-                comprometidos, asegurando que cada niño reciba la misma calidad de
-                enseñanza y fonoaudiología gratuita.
+                con equipos profesionales estables y comprometidos con cada
+                niño.
               </p>
             </div>
 
-            {/* Fichas compactas de las 2 sedes */}
-            <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0 w-full md:w-auto">
-              <div className="rounded-2xl border border-primary/20 bg-white p-4 shadow-2xs">
+            <div className="flex w-full shrink-0 flex-col gap-3 sm:flex-row md:w-auto md:flex-col">
+              <div className="rounded-2xl border-2 border-border bg-surface px-4 py-3.5">
                 <div className="flex items-center gap-2 text-xs font-extrabold text-primary">
-                  <Building2 className="h-4 w-4" />
+                  <Building2 className="h-4 w-4" aria-hidden="true" />
                   <span>Sede Vascongados 4314</span>
                 </div>
-                <p className="text-[11px] font-semibold text-muted mt-1 flex items-center gap-1">
-                  <MapPin className="h-3 w-3 text-muted" />
+                <p className="mt-1 flex items-center gap-1 text-[11px] font-bold text-muted">
+                  <MapPin className="h-3 w-3" aria-hidden="true" />
                   RBD 26106-8 · Conchalí
                 </p>
               </div>
-
-              <div className="rounded-2xl border border-primary/20 bg-white p-4 shadow-2xs">
-                <div className="flex items-center gap-2 text-xs font-extrabold text-accent">
-                  <Building2 className="h-4 w-4" />
+              <div className="rounded-2xl border-2 border-action-line bg-surface-warm px-4 py-3.5">
+                <div className="flex items-center gap-2 text-xs font-extrabold text-ink">
+                  <Building2 className="h-4 w-4 text-primary" aria-hidden="true" />
                   <span>Sede Gral. Gambino 4613</span>
                 </div>
-                <p className="text-[11px] font-semibold text-muted mt-1 flex items-center gap-1">
-                  <MapPin className="h-3 w-3 text-muted" />
+                <p className="mt-1 flex items-center gap-1 text-[11px] font-bold text-muted">
+                  <MapPin className="h-3 w-3" aria-hidden="true" />
                   RBD 10375-6 · Conchalí
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Tres sellos de confianza compartidos */}
-          <div className="mt-8 grid gap-6 sm:grid-cols-3">
-            <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <ShieldCheck className="h-5 w-5" />
+          <div className="mt-7 grid gap-5 sm:grid-cols-3">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-surface text-primary ring-2 ring-border">
+                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h4 className="text-xs sm:text-sm font-extrabold text-ink">
+                <h4 className="font-display text-sm font-bold text-ink">
                   Habilitadas por MINEDUC y Salud
                 </h4>
-                <p className="mt-1 text-xs text-muted leading-relaxed">
-                  Títulos reconocidos por el Estado y especialización clínica en TEL.
+                <p className="mt-1 text-xs leading-relaxed text-muted">
+                  Títulos reconocidos y especialización en lenguaje infantil.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 text-amber-800">
-                <Smile className="h-5 w-5" />
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-action text-action-ink shadow-[0_2px_0_#ca8a04]">
+                <Smile className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h4 className="text-xs sm:text-sm font-extrabold text-ink">
+                <h4 className="font-display text-sm font-bold text-ink">
                   Atención en Grupos Reducidos
                 </h4>
-                <p className="mt-1 text-xs text-muted leading-relaxed">
-                  Cupos limitados por sala para garantizar dedicación personal a cada niño.
+                <p className="mt-1 text-xs leading-relaxed text-muted">
+                  Cupos limitados por sala para dedicación personal a cada niño.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pink-500/15 text-pink-700">
-                <Heart className="h-5 w-5" />
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-[0_2px_0_#082f49]">
+                <Heart className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h4 className="text-xs sm:text-sm font-extrabold text-ink">
+                <h4 className="font-display text-sm font-bold text-ink">
                   Canal Abierto con las Familias
                 </h4>
-                <p className="mt-1 text-xs text-muted leading-relaxed">
-                  Reuniones periódicas, informes semestrales y comunicación constante.
+                <p className="mt-1 text-xs leading-relaxed text-muted">
+                  Reuniones periódicas, informes y comunicación constante.
                 </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Las 4 Áreas Profesionales Interdisciplinarias */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 4 Áreas Profesionales */}
+        <div
+          className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          data-reveal-group
+        >
           {teamAreasData.map((area) => {
             const Icon = area.icon;
             return (
               <article
                 key={area.title}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border-2 bg-surface shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${area.borderStyle}`}
+                className={`bento-tile flex flex-col justify-between border-2 p-6 ${area.cardTone}`}
               >
-                {/* Franja superior de color */}
-                <div className={`h-2.5 w-full bg-gradient-to-r ${area.accentGradient}`} />
-
-                <div className="p-6 sm:p-7">
-                  {/* Top: Icono + Badge */}
-                  <div className="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <div className="mb-4 flex items-center justify-between gap-2">
                     <div
-                      className={`flex h-12 w-12 items-center justify-center rounded-2xl shadow-xs transition-transform duration-300 group-hover:scale-110 ${area.iconBg}`}
+                      className={`flex h-12 w-12 items-center justify-center rounded-2xl ${area.iconBg}`}
                     >
                       <Icon className="h-6 w-6" aria-hidden="true" />
                     </div>
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${area.badgeStyle}`}
-                    >
+                    <span className="rounded-full bg-surface px-3 py-1 text-[11px] font-extrabold text-ink shadow-2xs">
                       {area.badge}
                     </span>
                   </div>
 
-                  <h3 className="font-display font-extrabold text-ink text-xl leading-tight">
+                  <h3 className="font-display text-xl font-bold leading-snug text-ink">
                     {area.title}
                   </h3>
-
-                  <p className="mt-1 text-xs font-bold text-primary">
+                  <p className="mt-1 text-xs font-extrabold text-primary">
                     {area.role}
                   </p>
-
-                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-muted">
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
                     {area.description}
                   </p>
 
-                  <div className="mt-5 border-t border-border/60 pt-4">
-                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-ink mb-2">
-                      Rol fundamental:
-                    </p>
-                    <ul className="space-y-1.5">
-                      {area.keyPoints.map((point) => (
-                        <li
-                          key={point}
-                          className="flex items-start gap-1.5 text-xs text-muted leading-tight"
-                        >
-                          <CheckCircle2
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600"
-                            aria-hidden="true"
-                          />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <ul className="mt-4 space-y-2 rounded-2xl bg-surface/85 p-3.5">
+                    {area.keyPoints.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2 text-xs font-semibold leading-snug text-muted"
+                      >
+                        <CheckCircle2
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary"
+                          aria-hidden="true"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <div className="bg-paper px-6 py-3 text-[11px] font-bold text-primary border-t border-border/50 flex items-center justify-between">
-                  <span>Presentes en ambas sedes</span>
+                <div className="mt-4 flex items-center justify-between pt-2 text-[11px] font-extrabold text-primary">
+                  <span>En ambas sedes</span>
                   <span className="text-muted">100% Gratuito</span>
                 </div>
               </article>

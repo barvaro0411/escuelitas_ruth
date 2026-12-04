@@ -8,9 +8,7 @@ export const metadata: Metadata = {
   title: "Términos de Uso",
   description:
     "Condiciones generales de uso del sitio web oficial de Escuela de Lenguaje Ruth.",
-  alternates: {
-    canonical: "/terminos",
-  },
+  alternates: { canonical: "/terminos" },
   openGraph: {
     title: "Términos de Uso | Escuela de Lenguaje Ruth",
     description:
@@ -29,19 +27,19 @@ export const metadata: Metadata = {
 
 export default function TerminosPage() {
   return (
-    <>
+    <div className="overflow-hidden bg-paper">
       <PageHero
-        variant="light"
         eyebrow="Información legal"
         eyebrowIcon={FileText}
         title="Términos de Uso"
+        lead="Condiciones generales de acceso y uso del sitio web informativo de Escuela de Lenguaje Ruth."
       />
 
-      <div className="py-16 sm:py-20 bg-paper">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="prose prose-lg max-w-none text-muted leading-relaxed space-y-6">
-            <p>
-              <strong>Última actualización:</strong> 24 de agosto de 2026.
+      <div className="bg-paper pb-18 pt-4">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="space-y-5 rounded-[2rem] border-2 border-border bg-surface p-6 text-base leading-relaxed text-muted shadow-[0_6px_0_#bae6fd] sm:p-9">
+            <p className="inline-flex rounded-full bg-surface-sunk px-3.5 py-1 text-xs font-extrabold text-primary">
+              Última actualización: 24 de agosto de 2026
             </p>
             <p>
               Este sitio entrega información institucional, de admisión y
@@ -58,16 +56,19 @@ export default function TerminosPage() {
               Los enlaces externos, como Google Maps, WhatsApp o Instagram,
               funcionan bajo las políticas de sus respectivas plataformas.
             </p>
+
+            <div className="pt-3">
+              <Link
+                href="/matriculas-2027-conchali"
+                className="btn-primary-glow inline-flex min-h-12 items-center gap-2 rounded-2xl bg-primary px-6 py-3 text-sm font-extrabold text-white hover:bg-primary-dark"
+              >
+                <span>Ver matrículas 2027</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          <Link
-            href="/matriculas-2027-conchali"
-            className="mt-10 inline-flex items-center px-7 py-4 rounded-2xl bg-primary text-white font-extrabold hover:bg-primary-dark transition-colors"
-          >
-            Ver matrículas 2027
-            <ArrowRight className="ml-3 h-5 w-5" />
-          </Link>
         </div>
       </div>
-    </>
+    </div>
   );
 }

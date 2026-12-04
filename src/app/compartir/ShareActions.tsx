@@ -13,7 +13,6 @@ export default function ShareActions() {
   const shareText =
     "Escuela de Lenguaje Ruth en Conchalí: Educación 100% gratuita y evaluación fonoaudiológica sin costo para niños de 3 a 5 años con TEL.";
 
-
   const handleShare = async () => {
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
@@ -51,25 +50,25 @@ export default function ShareActions() {
       <button
         type="button"
         onClick={handleShare}
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-white/10 px-5 py-3 text-sm font-extrabold text-white backdrop-blur-sm transition-all hover:bg-white/20 active:scale-95 cursor-pointer"
+        className="btn-primary-glow inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-extrabold text-white hover:bg-primary-dark cursor-pointer"
       >
-        <Share2 className="h-4 w-4 shrink-0 text-accent-on-dark" />
+        <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span>Compartir con un contacto</span>
       </button>
 
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-xs font-semibold text-white/80 transition-all hover:bg-white/5 hover:text-white cursor-pointer"
+        className="btn-soft-tactile inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border-2 border-border bg-paper px-4 py-2.5 text-xs font-extrabold text-primary hover:border-primary cursor-pointer"
       >
         {shareCopied ? (
           <>
-            <Check className="h-3.5 w-3.5 text-emerald-400" />
-            <span>¡Copiado!</span>
+            <Check className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+            <span>¡Enlace copiado!</span>
           </>
         ) : (
           <>
-            <Copy className="h-3.5 w-3.5 text-white/60" />
+            <Copy className="h-4 w-4" aria-hidden="true" />
             <span>Copiar enlace directo</span>
           </>
         )}

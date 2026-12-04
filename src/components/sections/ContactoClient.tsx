@@ -84,8 +84,8 @@ export default function ContactoClient() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 pt-32 pb-24 text-center">
-          <p className="text-lg font-extrabold text-primary">
+        <div className="flex min-h-[60vh] flex-col items-center justify-center bg-paper px-4 pb-24 pt-32 text-center">
+          <p className="font-display text-lg font-bold text-primary">
             Cargando formulario…
           </p>
         </div>
@@ -190,7 +190,8 @@ function ContactoForm() {
       description: "Revisa el mensaje en WhatsApp y envíalo cuando gustes.",
       action: {
         label: "Reabrir",
-        onClick: () => window.open(whatsappUrl, "_blank", "noopener,noreferrer"),
+        onClick: () =>
+          window.open(whatsappUrl, "_blank", "noopener,noreferrer"),
       },
     });
   };
@@ -213,54 +214,73 @@ function ContactoForm() {
     }
   };
 
+  const fieldClass =
+    "min-h-12 w-full rounded-2xl border-2 border-border bg-paper px-4 py-3 text-base font-bold text-ink outline-none transition-colors hover:border-sky-bright focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/15";
+
   return (
-    <div className="relative overflow-hidden bg-paper pt-32 pb-20">
+    <div className="relative isolate overflow-hidden bg-paper pb-18 pt-22 sm:pt-26">
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-surface-sunk blur-2xl" />
+        <div className="absolute -right-20 top-6 h-80 w-80 rounded-full bg-surface-warm blur-2xl" />
+        <div className="dot-pattern absolute inset-0 opacity-45 [mask-image:radial-gradient(75%_65%_at_50%_28%,#000,transparent)]" />
+      </div>
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-8 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-            Contacto y admisión
-          </p>
-          <h1 className="mt-2 font-display font-extrabold leading-tight text-ink text-4xl sm:text-5xl">
-            Consulta cupos y agenda tu evaluación
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-            Completa solo los datos necesarios. Se abrirá WhatsApp para que
-            revises la consulta antes de enviarla.
-          </p>
-          <a
-            href={quickWhatsAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cta="contacto-directo"
-            className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-action px-5 py-3 text-sm font-extrabold text-action-ink transition-all hover:bg-action-hover btn-action-glow"
-          >
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            Consultar por WhatsApp sin formulario
-          </a>
+        {/* Cabecera Bento compacta para mantener el formulario visible de entrada en móvil */}
+        <div className="relative mb-5 overflow-hidden rounded-[2rem] border-2 border-border bg-surface p-5 shadow-[0_12px_30px_-16px_rgba(12,74,110,0.16)] sm:mb-7 sm:p-8">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="inline-flex rounded-full border border-border bg-surface-sunk px-3 py-1 text-xs font-extrabold text-primary">
+                Contacto y admisión 2027
+              </p>
+              <h1 className="mt-2.5 font-display text-2xl font-bold leading-tight text-ink sm:text-4xl">
+                Consulta cupos y agenda tu{" "}
+                <span className="marker-yellow text-ink">evaluación</span>
+              </h1>
+              <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+                Completa los datos básicos y abriremos WhatsApp con tu consulta
+                lista para revisar antes de enviarla.
+              </p>
+            </div>
+            <a
+              href={quickWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="contacto-directo"
+              className="btn-action-glow inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-action px-5 py-3 text-sm font-extrabold text-action-ink hover:bg-action-hover"
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              <span>WhatsApp sin formulario</span>
+            </a>
+          </div>
         </div>
 
-        <div className="grid items-start gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-          <section data-cta="formulario-contacto" className="relative overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-xs sm:p-9">
-            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-primary via-action to-primary" aria-hidden="true" />
-            <div className="mb-7">
-              <h2 className="font-display font-extrabold text-ink text-3xl sm:text-4xl">
+        <div className="grid items-start gap-6 lg:grid-cols-12">
+          <section
+            data-cta="formulario-contacto"
+            className="rounded-[2rem] border-2 border-border bg-surface p-5 shadow-[0_6px_0_#bae6fd] sm:p-8 lg:col-span-7"
+          >
+            <div className="mb-5">
+              <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
                 Cuéntanos cómo orientarte
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                Los campos marcados como obligatorios nos permiten responderte.
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">
                 El diagnóstico previo no es necesario para escribirnos.
               </p>
             </div>
 
             <form
               onSubmit={handleSubmit(onSubmit)}
-              className="space-y-5"
+              className="space-y-4"
               noValidate
             >
               <div>
                 <label
                   htmlFor="nombreApoderado"
-                  className="mb-2 block text-sm font-extrabold text-ink"
+                  className="mb-1.5 block text-sm font-extrabold text-ink"
                 >
                   Nombre del apoderado/a{" "}
                   <span className="font-semibold text-muted">
@@ -287,14 +307,14 @@ function ContactoForm() {
                       value.trim().length > 0 ||
                       "Escribe tu nombre para poder orientarte.",
                   })}
-                  className="min-h-12 w-full rounded-xl border border-border bg-surface px-4 py-3 text-base font-semibold text-ink outline-none transition-colors focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/10"
+                  className={fieldClass}
                   placeholder="Ej.: María González"
                 />
                 {errors.nombreApoderado && (
                   <p
                     id="nombreApoderado-error"
                     role="alert"
-                    className="mt-1 text-sm font-semibold text-red-700"
+                    className="mt-1 text-sm font-bold text-red-700"
                   >
                     {errors.nombreApoderado.message}
                   </p>
@@ -304,7 +324,7 @@ function ContactoForm() {
               <div>
                 <label
                   htmlFor="telefono"
-                  className="mb-2 block text-sm font-extrabold text-ink"
+                  className="mb-1.5 block text-sm font-extrabold text-ink"
                 >
                   Teléfono o WhatsApp{" "}
                   <span className="font-semibold text-muted">
@@ -340,25 +360,25 @@ function ContactoForm() {
                       );
                     },
                   })}
-                  className="min-h-12 w-full rounded-xl border border-border bg-surface px-4 py-3 text-base font-semibold text-ink outline-none transition-colors focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/10"
+                  className={fieldClass}
                   placeholder="+56 9 1234 5678"
                 />
                 {errors.telefono && (
                   <p
                     id="telefono-error"
                     role="alert"
-                    className="mt-1 text-sm font-semibold text-red-700"
+                    className="mt-1 text-sm font-bold text-red-700"
                   >
                     {errors.telefono.message}
                   </p>
                 )}
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="fechaNacimiento"
-                    className="mb-2 block text-sm font-extrabold text-ink"
+                    className="mb-1.5 block text-sm font-extrabold text-ink"
                   >
                     Fecha de nacimiento{" "}
                     <span className="font-semibold text-muted">(opcional)</span>
@@ -369,13 +389,13 @@ function ContactoForm() {
                     min={birthdateInputBounds.min}
                     max={birthdateInputBounds.max}
                     {...register("fechaNacimiento")}
-                    className="min-h-12 w-full rounded-xl border border-border bg-surface px-4 py-3 text-base font-semibold text-ink outline-none transition-colors focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/10"
+                    className={fieldClass}
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="comuna"
-                    className="mb-2 block text-sm font-extrabold text-ink"
+                    className="mb-1.5 block text-sm font-extrabold text-ink"
                   >
                     Comuna{" "}
                     <span className="font-semibold text-muted">(opcional)</span>
@@ -386,17 +406,17 @@ function ContactoForm() {
                     autoComplete="address-level2"
                     maxLength={80}
                     {...register("comuna")}
-                    className="min-h-12 w-full rounded-xl border border-border bg-surface px-4 py-3 text-base font-semibold text-ink outline-none transition-colors focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/10"
+                    className={fieldClass}
                     placeholder="Ej.: Conchalí"
                   />
                 </div>
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="sede"
-                    className="mb-2 block text-sm font-extrabold text-ink"
+                    className="mb-1.5 block text-sm font-extrabold text-ink"
                   >
                     Sede de preferencia{" "}
                     <span className="font-semibold text-muted">(opcional)</span>
@@ -405,7 +425,7 @@ function ContactoForm() {
                     id="sede"
                     {...register("sede")}
                     defaultValue=""
-                    className="min-h-12 w-full rounded-xl border border-border bg-surface px-4 py-3 text-base font-semibold text-ink outline-none transition-colors focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/10"
+                    className={fieldClass}
                   >
                     <option value="">Aún no lo sé</option>
                     {campuses.map((campus) => (
@@ -418,7 +438,7 @@ function ContactoForm() {
                 <div>
                   <label
                     htmlFor="jornada"
-                    className="mb-2 block text-sm font-extrabold text-ink"
+                    className="mb-1.5 block text-sm font-extrabold text-ink"
                   >
                     Jornada preferida{" "}
                     <span className="font-semibold text-muted">(opcional)</span>
@@ -427,7 +447,7 @@ function ContactoForm() {
                     id="jornada"
                     {...register("jornada")}
                     defaultValue=""
-                    className="min-h-12 w-full rounded-xl border border-border bg-surface px-4 py-3 text-base font-semibold text-ink outline-none transition-colors focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/10"
+                    className={fieldClass}
                   >
                     <option value="">Cualquiera disponible</option>
                     <option value="Mañana">Mañana</option>
@@ -439,7 +459,7 @@ function ContactoForm() {
               <div>
                 <label
                   htmlFor="mensaje"
-                  className="mb-2 block text-sm font-extrabold text-ink"
+                  className="mb-1.5 block text-sm font-extrabold text-ink"
                 >
                   Mensaje{" "}
                   <span className="font-semibold text-muted">(opcional)</span>
@@ -449,13 +469,13 @@ function ContactoForm() {
                   maxLength={500}
                   rows={4}
                   {...register("mensaje")}
-                  className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-base font-semibold text-ink outline-none transition-colors focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/10"
+                  className="w-full resize-y rounded-2xl border-2 border-border bg-paper px-4 py-3 text-base font-bold text-ink outline-none transition-colors hover:border-sky-bright focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/15"
                   placeholder="Cuéntanos qué necesitas saber…"
                 />
               </div>
 
               <div>
-                <label className="flex items-start gap-3 rounded-xl border border-border bg-surface p-4 text-sm leading-relaxed text-muted">
+                <label className="flex items-start gap-3 rounded-2xl border-2 border-border bg-paper p-4 text-sm leading-relaxed text-muted">
                   <input
                     type="checkbox"
                     aria-required="true"
@@ -482,7 +502,7 @@ function ContactoForm() {
                 {errors.consent && (
                   <p
                     role="alert"
-                    className="mt-1 text-sm font-semibold text-red-700"
+                    className="mt-1 text-sm font-bold text-red-700"
                   >
                     {errors.consent.message}
                   </p>
@@ -491,17 +511,17 @@ function ContactoForm() {
 
               <button
                 type="submit"
-                className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-base font-extrabold text-white transition-colors hover:bg-primary-dark focus-visible:ring-4 focus-visible:ring-primary/20 cursor-pointer"
+                className="btn-primary-glow inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3.5 text-base font-extrabold text-white hover:bg-primary-dark cursor-pointer"
               >
                 <Send className="h-5 w-5" aria-hidden="true" />
-                Abrir WhatsApp con mi consulta
+                <span>Abrir WhatsApp con mi consulta</span>
               </button>
 
               {preparedSubmission && (
                 <div
                   role="status"
                   aria-live="polite"
-                  className="rounded-2xl border border-emerald-300 bg-emerald-50/80 p-5 text-left"
+                  className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-5 text-left"
                 >
                   <div className="flex items-start gap-3">
                     <CheckCircle2
@@ -509,40 +529,47 @@ function ContactoForm() {
                       aria-hidden="true"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="font-display text-base font-extrabold text-ink">
+                      <p className="font-display text-base font-bold text-ink">
                         Tu consulta quedó preparada
                       </p>
                       <p className="mt-1 text-xs leading-relaxed text-muted sm:text-sm">
-                        Si WhatsApp no se abrió (por ejemplo, desde el navegador
-                        de Instagram o sin sesión en el computador), puedes
-                        reabrirlo, copiar el texto o enviarlo por correo:
+                        Si WhatsApp no se abrió, puedes reabrirlo, copiar el
+                        texto o enviarlo por correo:
                       </p>
                       <div className="mt-4 flex flex-wrap gap-2">
                         <a
                           href={preparedSubmission.whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-action px-3.5 py-2 text-xs font-extrabold text-primary-dark transition-colors hover:bg-action-hover"
+                          className="btn-action-glow inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-action px-3.5 py-2 text-xs font-extrabold text-action-ink hover:bg-action-hover"
                         >
-                          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                          Reabrir WhatsApp
+                          <MessageCircle
+                            className="h-4 w-4"
+                            aria-hidden="true"
+                          />
+                          <span>Reabrir WhatsApp</span>
                         </a>
                         <button
                           type="button"
                           onClick={handleCopyPrepared}
-                          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-primary hover:text-primary cursor-pointer"
+                          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border-2 border-border bg-surface px-3.5 py-2 text-xs font-extrabold text-ink transition-colors hover:border-primary hover:text-primary cursor-pointer"
                         >
                           {copied ? (
-                            <Check className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                            <Check
+                              className="h-4 w-4 text-emerald-700"
+                              aria-hidden="true"
+                            />
                           ) : (
                             <Copy className="h-4 w-4" aria-hidden="true" />
                           )}
-                          <span>{copied ? "Mensaje copiado" : "Copiar texto"}</span>
+                          <span>
+                            {copied ? "Mensaje copiado" : "Copiar texto"}
+                          </span>
                         </button>
                         <button
                           type="button"
                           onClick={() => onEmailSubmit(preparedSubmission.data)}
-                          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-bold text-ink transition-colors hover:border-primary hover:text-primary cursor-pointer"
+                          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border-2 border-border bg-surface px-3.5 py-2 text-xs font-extrabold text-ink transition-colors hover:border-primary hover:text-primary cursor-pointer"
                         >
                           <Mail className="h-4 w-4" aria-hidden="true" />
                           <span>Enviar por correo</span>
@@ -553,10 +580,7 @@ function ContactoForm() {
                 </div>
               )}
 
-              {/* El botón abre WhatsApp en otra pestaña con el mensaje ya
-                  redactado. Sin avisarlo, en móvil parece que el formulario se
-                  perdió y la consulta se abandona a un paso del final. */}
-              <p className="text-center text-sm text-muted">
+              <p className="text-center text-xs font-semibold text-muted sm:text-sm">
                 Se abrirá WhatsApp con tus datos ya escritos. Tú revisas el
                 mensaje y decides si lo envías.
               </p>
@@ -568,15 +592,15 @@ function ContactoForm() {
                 <button
                   type="button"
                   onClick={handleSubmit(onEmailSubmit)}
-                  className="font-extrabold text-primary underline underline-offset-2 hover:text-primary-dark cursor-pointer inline p-0 bg-transparent border-none text-inherit text-sm"
+                  className="inline cursor-pointer border-none bg-transparent p-0 text-sm font-extrabold text-primary underline underline-offset-2 hover:text-primary-dark"
                 >
                   Envíanos estos datos por correo
                 </button>
-                . Se abrirá tu aplicación de email con el mensaje redactado.
+                .
               </p>
             </form>
 
-            <div className="mt-7 border-t border-border pt-6 text-center">
+            <div className="mt-6 border-t border-border pt-5 text-center">
               <p className="text-sm font-semibold text-muted">
                 ¿Prefieres escribir directamente?
               </p>
@@ -585,67 +609,72 @@ function ContactoForm() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Abrir WhatsApp directo"
-                className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-dark"
+                className="mt-2 inline-flex items-center gap-2 text-sm font-extrabold text-primary hover:text-primary-dark"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                Abrir WhatsApp directo
+                <span>Abrir WhatsApp directo</span>
               </a>
             </div>
           </section>
 
-          <aside className="space-y-4">
-            <div className="rounded-2xl bg-primary-dark p-7 text-white">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-on-dark">
+          <aside className="space-y-5 lg:col-span-5">
+            <div className="rounded-[2rem] border-2 border-action-line bg-surface-warm p-6 shadow-[0_6px_0_#fde047] sm:p-7">
+              <span className="inline-flex rounded-full bg-surface px-3 py-1 text-xs font-extrabold text-primary ring-1 ring-border">
                 Dónde encontrarnos
-              </p>
-              <h2 className="mt-2 font-display font-extrabold text-2xl">
+              </span>
+              <h2 className="mt-3 font-display text-2xl font-bold text-ink">
                 Dos sedes en Conchalí
               </h2>
-              <div className="mt-6 space-y-5">
+              <div className="mt-5 space-y-3.5">
                 {siteConfig.contact.addresses.map((address) => (
-                  <div key={address.id}>
-                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-on-dark">
-                      {address.name}
-                    </p>
-                    <p className="mt-1 text-xs font-semibold text-white/80">
-                      RBD {address.rbd}
-                    </p>
+                  <div
+                    key={address.id}
+                    className="rounded-2xl border border-action-line/70 bg-surface p-4"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-display text-base font-bold text-ink">
+                        {address.name}
+                      </p>
+                      <span className="rounded-full bg-surface-sunk px-2.5 py-0.5 text-[11px] font-extrabold text-primary">
+                        RBD {address.rbd}
+                      </span>
+                    </div>
                     <a
                       href={address.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 inline-flex items-start gap-2 text-sm font-semibold text-white/80 hover:text-white"
+                      className="mt-1.5 inline-flex items-start gap-2 text-sm font-bold text-primary hover:underline"
                     >
                       <MapPin
-                        className="mt-0.5 h-4 w-4 shrink-0 text-accent-on-dark"
+                        className="mt-0.5 h-4 w-4 shrink-0"
                         aria-hidden="true"
                       />
-                      {address.label}
+                      <span>{address.label}</span>
                     </a>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border bg-surface p-6 shadow-xs">
-              <h2 className="font-display font-extrabold text-ink text-2xl">
+            <div className="rounded-[2rem] border-2 border-border bg-surface p-6 shadow-[0_6px_0_#bae6fd] sm:p-7">
+              <h2 className="font-display text-2xl font-bold text-ink">
                 Canales directos
               </h2>
-              <div className="mt-5 space-y-3.5 text-sm font-semibold text-muted">
+              <div className="mt-4 space-y-3 text-sm font-bold text-ink">
                 <a
                   href={siteConfig.contact.phone.href}
-                  className="flex items-center gap-3 rounded-xl border border-border/60 bg-paper px-3.5 py-2.5 transition-colors hover:border-primary/40 hover:text-primary"
+                  className="flex items-center gap-3 rounded-2xl border-2 border-border bg-paper px-4 py-3 transition-colors hover:border-primary hover:text-primary"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-sunk text-primary">
                     <Phone className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <span>{siteConfig.contact.phone.label}</span>
                 </a>
                 <a
                   href={siteConfig.contact.email.href}
-                  className="flex items-center gap-3 break-all rounded-xl border border-border/60 bg-paper px-3.5 py-2.5 transition-colors hover:border-primary/40 hover:text-primary"
+                  className="flex items-center gap-3 break-all rounded-2xl border-2 border-border bg-paper px-4 py-3 transition-colors hover:border-primary hover:text-primary"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-sunk text-primary">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <span>{siteConfig.contact.email.label}</span>
@@ -655,14 +684,14 @@ function ContactoForm() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram oficial de Escuelitas Ruth"
-                  className="flex items-center gap-3 rounded-xl border border-border/60 bg-paper px-3.5 py-2.5 transition-colors hover:border-pink-300 hover:text-pink-600"
+                  className="flex items-center gap-3 rounded-2xl border-2 border-border bg-paper px-4 py-3 transition-colors hover:border-pink-300 hover:text-pink-700"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-pink-50 text-pink-600">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pink-50 text-pink-600">
                     <Instagram className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span>Instagram: @escuelitasruthoficial_</span>
+                  <span>@escuelitasruthoficial_</span>
                 </a>
-                <p className="flex items-start gap-3 rounded-xl border border-border/60 bg-surface-sunk/60 px-3.5 py-3 text-xs leading-relaxed text-ink/85 sm:text-sm">
+                <p className="flex items-start gap-3 rounded-2xl border-2 border-border bg-surface-sunk/70 px-4 py-3 text-xs font-semibold leading-relaxed text-ink/85 sm:text-sm">
                   <Clock
                     className="mt-0.5 h-4 w-4 shrink-0 text-primary"
                     aria-hidden="true"

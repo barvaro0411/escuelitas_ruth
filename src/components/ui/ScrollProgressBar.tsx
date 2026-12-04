@@ -34,16 +34,13 @@ export default function ScrollProgressBar() {
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 z-[60] h-1 bg-transparent pointer-events-none"
+      className="pointer-events-none fixed left-0 right-0 top-0 z-[60] h-[3px] bg-transparent"
       aria-hidden="true"
     >
       <div
-        className="relative h-full bg-gradient-to-r from-primary via-action to-action-hover transition-[width] duration-150 ease-out"
+        className="h-full bg-gradient-to-r from-sky-bright via-primary to-action transition-[width] duration-150 ease-out"
         style={{ width: `${scrollProgress}%` }}
-      >
-        {/* Punto de brillo en la punta del indicador */}
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full bg-action shadow-[0_0_10px_2px_rgba(250,204,21,0.85)]" />
-      </div>
+      />
     </div>
   );
 }

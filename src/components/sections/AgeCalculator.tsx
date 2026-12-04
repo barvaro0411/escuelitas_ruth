@@ -15,7 +15,6 @@ import {
   MessageCircle,
   Sparkles,
 } from "lucide-react";
-import VoiceContour from "@/components/ui/VoiceContour";
 import { createWhatsAppUrl } from "@/lib/site";
 import {
   admissionCutoff,
@@ -173,23 +172,17 @@ const MESES = [
 ];
 
 const DIAS = Array.from({ length: 31 }, (_, index) => index + 1);
-// El rango cubre a quienes podrían postular al proceso vigente.
 const ANIOS = Array.from(
   { length: 8 },
   (_, index) => admissionCutoff.year - 8 + index,
 );
+const QUICK_YEARS = [
+  admissionCutoff.year - 3,
+  admissionCutoff.year - 4,
+  admissionCutoff.year - 5,
+];
 
-/**
- * Trae el resultado a la vista cuando queda fuera de ella.
- *
- * En móvil el formulario y el resultado van apilados: al tocar «Calcular» el
- * resultado aparecía bajo el borde inferior y en pantalla solo cambiaba el
- * botón «Limpiar». En escritorio van lado a lado y casi siempre ya se ve, así
- * que primero se comprueba y solo se desplaza si hace falta.
- */
 function revealResult(region: HTMLElement, action: HTMLElement) {
-  // Lo que tapan la cabecera y la barra fija de matrícula ya está declarado
-  // como `scroll-padding` en globals.css: se reutiliza en vez de medirlas.
   const root = getComputedStyle(document.documentElement);
   const visibleTop = parseFloat(root.scrollPaddingTop) || 0;
   const visibleBottom =
@@ -204,15 +197,12 @@ function revealResult(region: HTMLElement, action: HTMLElement) {
     "(prefers-reduced-motion: reduce)",
   ).matches;
   region.scrollIntoView({
-    // «auto» sigue al CSS, que con movimiento reducido ya anula el scroll suave.
     behavior: prefersReducedMotion ? "auto" : "smooth",
     block: "start",
   });
 }
 
 export default function AgeCalculator() {
-  // Tres selectores en vez de <input type="date">: el formato del campo nativo
-  // depende del idioma del navegador y llegaba a mostrarse como mm/dd/yyyy.
   const [day, setDay] = useState("");
   const [month, setMonth] = useState("");
   const [year, setYear] = useState("");
@@ -234,10 +224,7 @@ export default function AgeCalculator() {
       status: calculated?.status ?? "invalid",
       level: calculated?.levelName ?? "none",
     });
-    // El resultado se pinta antes de medir dónde quedó.
     flushSync(() => setHasCalculated(true));
-    // Sin la acción no hay resultado: la fecha no es válida y el aviso de error
-    // ya se ve junto al botón.
     if (resultRegionRef.current && resultActionRef.current) {
       revealResult(resultRegionRef.current, resultActionRef.current);
     }
@@ -250,10 +237,10 @@ export default function AgeCalculator() {
     setHasCalculated(false);
   };
 
-  const selectClass = `block w-full min-w-0 cursor-pointer rounded-xl border-2 bg-surface-sunk px-3 py-3 text-sm font-semibold text-ink outline-none transition-all duration-200 focus:bg-surface focus:ring-4 ${
+  const selectClass = `block w-full min-w-0 cursor-pointer rounded-2xl border-2 bg-paper px-2 py-3 text-sm font-bold text-ink outline-none transition-all duration-200 focus:bg-surface focus:ring-4 sm:px-3 ${
     hasDateError
       ? "border-red-500 focus:border-red-600 focus:ring-red-500/15"
-      : "border-border/80 focus:border-primary focus:ring-primary/20 hover:border-primary/40"
+      : "border-border focus:border-primary focus:ring-primary/15 hover:border-sky-bright"
   }`;
 
   const formattedDate = birthdate
@@ -283,432 +270,426 @@ export default function AgeCalculator() {
     : "/contacto";
 
   return (
-    <section data-cta="calculadora" className="relative w-full overflow-hidden border-b border-border bg-paper py-14 sm:py-20 lg:py-24">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Encabezado compacto en móvil */}
-        <div className="mb-6 sm:mb-8 lg:mb-10 max-w-3xl" data-reveal>
-          <div className="inline-flex items-center gap-2 rounded-full bg-surface-sunk px-3.5 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-accent border border-accent/20 shadow-xs mb-3">
-            <Sparkles size={14} className="shrink-0 text-action" />
-            Calculadora de Nivel 2027
-          </div>
-
-          <h2 className="mb-3 font-extrabold tracking-tight text-ink font-display leading-tight text-3xl sm:text-4xl">
-            ¿Qué nivel le corresponde a tu hijo?
-          </h2>
-
-          <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-muted">
-            Ingresa la fecha de nacimiento para conocer el nivel educativo y
-            orientación según la edad al <strong>31 de marzo de 2027</strong>.
-          </p>
-
-          <VoiceContour
-            variant="rule"
-            className="mt-6 h-4 w-full max-w-md text-accent/45"
-          />
-        </div>
-
-        {/* Grid: 1 columna en móvil, 2 en desktop */}
-        <div className="grid min-w-0 grid-cols-1 items-start gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-8">
-          {/* Panel de entrada */}
-          <form
-            noValidate
-            onSubmit={handleSubmit}
-            className="relative min-w-0 w-full overflow-hidden rounded-2xl border border-border/80 bg-surface p-5 sm:p-7 lg:col-span-5 lg:p-8 shadow-xs"
-          >
-            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-primary via-action to-primary" aria-hidden="true" />
-            <fieldset
-              aria-invalid={hasDateError}
-              aria-describedby={
-                hasDateError ? "birthdate-error" : "birthdate-help"
-              }
-            >
-              <legend className="sr-only">Fecha de nacimiento</legend>
-
-              <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Calendar className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <p className="font-display text-sm font-extrabold leading-tight text-ink sm:text-base">
-                    Fecha de nacimiento
-                  </p>
-                  <p className="text-[10px] font-semibold text-muted sm:text-xs">
-                    Edad calculada al 31 de marzo de 2027
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-[1fr_1.5fr_1fr] gap-2">
-                <div>
-                  <label
-                    htmlFor="birth-day"
-                    className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.1em] text-muted"
-                  >
-                    Día
-                  </label>
-                  <select
-                    id="birth-day"
-                    value={day}
-                    onChange={(event) => {
-                      setDay(event.target.value);
-                      setHasCalculated(false);
-                    }}
-                    className={selectClass}
-                  >
-                    <option value="">—</option>
-                    {DIAS.map((value) => (
-                      <option key={value} value={value}>
-                        {value}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="birth-month"
-                    className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.1em] text-muted"
-                  >
-                    Mes
-                  </label>
-                  <select
-                    id="birth-month"
-                    value={month}
-                    onChange={(event) => {
-                      setMonth(event.target.value);
-                      setHasCalculated(false);
-                    }}
-                    className={selectClass}
-                  >
-                    <option value="">—</option>
-                    {MESES.map((name, index) => (
-                      <option key={name} value={index + 1}>
-                        {name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="birth-year"
-                    className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.1em] text-muted"
-                  >
-                    Año
-                  </label>
-                  <select
-                    id="birth-year"
-                    value={year}
-                    onChange={(event) => {
-                      setYear(event.target.value);
-                      setHasCalculated(false);
-                    }}
-                    className={selectClass}
-                  >
-                    <option value="">—</option>
-                    {ANIOS.map((value) => (
-                      <option key={value} value={value}>
-                        {value}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            </fieldset>
-
-            {hasDateError ? (
-              <p
-                id="birthdate-error"
-                role="alert"
-                className="mt-3 rounded-lg bg-red-50 p-2.5 text-xs font-extrabold leading-relaxed text-red-700 border border-red-200"
-              >
-                Ingresa una fecha válida dentro del rango indicado para el
-                proceso {admissionCutoff.year}.
-              </p>
-            ) : (
-              <p
-                id="birthdate-help"
-                className="mt-3 text-xs leading-relaxed text-muted"
-              >
-                El corte oficial MINEDUC es al <strong>31 de marzo</strong>: si
-                cumple años antes o después de esa fecha cambia el nivel asignado.
-              </p>
-            )}
-
-            <div className="mt-5 flex gap-2">
-              <button
-                type="submit"
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-extrabold text-white transition-all hover:bg-primary-dark active:scale-[0.98] btn-primary-glow cursor-pointer"
-              >
-                <Calendar className="h-4 w-4" aria-hidden="true" />
-                Calcular nivel para 2027
-              </button>
-              {hasCalculated && (
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-surface-sunk px-3 text-xs font-semibold text-muted hover:bg-surface hover:text-ink transition-colors cursor-pointer"
-                  title="Limpiar fecha"
-                >
-                  Limpiar
-                </button>
-              )}
+    <section
+      id="calculadora"
+      data-cta="calculadora"
+      className="relative w-full scroll-mt-24 overflow-hidden bg-paper py-12 sm:py-16"
+    >
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Contenedor Bento amplio en celeste suave */}
+        <div className="rounded-[2.25rem] border-2 border-border bg-surface-sunk/65 p-5 sm:p-8 lg:p-10">
+          <div className="mb-6 max-w-3xl sm:mb-8" data-reveal>
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-primary shadow-2xs">
+              <Sparkles className="h-3.5 w-3.5 text-action-hover" aria-hidden="true" />
+              <span>Calculadora de Nivel {admissionCutoff.year}</span>
             </div>
 
-            <p className="mt-4 flex items-start gap-2 text-[11px] sm:text-xs leading-relaxed text-muted border-t border-border/50 pt-3">
-              <Lightbulb className="h-4 w-4 shrink-0 mt-0.5 text-accent" />
-              <span>
-                La vacante definitiva se oficializa con la evaluación
-                fonoaudiológica <strong>gratuita</strong>.
-              </span>
+            <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
+              ¿Qué nivel le corresponde a tu hijo?
+            </h2>
+
+            <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+              Ingresa su fecha de nacimiento para verificar su nivel según el
+              corte oficial al{" "}
+              <strong className="text-ink">{admissionCutoff.label}</strong>.
             </p>
-          </form>
+          </div>
 
-          {/* Panel de resultado. Al calcular se desplaza este contenedor y no
-              el panel: el panel entra con `animate-fade-up` y, mientras anima,
-              su posición está corrida hacia abajo. */}
-          <div
-            ref={resultRegionRef}
-            aria-live="polite"
-            className="min-w-0 w-full scroll-mt-4 lg:col-span-7"
-          >
-            {!result ? (
-              <div className="min-w-0 rounded-2xl border border-border/80 bg-surface p-6 sm:p-8 shadow-xs">
-                <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-primary mb-2">
-                  <span>Guía de Referencia</span>
+          <div className="grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-6">
+            {/* Panel de entrada */}
+            <form
+              noValidate
+              onSubmit={handleSubmit}
+              className="min-w-0 w-full rounded-[1.75rem] border-2 border-border bg-surface p-5 shadow-[0_6px_0_#bae6fd] sm:p-7 lg:col-span-5"
+            >
+              <fieldset
+                aria-invalid={hasDateError}
+                aria-describedby={
+                  hasDateError ? "birthdate-error" : "birthdate-help"
+                }
+              >
+                <legend className="sr-only">Fecha de nacimiento</legend>
+
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface-warm text-ink ring-2 ring-action-line">
+                    <Calendar className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-display text-base font-bold leading-tight text-ink">
+                      Fecha de nacimiento
+                    </p>
+                    <p className="text-xs font-semibold text-muted">
+                      Cálculo exacto al {admissionCutoff.label}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="font-display text-xl font-extrabold leading-tight text-ink sm:text-2xl">
-                  Niveles educativos según edad
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted">
-                  Selecciona el año de nacimiento o ingresa la fecha exacta para
-                  ver el nivel asignado según la normativa oficial al {admissionCutoff.label}.
-                </p>
 
-                <ul className="mt-5 space-y-3">
-                  {schoolLevels.map((level) => (
-                    <li key={level.id}>
-                      <Link
-                        href={`/contacto?level=${encodeURIComponent(level.name)}`}
-                        className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-surface-sunk p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-surface hover:shadow-xs"
+                {/* Accesos rápidos de año */}
+                <div className="mb-3 flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] font-bold text-muted">
+                    Año rápido:
+                  </span>
+                  {QUICK_YEARS.map((quickYear) => {
+                    const active = year === String(quickYear);
+                    return (
+                      <button
+                        key={quickYear}
+                        type="button"
+                        onClick={() => {
+                          setYear(String(quickYear));
+                          setHasCalculated(false);
+                        }}
+                        className={`rounded-full px-2.5 py-1 text-xs font-extrabold transition-colors cursor-pointer ${
+                          active
+                            ? "bg-primary text-white"
+                            : "bg-surface-sunk text-primary hover:bg-sky-bright/25"
+                        }`}
                       >
-                        <div className="flex items-center gap-3.5">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                            {level.id === "medio-mayor" ? (
-                              <Baby className="h-5 w-5" aria-hidden="true" />
-                            ) : (
-                              <GraduationCap
-                                className="h-5 w-5"
-                                aria-hidden="true"
-                              />
-                            )}
-                          </div>
-                          <div className="min-w-0">
-                            <p className="font-display text-base font-extrabold leading-tight text-ink">
-                              {level.name}
-                            </p>
-                            <p className="text-xs text-muted">
-                              {level.ageYears} años cumplidos al {admissionCutoff.label}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-extrabold text-primary shrink-0 transition-colors group-hover:bg-primary group-hover:text-white">
-                          <span>{level.journeys.join(" · ")}</span>
-                          <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                        {quickYear}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="grid grid-cols-[1fr_1.5fr_1fr] gap-2">
+                  <div>
+                    <label
+                      htmlFor="birth-day"
+                      className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.08em] text-muted"
+                    >
+                      Día
+                    </label>
+                    <select
+                      id="birth-day"
+                      value={day}
+                      onChange={(event) => {
+                        setDay(event.target.value);
+                        setHasCalculated(false);
+                      }}
+                      className={selectClass}
+                    >
+                      <option value="">—</option>
+                      {DIAS.map((value) => (
+                        <option key={value} value={value}>
+                          {value}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="birth-month"
+                      className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.08em] text-muted"
+                    >
+                      Mes
+                    </label>
+                    <select
+                      id="birth-month"
+                      value={month}
+                      onChange={(event) => {
+                        setMonth(event.target.value);
+                        setHasCalculated(false);
+                      }}
+                      className={selectClass}
+                    >
+                      <option value="">—</option>
+                      {MESES.map((name, index) => (
+                        <option key={name} value={index + 1}>
+                          {name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="birth-year"
+                      className="mb-1 block text-[11px] font-extrabold uppercase tracking-[0.08em] text-muted"
+                    >
+                      Año
+                    </label>
+                    <select
+                      id="birth-year"
+                      value={year}
+                      onChange={(event) => {
+                        setYear(event.target.value);
+                        setHasCalculated(false);
+                      }}
+                      className={selectClass}
+                    >
+                      <option value="">—</option>
+                      {ANIOS.map((value) => (
+                        <option key={value} value={value}>
+                          {value}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              </fieldset>
+
+              {hasDateError ? (
+                <p
+                  id="birthdate-error"
+                  role="alert"
+                  className="mt-3 rounded-2xl border border-red-200 bg-red-50 p-3 text-xs font-extrabold leading-relaxed text-red-700"
+                >
+                  Ingresa una fecha válida dentro del rango indicado para el
+                  proceso {admissionCutoff.year}.
+                </p>
+              ) : (
+                <p
+                  id="birthdate-help"
+                  className="mt-3 text-xs leading-relaxed text-muted"
+                >
+                  Si cumple años antes o después del{" "}
+                  <strong className="text-ink">31 de marzo</strong>, cambia el
+                  nivel asignado por normativa MINEDUC.
+                </p>
+              )}
+
+              <div className="mt-5 flex gap-2">
+                <button
+                  type="submit"
+                  className="btn-primary-glow inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-extrabold text-white hover:bg-primary-dark cursor-pointer"
+                >
+                  <Calendar className="h-4 w-4" aria-hidden="true" />
+                  <span>Calcular nivel para {admissionCutoff.year}</span>
+                </button>
+                {hasCalculated && (
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="inline-flex min-h-12 items-center justify-center rounded-2xl border-2 border-border bg-paper px-3.5 text-xs font-extrabold text-muted transition-colors hover:border-primary hover:text-ink cursor-pointer"
+                    title="Limpiar fecha"
+                  >
+                    Limpiar
+                  </button>
+                )}
               </div>
-            ) : (
-              <div className="animate-fade-up relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border-2 border-primary/20 bg-surface p-5 sm:p-7 lg:p-8 shadow-md shadow-primary/10">
-                <VoiceContour
-                  variant="arc"
-                  className="pointer-events-none absolute right-5 top-6 h-9 w-24 text-accent/30"
-                />
 
-                {/* Barra de estado superior */}
-                <div
-                  className={`absolute top-0 inset-x-0 h-2.5 ${
-                    result.status === "eligible"
-                      ? "bg-gradient-to-r from-emerald-500 via-primary to-action"
-                      : "bg-gradient-to-r from-amber-400 to-amber-600"
-                  }`}
-                />
+              <p className="mt-4 flex items-start gap-2 border-t border-border/60 pt-3 text-xs leading-relaxed text-muted">
+                <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <span>
+                  La vacante se confirma tras la evaluación fonoaudiológica{" "}
+                  <strong className="text-ink">gratuita</strong> en la escuela.
+                </span>
+              </p>
+            </form>
 
-                {/* Header con icono y badge */}
-                <div className="mb-4 flex min-w-0 items-start justify-between gap-3 pt-1">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div
-                      className={`flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl shrink-0 ${
+            {/* Panel de resultado */}
+            <div
+              ref={resultRegionRef}
+              aria-live="polite"
+              className="min-w-0 w-full scroll-mt-4 lg:col-span-7"
+            >
+              {!result ? (
+                <div className="min-w-0 rounded-[1.75rem] border-2 border-border bg-surface p-6 sm:p-7">
+                  <span className="inline-flex rounded-full bg-surface-warm px-3 py-1 text-xs font-extrabold text-ink ring-1 ring-action-line">
+                    ¿Cómo funciona el corte?
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-ink">
+                    Regla del 31 de marzo (MINEDUC)
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    Para escuelas de lenguaje en Chile se toma la edad cumplida
+                    al{" "}
+                    <strong className="text-ink">{admissionCutoff.label}</strong>
+                    . Por eso dos niños nacidos el mismo año pueden ir a niveles
+                    distintos según su mes:
+                  </p>
+
+                  <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-2xl border-2 border-sky-bright/70 bg-surface-sunk/65 p-4">
+                      <span className="inline-flex rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-extrabold text-primary">
+                        Antes del 31 de marzo
+                      </span>
+                      <p className="mt-2 font-display text-base font-bold text-ink">
+                        Ej.: 15 de marzo de {admissionCutoff.year - 4}
+                      </p>
+                      <p className="mt-1 text-xs font-semibold leading-relaxed text-muted">
+                        Cumple 4 años antes del corte → le corresponde{" "}
+                        <strong className="text-ink">Pre-Kínder (NT1)</strong>.
+                      </p>
+                    </div>
+
+                    <div className="rounded-2xl border-2 border-action-line bg-surface-warm/75 p-4">
+                      <span className="inline-flex rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-extrabold text-ink">
+                        Después del 31 de marzo
+                      </span>
+                      <p className="mt-2 font-display text-base font-bold text-ink">
+                        Ej.: 10 de mayo de {admissionCutoff.year - 4}
+                      </p>
+                      <p className="mt-1 text-xs font-semibold leading-relaxed text-muted">
+                        Aún tiene 3 años al corte → le corresponde{" "}
+                        <strong className="text-ink">Medio Mayor</strong>.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-paper px-4 py-3 text-xs font-bold text-ink">
+                    <span>
+                      Ingresa la fecha exacta a la izquierda para confirmar su
+                      nivel al instante.
+                    </span>
+                    <Link
+                      href="/admision"
+                      className="inline-flex items-center gap-1 font-extrabold text-primary hover:underline"
+                    >
+                      <span>Ver requisitos</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <div className="animate-fade-up relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[1.75rem] border-2 border-primary/40 bg-surface p-5 shadow-[0_8px_0_#bae6fd] sm:p-7">
+                  <div className="mb-4 flex min-w-0 items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div
+                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${
+                          result.status === "eligible"
+                            ? "bg-primary text-white shadow-[0_3px_0_#082f49]"
+                            : "bg-surface-warm text-ink ring-2 ring-action-line"
+                        }`}
+                      >
+                        <result.icon className="h-6 w-6" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-extrabold uppercase tracking-wider text-primary">
+                          Resultado del cálculo
+                        </p>
+                        <h3 className="min-w-0 font-display text-2xl font-bold leading-tight text-ink">
+                          {result.status === "eligible"
+                            ? `Le corresponde ${result.levelName}`
+                            : result.levelName}
+                        </h3>
+                      </div>
+                    </div>
+                    <span
+                      className={`hidden shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold sm:inline-flex ${
                         result.status === "eligible"
-                          ? "bg-primary text-white"
-                          : "bg-accent/15 text-accent"
+                          ? "bg-emerald-100 text-emerald-900"
+                          : "bg-surface-warm text-ink"
                       }`}
                     >
-                      <result.icon className="h-6 w-6" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted">
-                        Resultado del cálculo
-                      </p>
-                      <h3 className="min-w-0 font-extrabold leading-tight text-ink font-display text-xl sm:text-2xl">
-                        {result.status === "eligible"
-                          ? `Le corresponde ${result.levelName}`
-                          : result.levelName}
-                      </h3>
-                    </div>
+                      {result.status === "eligible"
+                        ? "✓ Cumple edad"
+                        : "Orientación"}
+                    </span>
                   </div>
-                  <span
-                    className={`hidden sm:inline-flex rounded-full px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider shrink-0 ${
-                      result.status === "eligible"
-                        ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                        : "bg-amber-100 text-amber-900 border border-amber-300"
-                    }`}
+
+                  <p className="mb-4 text-sm font-medium leading-relaxed text-muted sm:text-base">
+                    {result.description}
+                  </p>
+
+                  <a
+                    ref={resultActionRef}
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-action-glow mb-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-action px-5 py-3.5 text-center text-sm font-extrabold text-action-ink hover:bg-action-hover sm:text-base cursor-pointer"
                   >
-                    {result.status === "eligible"
-                      ? "✓ Cumple requisito"
-                      : "ℹ Orientación"}
-                  </span>
-                </div>
+                    <MessageCircle className="h-5 w-5 shrink-0" />
+                    <span>
+                      {result.status === "eligible"
+                        ? `Consultar cupos para ${result.levelName}`
+                        : "Pedir Orientación por WhatsApp"}
+                    </span>
+                  </a>
 
-                {/* Badge solo en móvil, debajo del título */}
-                <span
-                  className={`sm:hidden inline-flex w-fit rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider mb-3 ${
-                    result.status === "eligible"
-                      ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                      : "bg-amber-100 text-amber-900 border border-amber-300"
-                  }`}
-                >
-                  {result.status === "eligible"
-                    ? "✓ Cumple requisito de edad"
-                    : "ℹ Requiere orientación"}
-                </span>
-
-                <p className="mb-4 text-sm sm:text-base leading-relaxed text-ink/90 font-medium">
-                  {result.description}
-                </p>
-
-                {/* La acción va junto a la respuesta y no al final: en móvil el
-                    panel mide más que la pantalla y, abajo, el botón quedaba
-                    fuera de ella aun con el resultado a la vista. */}
-                <a
-                  ref={resultActionRef}
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mb-5 flex w-full items-center justify-center gap-2 rounded-xl bg-action px-5 py-4 text-sm sm:text-base font-extrabold text-primary-dark transition-all hover:bg-action-hover active:scale-[0.98] btn-action-glow text-center cursor-pointer"
-                >
-                  <MessageCircle className="h-5 w-5 shrink-0" />
-                  <span>
-                    {result.status === "eligible"
-                      ? `Consultar cupos para ${result.levelName}`
-                      : "Pedir Orientación por WhatsApp"}
-                  </span>
-                </a>
-
-                <div className="mb-4 rounded-xl border border-primary/15 bg-surface-sunk p-4 flex items-center justify-between">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
-                      Edad calculada al {admissionCutoff.label}
-                    </p>
-                    <p className="mt-0.5 font-display text-xl font-extrabold text-ink">
-                      {ageAtCutoffLabel}
-                    </p>
-                  </div>
-                  <span className="rounded-lg bg-surface px-3 py-1 text-xs font-extrabold text-primary border border-border">
-                    {formattedDate}
-                  </span>
-                </div>
-
-                {result.status === "eligible" && (
-                  <div className="mb-4 grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-xl border border-border bg-surface-sunk/60 p-4">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
-                        Sedes donde se imparte
-                      </p>
-                      <ul className="mt-2 space-y-1.5">
-                        {resultCampuses.map((campus) => (
-                          <li
-                            key={campus.id}
-                            className="flex items-start gap-2 text-xs font-extrabold text-ink"
-                          >
-                            <CheckCircle2
-                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary"
-                              aria-hidden="true"
-                            />
-                            {campus.name}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="rounded-xl border border-border bg-surface-sunk/60 p-4">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-primary">
-                        Jornadas disponibles
-                      </p>
-                      <p className="mt-2 text-xs font-extrabold text-ink">
-                        {result.journeys.join(" y ")}
-                      </p>
-                      <p className="mt-1 text-[10px] leading-relaxed text-muted">
-                        Mañana 08:15–12:15 · Tarde 13:30–17:15
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                <ul className="space-y-2">
-                  {result.bulletPoints.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-2 text-xs sm:text-sm font-semibold text-muted leading-snug"
-                    >
-                      {result.status === "eligible" ? (
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                      ) : (
-                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                      )}
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {result.status === "eligible" && (
-                  <div className="mt-5 flex items-center justify-between gap-3 rounded-xl bg-primary px-4 py-3 text-white shadow-xs">
+                  <div className="mb-4 flex items-center justify-between rounded-2xl border-2 border-border bg-surface-sunk/70 p-4">
                     <div>
-                      <span className="text-xs font-extrabold block">
-                        Educación 100% Gratuita & Evaluación
-                      </span>
-                      <span className="text-[10px] text-white/80">
-                        Subvención MINEDUC · Sin mensualidad
-                      </span>
+                      <p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-primary">
+                        Edad al {admissionCutoff.label}
+                      </p>
+                      <p className="mt-0.5 font-display text-xl font-bold text-ink">
+                        {ageAtCutoffLabel}
+                      </p>
                     </div>
-                    <strong className="font-display text-2xl text-action font-extrabold">
-                      $0
-                    </strong>
+                    <span className="rounded-full bg-surface px-3.5 py-1 text-xs font-extrabold text-primary ring-1 ring-border">
+                      {formattedDate}
+                    </span>
                   </div>
-                )}
 
-                <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                  <Link
-                    href={contactPrefillHref}
-                    className="group flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-primary/25 bg-surface px-4 py-2.5 text-center text-xs font-extrabold text-primary transition-colors hover:border-primary hover:bg-surface-sunk sm:text-sm"
-                  >
-                    <span>Formulario con estos datos</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-                  </Link>
                   {result.status === "eligible" && (
-                    <Link
-                      href="/sedes"
-                      className="group flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2.5 text-center text-xs font-bold text-ink transition-colors hover:border-primary hover:text-primary sm:text-sm"
-                    >
-                      <span>Ver fotos y sedes</span>
-                      <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-                    </Link>
+                    <div className="mb-4 grid gap-3 sm:grid-cols-2">
+                      <div className="rounded-2xl border border-border bg-paper p-4">
+                        <p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-primary">
+                          Sedes disponibles
+                        </p>
+                        <ul className="mt-2 space-y-1.5">
+                          {resultCampuses.map((campus) => (
+                            <li
+                              key={campus.id}
+                              className="flex items-start gap-2 text-xs font-extrabold text-ink"
+                            >
+                              <CheckCircle2
+                                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary"
+                                aria-hidden="true"
+                              />
+                              {campus.name}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="rounded-2xl border border-border bg-paper p-4">
+                        <p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-primary">
+                          Jornadas · Costo $0
+                        </p>
+                        <p className="mt-2 text-xs font-extrabold text-ink">
+                          {result.journeys.join(" y ")}
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-muted">
+                          Mañana 08:15–12:15 · Tarde 13:30–17:15
+                        </p>
+                      </div>
+                    </div>
                   )}
+
+                  <ul className="space-y-2">
+                    {result.bulletPoints.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2 text-xs font-semibold leading-snug text-muted sm:text-sm"
+                      >
+                        {result.status === "eligible" ? (
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                        ) : (
+                          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        )}
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+                    <Link
+                      href={contactPrefillHref}
+                      className="group flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-border bg-surface-sunk/60 px-4 py-2.5 text-center text-xs font-extrabold text-primary transition-colors hover:border-primary hover:bg-surface-sunk sm:text-sm"
+                    >
+                      <span>Formulario con estos datos</span>
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                    {result.status === "eligible" && (
+                      <Link
+                        href="/sedes"
+                        className="group flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-border bg-surface px-4 py-2.5 text-center text-xs font-bold text-ink transition-colors hover:border-primary hover:text-primary sm:text-sm"
+                      >
+                        <span>Ver fotos y sedes</span>
+                        <ArrowRight
+                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    )}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
       </div>

@@ -8,10 +8,10 @@ import {
   CalendarClock,
   Camera,
   CheckCircle2,
+  ExternalLink,
   MapPin,
   MessageCircle,
   ShieldCheck,
-  Video,
 } from "lucide-react";
 import CTASection from "@/components/sections/CTASection";
 import CampusGalleryGrid from "@/components/sections/CampusGalleryGrid";
@@ -49,246 +49,300 @@ export default function SedesPage() {
   return (
     <>
       <JsonLd data={breadcrumbsJsonLd} />
-      <PageHero
-        eyebrow="Dos sedes en Conchalí"
-        eyebrowIcon={MapPin}
-        title="Conoce nuestras sedes"
-        lead="Compara ubicación, niveles y jornadas. La disponibilidad de cupos se confirma directamente con la escuela."
-      />
-
-      <section data-cta="pagina-sedes" className="bg-surface-sunk py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
-          {campuses.map((campus) => {
-            const levels = schoolLevels.filter((level) =>
-              campus.levelIds.includes(level.id),
-            );
-            const whatsappUrl = createWhatsAppUrl({
-              source: "campus",
-              campusId: campus.id,
-            });
-            const hasPublishedMedia =
-              campus.gallery.length > 0 ||
-              campus.media.videoUrl ||
-              campus.media.virtualTourUrl ||
-              campus.media.panoramas.length > 0;
-            return (
-              <article
-                id={campus.id}
+      <div className="overflow-hidden bg-paper">
+        <PageHero
+          eyebrow="Dos sedes en Conchalí"
+          eyebrowIcon={MapPin}
+          title={
+            <>
+              Conoce{" "}
+              <span className="marker-yellow text-ink">nuestras sedes</span>
+            </>
+          }
+          lead="Compara ubicación, espacios, niveles y jornadas de Vascongados y General Gambino. Ambas son 100% gratuitas y cuentan con evaluación sin costo."
+          aside={
+            <div className="grid h-full grid-cols-2 gap-3.5">
+              {campuses.map((campus, index) => (
+                <a
+                  key={campus.id}
+                  href={`#${campus.id}`}
+                  className={`group relative min-h-48 overflow-hidden rounded-[1.75rem] border-2 bg-surface-sunk ${
+                    index === 0
+                      ? "border-sky-bright/70 shadow-[0_6px_0_#bae6fd]"
+                      : "border-action-line shadow-[0_6px_0_#fde047]"
+                  }`}
+                >
+                  <Image
+                    src={campus.gallery[0].src}
+                    alt={`Fachada de ${campus.name}`}
+                    fill
+                    sizes="(min-width: 1024px) 21vw, 50vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    priority
+                  />
+                  <span className="absolute bottom-3 left-3 rounded-full bg-paper/95 px-3 py-1 text-xs font-extrabold text-ink shadow-xs">
+                    {campus.shortName}
+                  </span>
+                </a>
+              ))}
+            </div>
+          }
+        >
+          <div className="flex flex-wrap gap-2.5">
+            {campuses.map((campus) => (
+              <a
                 key={campus.id}
-                data-reveal
-                className="scroll-mt-36 overflow-hidden rounded-2xl border border-border bg-surface shadow-xs"
+                href={`#${campus.id}`}
+                className="btn-soft-tactile inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-border bg-surface-sunk/65 px-4 py-2 text-xs font-extrabold text-primary hover:border-sky-bright sm:text-sm"
               >
-                <div className="grid lg:grid-cols-[0.95fr_1.05fr]">
-                  <div className="bg-primary-dark p-7 text-white sm:p-10 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between gap-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-action text-primary-dark">
-                          <Building2 className="h-6 w-6" aria-hidden="true" />
-                        </div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-extrabold">
-                          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                          RBD {campus.rbd}
-                        </span>
-                      </div>
-                      <h2 className="mt-7 font-display font-extrabold text-3xl sm:text-4xl">
-                        {campus.name}
-                      </h2>
-                      <p className="mt-3 flex items-start gap-2 font-semibold text-white/90">
-                        <MapPin
-                          className="mt-0.5 h-5 w-5 shrink-0 text-accent-on-dark"
-                          aria-hidden="true"
-                        />
-                        <span>
-                          {campus.address}
-                          <span className="mt-0.5 block text-xs font-normal text-white/75">
-                            {campus.reference}
-                          </span>
-                        </span>
-                      </p>
-                      <p className="mt-4 text-sm leading-relaxed text-white/85">
-                        {campus.description}
-                      </p>
-                      <ul className="mt-5 space-y-2 border-t border-white/15 pt-4">
-                        {campus.highlights.map((highlight) => (
-                          <li
-                            key={highlight}
-                            className="flex items-start gap-2 text-xs font-semibold text-white/90 sm:text-sm"
+                <Building2 className="h-4 w-4" aria-hidden="true" />
+                <span>Ir a {campus.name}</span>
+              </a>
+            ))}
+          </div>
+        </PageHero>
+
+        <section data-cta="pagina-sedes" className="bg-paper py-10 sm:py-14">
+          <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
+            {campuses.map((campus, index) => {
+              const levels = schoolLevels.filter((level) =>
+                campus.levelIds.includes(level.id),
+              );
+              const whatsappUrl = createWhatsAppUrl({
+                source: "campus",
+                campusId: campus.id,
+              });
+              const hasPublishedMedia =
+                campus.gallery.length > 0 ||
+                campus.media.videoUrl ||
+                campus.media.virtualTourUrl ||
+                campus.media.panoramas.length > 0;
+              const isWarm = index === 1;
+
+              return (
+                <article
+                  id={campus.id}
+                  key={campus.id}
+                  data-reveal
+                  className={`scroll-mt-28 rounded-[2.25rem] border-2 bg-surface p-5 sm:p-8 ${
+                    isWarm
+                      ? "border-action-line shadow-[0_8px_0_#fde047]"
+                      : "border-border shadow-[0_8px_0_#bae6fd]"
+                  }`}
+                >
+                  <div className="grid gap-7 lg:grid-cols-12">
+                    {/* Tarjeta Bento de identidad de la sede */}
+                    <div
+                      className={`flex flex-col justify-between rounded-[1.75rem] border-2 p-6 sm:p-7 lg:col-span-5 ${
+                        isWarm
+                          ? "border-action-line/80 bg-surface-warm"
+                          : "border-border bg-surface-sunk/75"
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-3">
+                          <div
+                            className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
+                              isWarm
+                                ? "bg-action text-action-ink shadow-[0_3px_0_#ca8a04]"
+                                : "bg-primary text-white shadow-[0_3px_0_#082f49]"
+                            }`}
                           >
-                            <CheckCircle2
-                              className="mt-0.5 h-4 w-4 shrink-0 text-accent-on-dark"
+                            <Building2 className="h-6 w-6" aria-hidden="true" />
+                          </div>
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-extrabold text-primary ring-1 ring-border">
+                            <ShieldCheck
+                              className="h-3.5 w-3.5"
                               aria-hidden="true"
                             />
-                            <span>{highlight}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                      <a
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-action px-5 py-3 text-sm font-extrabold text-primary-dark transition-all hover:bg-action-hover btn-action-glow"
-                      >
-                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                        Consultar disponibilidad
-                      </a>
-                      <a
-                        href={campus.mapHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/35 px-5 py-3 text-sm font-extrabold text-white transition-colors hover:bg-white/15"
-                      >
-                        Abrir mapa{" "}
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    </div>
-                  </div>
+                            RBD {campus.rbd}
+                          </span>
+                        </div>
 
-                  <div className="p-7 sm:p-10">
-                    <h3 className="font-display font-extrabold text-ink text-xl">
-                      Información educativa
-                    </h3>
-                    <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                      <div className="rounded-xl border border-border bg-surface p-5">
-                        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-                          Niveles impartidos
+                        <h2 className="mt-5 font-display text-3xl font-bold text-ink">
+                          {campus.name}
+                        </h2>
+
+                        <p className="mt-2.5 flex items-start gap-2 text-sm font-bold text-ink">
+                          <MapPin
+                            className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            {campus.address}
+                            <span className="mt-0.5 block text-xs font-semibold text-muted">
+                              {campus.reference}
+                            </span>
+                          </span>
                         </p>
-                        <ul className="mt-3 space-y-2">
-                          {levels.map((level) => (
+
+                        <p className="mt-4 text-sm leading-relaxed text-muted">
+                          {campus.description}
+                        </p>
+
+                        <ul className="mt-5 space-y-2 rounded-2xl bg-surface/85 p-4">
+                          {campus.highlights.map((highlight) => (
                             <li
-                              key={level.id}
-                              className="flex items-start gap-2 text-sm font-semibold text-muted"
+                              key={highlight}
+                              className="flex items-start gap-2 text-xs font-bold text-ink/85 sm:text-sm"
                             >
                               <CheckCircle2
                                 className="mt-0.5 h-4 w-4 shrink-0 text-primary"
                                 aria-hidden="true"
                               />
-                              {level.name}
+                              <span>{highlight}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
-                      <div className="rounded-xl border border-border bg-surface p-5">
-                        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-accent">
-                          <CalendarClock
+
+                      <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-action-glow inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-action px-4 py-3 text-sm font-extrabold text-action-ink hover:bg-action-hover"
+                        >
+                          <MessageCircle
                             className="h-4 w-4"
                             aria-hidden="true"
                           />
-                          Jornadas
-                        </p>
-                        <p className="mt-3 text-sm font-semibold text-ink">
-                          {campus.journeys.join(" y ")}
-                        </p>
-                        <p className="mt-1 text-xs font-semibold text-muted">
-                          Mañana (08:15–12:15) · Tarde (13:30–17:15)
-                        </p>
-                        <p className="mt-2 text-xs leading-relaxed text-muted">
-                          Consulta disponibilidad para la jornada que necesita
-                          tu familia.
-                        </p>
+                          <span>Consultar cupos</span>
+                        </a>
+                        <a
+                          href={campus.mapHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-1.5 rounded-2xl border-2 border-border bg-surface px-4 py-3 text-sm font-extrabold text-primary hover:border-primary"
+                        >
+                          <span>Mapa</span>
+                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        </a>
                       </div>
                     </div>
 
-                    <div className="mt-6 rounded-xl border border-dashed border-primary/25 p-5">
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <Camera
-                            className="h-5 w-5 text-primary"
-                            aria-hidden="true"
-                          />
-                          <Video
-                            className="h-5 w-5 text-primary"
-                            aria-hidden="true"
-                          />
-                          <h3 className="font-display font-extrabold text-ink text-base">
-                            Fotografías de la sede (clic para ampliar)
-                          </h3>
+                    {/* Información educativa + galería de la sede */}
+                    <div className="space-y-5 lg:col-span-7">
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div className="rounded-2xl border-2 border-border bg-paper p-5">
+                          <p className="text-xs font-extrabold uppercase tracking-[0.1em] text-primary">
+                            Niveles impartidos
+                          </p>
+                          <ul className="mt-3 space-y-2">
+                            {levels.map((level) => (
+                              <li
+                                key={level.id}
+                                className="flex items-start gap-2 text-sm font-bold text-ink"
+                              >
+                                <CheckCircle2
+                                  className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                                  aria-hidden="true"
+                                />
+                                {level.name}
+                              </li>
+                            ))}
+                          </ul>
                         </div>
-                        <span className="text-xs font-extrabold text-primary">
-                          {campus.gallery.length} fotos
-                        </span>
-                      </div>
-                      {hasPublishedMedia ? (
-                        <div className="mt-4 space-y-4">
-                          {campus.gallery.length > 0 && (
-                            <CampusGalleryGrid
-                              images={campus.gallery}
-                              campusName={campus.name}
+
+                        <div className="rounded-2xl border-2 border-border bg-paper p-5">
+                          <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.1em] text-primary">
+                            <CalendarClock
+                              className="h-4 w-4"
+                              aria-hidden="true"
                             />
-                          )}
-                          {campus.media.panoramas.length > 0 && (
-                            <div className="grid grid-cols-2 gap-3">
-                              {campus.media.panoramas.map((image) => (
-                                <figure
-                                  key={image.src}
-                                  className="overflow-hidden rounded-xl border border-border bg-surface"
-                                >
-                                  <div className="relative aspect-[2/1]">
-                                    <Image
-                                      src={image.src}
-                                      alt={image.alt}
-                                      fill
-                                      sizes="(min-width: 1024px) 25vw, 50vw"
-                                      className="object-cover"
-                                    />
-                                  </div>
-                                  <figcaption className="p-2 text-xs font-semibold text-muted">
-                                    {image.title}
-                                  </figcaption>
-                                </figure>
-                              ))}
-                            </div>
-                          )}
-                          {campus.media.videoUrl && (
-                            <a
-                              href={campus.media.videoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex min-h-11 items-center text-sm font-semibold text-primary"
-                            >
-                              Ver video de la sede
-                            </a>
-                          )}
-                          {campus.media.virtualTourUrl && (
-                            <a
-                              href={campus.media.virtualTourUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="ml-4 inline-flex min-h-11 items-center text-sm font-semibold text-primary"
-                            >
-                              Iniciar recorrido virtual
-                            </a>
-                          )}
+                            Jornadas
+                          </p>
+                          <p className="mt-3 font-display text-lg font-bold text-ink">
+                            {campus.journeys.join(" y ")}
+                          </p>
+                          <p className="mt-1 text-xs font-bold text-muted">
+                            Mañana 08:15–12:15 · Tarde 13:30–17:15
+                          </p>
+                          <p className="mt-2 text-xs leading-relaxed text-muted">
+                            Consulta disponibilidad para la jornada que necesita
+                            tu familia.
+                          </p>
                         </div>
-                      ) : (
-                        <p className="mt-2 text-sm leading-relaxed text-muted">
-                          La estructura admite fotografías, video, panorámicas y
-                          un futuro tour 360°. Se mostrará cuando exista
-                          material real y autorizado.
-                        </p>
-                      )}
+                      </div>
+
+                      <div className="rounded-2xl border-2 border-border bg-paper p-5">
+                        <div className="mb-4 flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-2.5">
+                            <Camera
+                              className="h-5 w-5 text-primary"
+                              aria-hidden="true"
+                            />
+                            <h3 className="font-display text-lg font-bold text-ink">
+                              Fotografías de la sede (clic para ampliar)
+                            </h3>
+                          </div>
+                          <span className="rounded-full bg-surface-sunk px-3 py-1 text-xs font-extrabold text-primary">
+                            {campus.gallery.length} fotos
+                          </span>
+                        </div>
+
+                        {hasPublishedMedia ? (
+                          <div className="space-y-4">
+                            {campus.gallery.length > 0 && (
+                              <CampusGalleryGrid
+                                images={campus.gallery}
+                                campusName={campus.name}
+                              />
+                            )}
+                            {campus.media.panoramas.length > 0 && (
+                              <div className="grid grid-cols-2 gap-3">
+                                {campus.media.panoramas.map((image) => (
+                                  <figure
+                                    key={image.src}
+                                    className="overflow-hidden rounded-2xl border-2 border-border bg-surface"
+                                  >
+                                    <div className="relative aspect-[2/1]">
+                                      <Image
+                                        src={image.src}
+                                        alt={image.alt}
+                                        fill
+                                        sizes="(min-width: 1024px) 25vw, 50vw"
+                                        className="object-cover"
+                                      />
+                                    </div>
+                                    <figcaption className="p-2 text-xs font-semibold text-muted">
+                                      {image.title}
+                                    </figcaption>
+                                  </figure>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <p className="text-sm leading-relaxed text-muted">
+                            Se publicarán fotografías adicionales cuando exista
+                            material autorizado.
+                          </p>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-          <div className="text-center">
-            <Link
-              href="/contacto"
-              className="group inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-extrabold text-white transition-all hover:bg-primary-dark btn-primary-glow"
-            >
-              <span>Coordinar una visita</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </Link>
+                </article>
+              );
+            })}
+
+            <div className="pt-2 text-center">
+              <Link
+                href="/contacto"
+                className="btn-primary-glow group inline-flex min-h-12 items-center gap-2 rounded-2xl bg-primary px-7 py-3.5 text-sm font-extrabold text-white hover:bg-primary-dark"
+              >
+                <span>Coordinar una visita a la sede</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
-      <CTASection />
+        </section>
+
+        <CTASection />
+      </div>
     </>
   );
 }

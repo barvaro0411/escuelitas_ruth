@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CheckCircle2, MapPin, MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl, siteConfig } from "@/lib/site";
 import ShareActions from "@/app/compartir/ShareActions";
@@ -35,72 +36,84 @@ const whatsappUrl = buildWhatsAppUrl(
 );
 
 const pills = [
-  { icon: CheckCircle2, label: "Sin matrícula" },
-  { icon: CheckCircle2, label: "Evaluación gratis" },
-  { icon: CheckCircle2, label: "Medio Mayor a Kínder" },
+  "100% Gratuita · Sin matrícula",
+  "Evaluación fonoaudiológica sin costo",
+  "Medio Mayor, Pre-Kínder y Kínder",
 ];
 
 export default function CompartirPage() {
   return (
-    <div className="min-h-screen bg-primary-dark flex items-center justify-center px-4 py-12 pt-28">
-      {/* Card */}
-      <div className="w-full max-w-sm mx-auto flex flex-col items-center text-center gap-7">
-        {/* Logo / Brand mark */}
+    <div className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-paper px-4 pb-16 pt-26">
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div className="absolute -left-24 top-12 h-72 w-72 rounded-full bg-surface-sunk blur-2xl" />
+        <div className="absolute -right-20 bottom-10 h-80 w-80 rounded-full bg-surface-warm blur-2xl" />
+        <div className="dot-pattern absolute inset-0 opacity-45" />
+      </div>
+
+      <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 rounded-[2.25rem] border-2 border-border bg-surface p-7 text-center shadow-[0_10px_0_#bae6fd] sm:p-9">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-20 h-20 rounded-2xl bg-action flex items-center justify-center ring-4 ring-white/10">
-            <span className="text-primary-dark font-extrabold text-3xl leading-none select-none">
-              R
-            </span>
+          <div className="relative h-20 w-20 overflow-hidden rounded-full bg-[#fffdf5] ring-4 ring-sky-bright/70">
+            <Image
+              src="/logo.jpg"
+              alt="Logo Escuela de Lenguaje Ruth"
+              fill
+              sizes="80px"
+              className="scale-[1.12] object-cover"
+              priority
+            />
           </div>
-          <p className="text-white/80 font-semibold text-sm tracking-wide uppercase">
+          <p className="rounded-full bg-surface-sunk px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
             {siteConfig.name}
           </p>
         </div>
 
-        {/* Main heading */}
-        <div className="flex flex-col gap-3">
-          <h1 className="font-extrabold text-white leading-[0.95] tracking-tight text-4xl sm:text-5xl">
-            Consulta&nbsp;cupos&nbsp;2027{" "}
-            <span className="text-accent-on-dark">hoy</span>
+        <div className="space-y-2">
+          <h1 className="font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
+            Consulta cupos 2027{" "}
+            <span className="marker-yellow text-ink">hoy</span>
           </h1>
-          <p className="text-white/80 font-semibold text-lg leading-snug">
-            Escuela de Lenguaje Ruth · Conchalí · Gratuita
+          <p className="text-base font-bold text-muted">
+            Educación gratuita · Conchalí
           </p>
         </div>
 
-        {/* Benefit pills */}
-        <div className="flex flex-col gap-2.5 w-full">
-          {pills.map((pill) => (
+        <div className="flex w-full flex-col gap-2.5">
+          {pills.map((label) => (
             <div
-              key={pill.label}
-              className="w-full px-5 py-3 rounded-2xl bg-white/10 border border-white/15 text-white font-extrabold text-base tracking-wide backdrop-blur-sm flex items-center gap-3"
+              key={label}
+              className="flex w-full items-center gap-3 rounded-2xl border-2 border-border bg-paper px-4 py-3 text-left text-sm font-extrabold text-ink"
             >
-              <pill.icon className="h-5 w-5 shrink-0 text-accent-on-dark" />
-              {pill.label}
+              <CheckCircle2
+                className="h-5 w-5 shrink-0 text-primary"
+                aria-hidden="true"
+              />
+              <span>{label}</span>
             </div>
           ))}
         </div>
 
-        {/* WhatsApp CTA */}
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full inline-flex items-center justify-center gap-3 px-6 py-5 rounded-2xl bg-action text-primary-dark font-extrabold text-xl hover:scale-[1.03] active:scale-95 transition-transform"
+          className="btn-action-glow inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-2xl bg-action px-6 py-4 text-lg font-extrabold text-action-ink hover:bg-action-hover"
         >
-          <MessageCircle className="h-6 w-6 shrink-0" />
-          Consultar cupo ahora
+          <MessageCircle className="h-6 w-6 shrink-0" aria-hidden="true" />
+          <span>Consultar cupo ahora</span>
         </a>
 
-        {/* Share actions */}
         <ShareActions />
 
-        {/* Divider */}
-        <div className="w-full h-px bg-white/10" />
+        <div className="h-px w-full bg-border" />
 
-        {/* Address */}
-        <div className="flex items-center gap-2 text-white/80 font-semibold text-sm">
-          <MapPin className="h-4 w-4 text-accent-on-dark shrink-0" />
+        <div className="flex items-center justify-center gap-2 text-xs font-bold text-muted sm:text-sm">
+          <MapPin
+            className="h-4 w-4 shrink-0 text-primary"
+            aria-hidden="true"
+          />
           <span>
             2 sedes en Conchalí: Vascongados 4314 · Gral. Gambino 4613
           </span>

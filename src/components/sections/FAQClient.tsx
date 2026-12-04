@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle } from "lucide-react";
+import { HelpCircle, MessageCircle } from "lucide-react";
+import PageHero from "@/components/layout/PageHero";
 import FaqItem from "@/components/ui/FaqItem";
 import { createWhatsAppUrl } from "@/lib/site";
 
@@ -29,34 +30,34 @@ export default function FAQClient({ faqs }: FAQClientProps) {
   };
 
   return (
-    <div className="bg-paper pt-32 pb-20">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-            Preguntas frecuentes
-          </p>
-          <h1 className="mt-2 font-display font-extrabold leading-tight text-ink text-4xl sm:text-5xl">
-            Respuestas para tu familia
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
-            Encuentra respuestas sobre TEL, gratuidad, edades, sedes y el
-            proceso de admisión.
-          </p>
-        </div>
+    <div className="overflow-hidden bg-paper">
+      <PageHero
+        eyebrow="Preguntas frecuentes"
+        eyebrowIcon={HelpCircle}
+        title={
+          <>
+            Respuestas para{" "}
+            <span className="marker-yellow text-ink">tu familia</span>
+          </>
+        }
+        lead="Encuentra respuestas claras sobre el TEL, gratuidad MINEDUC, edades de ingreso, horarios, sedes y evaluación sin costo."
+      />
 
-        <div className="space-y-10">
-          {/* El id se arma con el índice y no con el nombre de la categoría:
-              "Sobre el TEL" y "Admisión y Costos" llevan espacios, y un id con
-              espacios hace que aria-controls se lea como una lista de varios
-              ids, de modo que el botón no anuncia el panel que controla. */}
+      <div className="bg-paper pb-16 pt-4 sm:pb-20">
+        <div className="mx-auto max-w-4xl space-y-8 px-4 sm:px-6 lg:px-8">
           {faqs.map((category, categoryIndex) => (
             <section
               key={category.category}
               aria-labelledby={`faq-category-${categoryIndex}`}
+              className={`rounded-[2rem] border-2 p-5 sm:p-8 ${
+                categoryIndex % 2 === 1
+                  ? "border-action-line bg-surface-warm/65"
+                  : "border-border bg-surface-sunk/60"
+              }`}
             >
               <h2
                 id={`faq-category-${categoryIndex}`}
-                className="mb-4 font-display font-extrabold text-ink text-3xl sm:text-4xl"
+                className="mb-4 font-display text-2xl font-bold text-ink sm:text-3xl"
               >
                 {category.category}
               </h2>
@@ -74,27 +75,30 @@ export default function FAQClient({ faqs }: FAQClientProps) {
               </div>
             </section>
           ))}
-        </div>
 
-        <section className="mt-12 rounded-2xl bg-primary-dark px-6 py-10 text-center sm:px-10">
-          <h2 className="font-display font-extrabold text-white text-3xl sm:text-4xl">
-            ¿Tienes otra pregunta?
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-            Escríbenos y te orientamos sobre el nivel, la evaluación y la
-            disponibilidad.
-          </p>
-          <a
-            href={faqWhatsAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Abrir WhatsApp para hacer una pregunta"
-            className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+          <section
+            id="consulta-final"
+            className="rounded-[2.25rem] border-2 border-primary-dark bg-primary-dark px-6 py-10 text-center text-white sm:px-10"
           >
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            Consultar por WhatsApp
-          </a>
-        </section>
+            <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
+              ¿Tienes otra pregunta?
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+              Escríbenos y te orientamos sobre el nivel, la evaluación gratuita
+              y la disponibilidad.
+            </p>
+            <a
+              href={faqWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir WhatsApp para hacer una pregunta"
+              className="btn-action-glow mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-action px-6 py-3 text-sm font-extrabold text-action-ink hover:bg-action-hover sm:text-base"
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              <span>Consultar por WhatsApp</span>
+            </a>
+          </section>
+        </div>
       </div>
     </div>
   );

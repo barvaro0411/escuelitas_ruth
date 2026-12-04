@@ -8,12 +8,7 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      // Mostrar cuando se ha scrolleado más de 350px
-      if (window.scrollY > 350) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 420);
     };
 
     window.addEventListener("scroll", toggleVisibility, { passive: true });
@@ -36,13 +31,13 @@ export default function ScrollToTop() {
       aria-label="Volver arriba"
       aria-hidden={!isVisible}
       tabIndex={isVisible ? 0 : -1}
-      className={`group fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-4 z-40 flex h-11 w-11 items-center justify-center rounded-full border-2 border-primary/30 bg-white/95 text-primary shadow-lg shadow-primary/15 backdrop-blur-md transition-all duration-300 hover:scale-110 hover:border-action hover:bg-action hover:text-action-ink sm:left-6 sm:h-12 sm:w-12 lg:bottom-6 ${
+      className={`group fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full border-2 border-border bg-surface/95 text-primary shadow-[0_3px_0_#bae6fd] backdrop-blur-md transition-all duration-250 hover:-translate-y-0.5 hover:border-action hover:bg-action hover:text-action-ink hover:shadow-[0_4px_0_#ca8a04] sm:right-6 lg:bottom-24 cursor-pointer ${
         isVisible
-          ? "opacity-100 translate-y-0 pointer-events-auto"
-          : "opacity-0 translate-y-4 pointer-events-none"
+          ? "pointer-events-auto translate-y-0 opacity-100"
+          : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
-      <ArrowUp className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-1 sm:h-6 sm:w-6" />
+      <ArrowUp className="h-5 w-5 transition-transform duration-200 group-hover:-translate-y-0.5" />
     </button>
   );
 }
