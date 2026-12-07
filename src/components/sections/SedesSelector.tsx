@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { createWhatsAppUrl } from "@/lib/site";
 import FiestasPatriasMode from "@/components/seasonal/FiestasPatriasMode";
+import ChristmasMode from "@/components/seasonal/ChristmasMode";
 import { campuses } from "@/content/school-data";
 
 export default function SedesSelector() {
@@ -114,6 +115,12 @@ export default function SedesSelector() {
                         ¡Celebramos Chile!
                       </p>
                     </FiestasPatriasMode>
+                    <ChristmasMode>
+                      <p className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#14532d]/20 bg-emerald-50 px-3 py-1 text-xs font-extrabold text-[#14532d]">
+                        <span aria-hidden="true">✦</span>
+                        ¡Felices Fiestas! · Diciembre en Conchalí
+                      </p>
+                    </ChristmasMode>
 
                     <div className="flex items-start justify-between gap-3">
                       <div>

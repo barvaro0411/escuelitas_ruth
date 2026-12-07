@@ -8,12 +8,16 @@ import {
   MessageCircle,
   ShieldCheck,
   Sparkles,
+  TreePine,
 } from "lucide-react";
 import ResponseNote from "@/components/ui/ResponseNote";
 import { createWhatsAppUrl } from "@/lib/site";
 import ChileanBunting from "@/components/seasonal/ChileanBunting";
 import FiestasPatriasDecorations from "@/components/seasonal/FiestasPatriasDecorations";
 import FiestasPatriasMode from "@/components/seasonal/FiestasPatriasMode";
+import ChristmasCornerDecor from "@/components/seasonal/ChristmasCornerDecor";
+import ChristmasGarland from "@/components/seasonal/ChristmasGarland";
+import ChristmasMode from "@/components/seasonal/ChristmasMode";
 
 const heroWhatsAppUrl = createWhatsAppUrl({ source: "hero" });
 
@@ -21,7 +25,7 @@ export default function Hero() {
   return (
     <section
       data-cta="hero"
-      className="fiestas-hero relative isolate overflow-hidden bg-paper pb-12 pt-22 sm:pb-16 sm:pt-26 lg:pt-25"
+      className="fiestas-hero seasonal-page-offset relative isolate overflow-hidden bg-paper pb-12 pt-22 sm:pb-16 sm:pt-26 lg:pt-25"
     >
       {/* Fondo ilustrado sutil: manchas orgánicas celeste y sol */}
       <div
@@ -39,6 +43,10 @@ export default function Hero() {
           <FiestasPatriasDecorations />
         </>
       </FiestasPatriasMode>
+
+      <ChristmasMode>
+        <ChristmasGarland className="absolute inset-x-0 top-[5.7rem] z-[2] hidden opacity-95 sm:block lg:top-[5.9rem]" />
+      </ChristmasMode>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FiestasPatriasMode>
@@ -75,14 +83,25 @@ export default function Hero() {
                 fill="#e0f2fe"
               />
             </svg>
+            <ChristmasMode>
+              <ChristmasCornerDecor />
+            </ChristmasMode>
 
             <div className="relative">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-sunk px-3.5 py-1.5 text-xs font-extrabold text-primary">
-                <ShieldCheck
-                  className="h-4 w-4 shrink-0 text-primary"
-                  aria-hidden="true"
-                />
-                <span>Matrícula 2027 · Reconocimiento MINEDUC</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-sunk px-3.5 py-1.5 text-xs font-extrabold text-primary">
+                  <ShieldCheck
+                    className="h-4 w-4 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
+                  <span>Matrícula 2027 · Reconocimiento MINEDUC</span>
+                </div>
+                <ChristmasMode>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#14532d] px-3 py-1.5 text-xs font-extrabold text-accent-on-dark shadow-xs">
+                    <TreePine className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>¡Feliz Navidad!</span>
+                  </span>
+                </ChristmasMode>
               </div>
 
               <h1 className="mt-4 max-w-2xl text-balance font-display text-3xl font-bold leading-[1.08] tracking-tight text-ink sm:text-5xl">

@@ -1,5 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import ChristmasCornerDecor from "@/components/seasonal/ChristmasCornerDecor";
+import ChristmasMode from "@/components/seasonal/ChristmasMode";
 
 type PageHeroProps = {
   /** Conservado por compatibilidad; todas las cabeceras siguen el formato Bento luminoso de Inicio. */
@@ -41,7 +43,7 @@ export default function PageHero({
   return (
     <section
       data-cta={ctaZone}
-      className={`relative isolate overflow-hidden bg-paper pb-10 pt-22 sm:pb-12 sm:pt-26 lg:pt-25 ${className}`}
+      className={`seasonal-page-offset relative isolate overflow-hidden bg-paper pb-10 pt-22 sm:pb-12 sm:pt-26 lg:pt-25 ${className}`}
     >
       {/* Mismo ambiente ilustrado suave que la portada */}
       <div
@@ -77,6 +79,9 @@ export default function PageHero({
               <circle cx="64" cy="56" r="44" fill="currentColor" />
               <circle cx="30" cy="30" r="10" fill="#e0f2fe" />
             </svg>
+            <ChristmasMode>
+              <ChristmasCornerDecor />
+            </ChristmasMode>
 
             <div className="relative max-w-3xl">
               {eyebrow && (

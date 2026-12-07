@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Instagram, Mail, MapPin, Phone, Sparkles } from "lucide-react";
 import { siteConfig } from "@/lib/site";
+import ChristmasMode from "@/components/seasonal/ChristmasMode";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -13,7 +14,7 @@ export default function Footer() {
         className="relative overflow-hidden rounded-t-[2.25rem] bg-primary-dark text-white sm:rounded-t-[3rem]"
       >
         <div
-          className="h-2 w-full bg-gradient-to-r from-sky-bright via-action to-sky-bright"
+          className="footer-accent-bar h-2 w-full bg-gradient-to-r from-sky-bright via-action to-sky-bright"
           aria-hidden="true"
         />
 
@@ -49,6 +50,12 @@ export default function Footer() {
                   .map((addr) => `RBD ${addr.rbd}`)
                   .join(" · ")}
               </p>
+              <ChristmasMode>
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/35 bg-[#14532d] px-3 py-1 text-xs font-extrabold text-accent-on-dark">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>¡Feliz Navidad y próspero 2027!</span>
+                </p>
+              </ChristmasMode>
               <div className="pt-1">
                 <a
                   href={siteConfig.social.instagram}

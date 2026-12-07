@@ -18,6 +18,9 @@ import { getSeasonalThemeBootstrapScript } from "@/lib/seasonal-theme";
 import FiestasPatriasPageCta from "@/components/seasonal/FiestasPatriasPageCta";
 import FiestasPatriasMode from "@/components/seasonal/FiestasPatriasMode";
 import FiestasPatriasFallingDecorations from "@/components/seasonal/FiestasPatriasFallingDecorations";
+import ChristmasMode from "@/components/seasonal/ChristmasMode";
+import ChristmasFallingSnow from "@/components/seasonal/ChristmasFallingSnow";
+import ChristmasPageCta from "@/components/seasonal/ChristmasPageCta";
 
 const nunito = Nunito({
   variable: "--font-nunito",
@@ -133,9 +136,13 @@ export default function RootLayout({
         <FiestasPatriasMode>
           <FiestasPatriasFallingDecorations />
         </FiestasPatriasMode>
+        <ChristmasMode>
+          <ChristmasFallingSnow />
+        </ChristmasMode>
         <main id="main-content" className="min-h-screen" tabIndex={-1}>
           {children}
           <FiestasPatriasPageCta />
+          <ChristmasPageCta />
         </main>
         <Footer />
         <ScrollToTop />

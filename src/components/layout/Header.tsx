@@ -8,6 +8,9 @@ import { Instagram, Menu, MessageCircle, PhoneCall, X } from "lucide-react";
 import { createWhatsAppUrl, siteConfig } from "@/lib/site";
 import FiestasPatriasBanner from "@/components/seasonal/FiestasPatriasBanner";
 import FiestasPatriasMode from "@/components/seasonal/FiestasPatriasMode";
+import ChristmasBanner from "@/components/seasonal/ChristmasBanner";
+import ChristmasLogoHat from "@/components/seasonal/ChristmasLogoHat";
+import ChristmasMode from "@/components/seasonal/ChristmasMode";
 
 const navigation = [
   { name: "Inicio", href: "/" },
@@ -66,6 +69,9 @@ export default function Header() {
       <FiestasPatriasMode>
         <FiestasPatriasBanner />
       </FiestasPatriasMode>
+      <ChristmasMode>
+        <ChristmasBanner />
+      </ChristmasMode>
 
       <div className="mx-auto max-w-7xl px-3 pt-2.5 sm:px-6 lg:px-8">
         <nav
@@ -81,15 +87,20 @@ export default function Header() {
             className="group flex shrink-0 items-center gap-2.5 pl-0.5"
             aria-label="Ir al inicio de Escuela de Lenguaje Ruth"
           >
-            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-[#fffdf5] ring-2 ring-sky-bright transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11">
-              <Image
-                src="/logo.jpg"
-                alt="Logo Escuela de Lenguaje Ruth"
-                fill
-                sizes="44px"
-                className="scale-[1.12] object-cover"
-                priority
-              />
+            <div className="relative h-10 w-10 shrink-0 sm:h-11 sm:w-11">
+              <ChristmasMode>
+                <ChristmasLogoHat />
+              </ChristmasMode>
+              <div className="relative h-full w-full overflow-hidden rounded-full bg-[#fffdf5] ring-2 ring-sky-bright transition-transform duration-200 group-hover:scale-105">
+                <Image
+                  src="/logo.jpg"
+                  alt="Logo Escuela de Lenguaje Ruth"
+                  fill
+                  sizes="44px"
+                  className="scale-[1.12] object-cover"
+                  priority
+                />
+              </div>
             </div>
             <div className="flex flex-col leading-tight">
               <span className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">

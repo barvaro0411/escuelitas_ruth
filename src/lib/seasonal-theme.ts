@@ -60,6 +60,10 @@ export function isFiestasPatriasActive(date = new Date()) {
   return getActiveSeasonalTheme(date) === "fiestas-patrias";
 }
 
+export function isNavidadActive(date = new Date()) {
+  return getActiveSeasonalTheme(date) === "navidad";
+}
+
 export function getSeasonalThemeBootstrapScript() {
   const publicConfig = JSON.stringify(seasonalThemeConfig);
   const validThemes = JSON.stringify(seasonalThemeIds);
@@ -122,6 +126,7 @@ export function getSeasonalThemeBootstrapScript() {
 
       document.documentElement.dataset.seasonalTheme = activeTheme || "none";
       document.documentElement.dataset.fiestasPatrias = String(activeTheme === "fiestas-patrias");
+      document.documentElement.dataset.navidad = String(activeTheme === "navidad");
     };
     update();
     window.setInterval(update, 15 * 60 * 1000);

@@ -218,7 +218,7 @@ function ContactoForm() {
     "min-h-12 w-full rounded-2xl border-2 border-border bg-paper px-4 py-3 text-base font-bold text-ink outline-none transition-colors hover:border-sky-bright focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/15";
 
   return (
-    <div className="relative isolate overflow-hidden bg-paper pb-18 pt-22 sm:pt-26">
+    <div className="seasonal-page-offset relative isolate overflow-hidden bg-paper pb-18 pt-22 sm:pt-26">
       <div
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
         aria-hidden="true"

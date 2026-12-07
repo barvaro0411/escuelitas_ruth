@@ -105,11 +105,16 @@ body {
   overflow-x: clip;
 }
 
-.fiestas-only {
+.fiestas-only,
+.navidad-only {
   display: none !important;
 }
 
 html[data-fiestas-patrias="true"] .fiestas-only {
+  display: contents !important;
+}
+
+html[data-navidad="true"] .navidad-only {
   display: contents !important;
 }
 
@@ -121,6 +126,42 @@ html[data-fiestas-patrias="true"] .fiestas-hero {
   html[data-fiestas-patrias="true"] .fiestas-hero {
     padding-top: 10.5rem;
   }
+}
+
+html[data-navidad="true"] .seasonal-page-offset {
+  padding-top: 7.25rem;
+}
+
+@media (min-width: 640px) {
+  html[data-navidad="true"] .seasonal-page-offset {
+    padding-top: 8rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  html[data-navidad="true"] .seasonal-page-offset {
+    padding-top: 7.75rem;
+  }
+}
+
+/* Sutil atmósfera navideña en barra de desplazamiento y acentos */
+html[data-navidad="true"] ::-webkit-scrollbar-thumb {
+  background: #15803d;
+}
+
+html[data-navidad="true"] ::-webkit-scrollbar-thumb:hover {
+  background: #b91c1c;
+}
+
+html[data-navidad="true"] .footer-accent-bar {
+  background-image: linear-gradient(
+    90deg,
+    #15803d 0%,
+    #b91c1c 35%,
+    #facc15 50%,
+    #b91c1c 65%,
+    #15803d 100%
+  );
 }
 
 :where(a, button, input, select, textarea):focus-visible {
@@ -459,13 +500,105 @@ h6 {
 }
 
 @media (max-width: 639px) {
-  .fiestas-falling-desktop {
+  .fiestas-falling-desktop,
+  .christmas-falling-desktop {
     display: none;
   }
 
-  .fiestas-falling-item {
+  .fiestas-falling-item,
+  .christmas-falling-item {
     filter: drop-shadow(0 1px 1px rgb(39 50 70 / 0.08));
   }
+}
+
+/* ===== Decoración estacional Navidad ===== */
+@keyframes christmas-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px var(--bulb-glow, rgba(250, 204, 21, 0.75)));
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(0.92);
+    filter: drop-shadow(0 0 1px var(--bulb-glow, rgba(250, 204, 21, 0.35)));
+  }
+}
+
+@keyframes christmas-sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes christmas-snow-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6vh, 0) rotate(0deg);
+  }
+  10% {
+    opacity: var(--snow-opacity);
+  }
+  55% {
+    opacity: var(--snow-opacity);
+    transform: translate3d(var(--snow-mid-drift), 52vh, 0)
+      rotate(var(--snow-mid-rotation));
+  }
+  88% {
+    opacity: calc(var(--snow-opacity) * 0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--snow-drift), 108vh, 0)
+      rotate(var(--snow-rotation));
+  }
+}
+
+.christmas-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: christmas-twinkle 2.8s ease-in-out infinite;
+}
+
+.christmas-ornament-sway {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: christmas-sway 4.8s ease-in-out infinite;
+}
+
+.christmas-falling-decorations {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.christmas-falling-item {
+  position: absolute;
+  top: -2.5rem;
+  display: block;
+  opacity: 0;
+  pointer-events: none !important;
+  filter: drop-shadow(0 1px 2px rgb(12 74 110 / 0.16));
+  animation: christmas-snow-fall var(--snow-duration) linear var(--snow-delay)
+    infinite;
+  will-change: transform, opacity;
+}
+
+.christmas-falling-item svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none !important;
 }
 
 /* ===== Patrones suaves de fondo ===== */
@@ -505,7 +638,8 @@ h6 {
 }
 
 @media (prefers-reduced-motion: reduce), (update: slow) {
-  .fiestas-falling-decorations {
+  .fiestas-falling-decorations,
+  .christmas-falling-decorations {
     display: none;
   }
 }
@@ -527,7 +661,9 @@ h6 {
   .animate-fade-up,
   .fiestas-bunting-flag,
   .fiestas-kite,
-  .fiestas-handkerchief {
+  .fiestas-handkerchief,
+  .christmas-bulb,
+  .christmas-ornament-sway {
     animation: none !important;
   }
 

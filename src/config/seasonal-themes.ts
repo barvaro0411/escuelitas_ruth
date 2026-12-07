@@ -92,7 +92,7 @@ export const seasonalThemeConfig = {
     {
       id: "navidad",
       label: "Navidad",
-      enabled: false,
+      enabled: true,
       start: { month: 12, day: 1 },
       end: { month: 12, day: 25 },
       priority: 50,

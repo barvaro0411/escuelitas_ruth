@@ -10,6 +10,8 @@ import { buildFaqJsonLd } from "@/lib/site";
 import { homeFaqs } from "@/content/school-data";
 import FiestasPatriasMode from "@/components/seasonal/FiestasPatriasMode";
 import FiestasPatriasSection from "@/components/seasonal/FiestasPatriasSection";
+import ChristmasMode from "@/components/seasonal/ChristmasMode";
+import ChristmasSection from "@/components/seasonal/ChristmasSection";
 import HomeUpdatesBand from "@/components/sections/HomeUpdatesBand";
 import CommunityPreview from "@/components/sections/CommunityPreview";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
@@ -30,6 +32,9 @@ export default function Home() {
       <FiestasPatriasMode>
         <FiestasPatriasSection />
       </FiestasPatriasMode>
+      <ChristmasMode>
+        <ChristmasSection />
+      </ChristmasMode>
       <HomeUpdatesBand />
       <CommunityPreview />
       <TestimonialsSection />
