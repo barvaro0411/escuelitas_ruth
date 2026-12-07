@@ -21,6 +21,19 @@ describe("buildSchoolJsonLd", () => {
     expect(organization.isAccessibleForFree).toBe(true);
     expect(organization.url).toBe(siteConfig.url);
     expect(organization.email).toBe(siteConfig.contact.email.label);
+    expect(organization.logo).toMatchObject({
+      "@type": "ImageObject",
+      url: `${siteConfig.url}/icon-512.png`,
+    });
+  });
+
+  it("publica el nodo WebSite con el nombre oficial para Google", () => {
+    const website = jsonLd["@graph"][1];
+    expect(website).toMatchObject({
+      "@type": "WebSite",
+      url: siteConfig.url,
+      name: siteConfig.shortName,
+    });
   });
 
   it("publica una sub-sede por cada campus con su RBD y geolocalización", () => {

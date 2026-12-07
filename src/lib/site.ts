@@ -270,61 +270,80 @@ export function buildSchoolJsonLd() {
     },
   ];
 
+  const organization = {
+    "@type": ["EducationalOrganization", "School"],
+    "@id": `${siteConfig.url}/#organization`,
+    name: siteConfig.name,
+    alternateName: siteConfig.shortName,
+    description: siteConfig.description,
+    url: siteConfig.url,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteConfig.url}/icon-512.png`,
+      width: 512,
+      height: 512,
+    },
+    image: `${siteConfig.url}/og-image.jpg`,
+    telephone: siteConfig.contact.phone.label,
+    email: siteConfig.contact.email.label,
+    sameAs: [siteConfig.social.instagram],
+    priceRange: "Gratis ($0)",
+    isAccessibleForFree: true,
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Conchalí" },
+      { "@type": "AdministrativeArea", name: "Huechuraba" },
+      { "@type": "AdministrativeArea", name: "Renca" },
+      { "@type": "AdministrativeArea", name: "Recoleta" },
+      { "@type": "AdministrativeArea", name: "Independencia" },
+      { "@type": "AdministrativeArea", name: "Quilicura" },
+      { "@type": "AdministrativeArea", name: "Santiago Norte" },
+    ],
+    subOrganization: siteConfig.contact.addresses.map((addr) => ({
+      "@type": ["School", "LocalBusiness"],
+      "@id": `${siteConfig.url}/#sede-${addr.id}`,
+      name: `${siteConfig.name} - ${addr.name}`,
+      description: `Sede ${addr.name} en Conchalí con RBD oficial ${addr.rbd}. Educación y fonoaudiología gratuita para niños de 3 a 5 años con TEL.`,
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: "RBD MINEDUC",
+        value: addr.rbd,
+      },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: addr.street,
+        addressLocality: addr.locality,
+        addressRegion: addr.region,
+        addressCountry: addr.country,
+        postalCode: addr.postalCode,
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: addr.geo.latitude,
+        longitude: addr.geo.longitude,
+      },
+      telephone: siteConfig.contact.phone.label,
+      openingHoursSpecification: openingHours,
+      priceRange: "Gratis ($0)",
+      isAccessibleForFree: true,
+      hasMap: addr.href,
+    })),
+  };
+
+  const website = {
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    url: siteConfig.url,
+    name: siteConfig.shortName,
+    alternateName: siteConfig.name,
+    inLanguage: "es-CL",
+    publisher: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+  };
+
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": ["EducationalOrganization", "School"],
-        "@id": `${siteConfig.url}/#organization`,
-        name: siteConfig.name,
-        alternateName: siteConfig.shortName,
-        description: siteConfig.description,
-        url: siteConfig.url,
-        telephone: siteConfig.contact.phone.label,
-        email: siteConfig.contact.email.label,
-        sameAs: [siteConfig.social.instagram],
-        priceRange: "Gratis ($0)",
-        isAccessibleForFree: true,
-        areaServed: [
-          { "@type": "AdministrativeArea", name: "Conchalí" },
-          { "@type": "AdministrativeArea", name: "Huechuraba" },
-          { "@type": "AdministrativeArea", name: "Renca" },
-          { "@type": "AdministrativeArea", name: "Recoleta" },
-          { "@type": "AdministrativeArea", name: "Independencia" },
-          { "@type": "AdministrativeArea", name: "Quilicura" },
-          { "@type": "AdministrativeArea", name: "Santiago Norte" },
-        ],
-        subOrganization: siteConfig.contact.addresses.map((addr) => ({
-          "@type": ["School", "LocalBusiness"],
-          "@id": `${siteConfig.url}/#sede-${addr.id}`,
-          name: `${siteConfig.name} - ${addr.name}`,
-          description: `Sede ${addr.name} en Conchalí con RBD oficial ${addr.rbd}. Educación y fonoaudiología gratuita para niños de 3 a 5 años con TEL.`,
-          identifier: {
-            "@type": "PropertyValue",
-            propertyID: "RBD MINEDUC",
-            value: addr.rbd,
-          },
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: addr.street,
-            addressLocality: addr.locality,
-            addressRegion: addr.region,
-            addressCountry: addr.country,
-            postalCode: addr.postalCode,
-          },
-          geo: {
-            "@type": "GeoCoordinates",
-            latitude: addr.geo.latitude,
-            longitude: addr.geo.longitude,
-          },
-          telephone: siteConfig.contact.phone.label,
-          openingHoursSpecification: openingHours,
-          priceRange: "Gratis ($0)",
-          isAccessibleForFree: true,
-          hasMap: addr.href,
-        })),
-      },
-    ],
+    "@graph": [organization, website] as const,
   };
 }
 

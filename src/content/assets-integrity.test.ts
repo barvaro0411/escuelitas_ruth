@@ -24,6 +24,8 @@ describe("Integridad de Imágenes Públicas (Cero 404)", () => {
   it("las imágenes esenciales institucionales existen en /public", () => {
     const essentialAssets = [
       "logo.jpg",
+      "icon-192.png",
+      "icon-512.png",
       "og-image.jpg",
       "hero-kids.jpg",
       "hero-children.jpg",
