@@ -10,10 +10,13 @@ export default function FAQPreview() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section data-cta="faq" className="bg-paper py-12 sm:py-16">
+    <section
+      data-cta="faq"
+      className="border-y border-border/70 bg-surface-sunk/45 py-12 sm:py-16"
+    >
       <div className="mx-auto grid max-w-7xl items-start gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14 lg:px-8">
         <div className="lg:sticky lg:top-28" data-reveal="left">
-          <span className="inline-flex rounded-full border border-border bg-surface-sunk px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
+          <span className="inline-flex rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary shadow-2xs">
             Preguntas frecuentes
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">

@@ -20,7 +20,7 @@ export default function SedesSelector() {
     <section
       id="sedes"
       data-cta="sedes"
-      className="scroll-mt-24 bg-paper py-14 sm:py-18"
+      className="scroll-mt-24 border-y border-border/70 bg-surface-sunk/55 py-14 sm:py-18"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
@@ -28,7 +28,7 @@ export default function SedesSelector() {
           data-reveal
         >
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-sunk px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary shadow-2xs">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               Dos sedes en Conchalí
             </span>
@@ -223,7 +223,7 @@ export default function SedesSelector() {
         </div>
 
         {/* Banner Bento comunas vecinas */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-[2rem] border-2 border-border bg-surface-sunk/80 p-6 text-center sm:flex-row sm:p-7 sm:text-left">
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-[2rem] border-2 border-border bg-surface p-6 text-center shadow-2xs sm:flex-row sm:p-7 sm:text-left">
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
               Familias de Santiago Norte

@@ -23,13 +23,13 @@ export default function Footer() {
             {/* Marca */}
             <div className="space-y-4">
               <Link href="/" className="group flex items-center gap-3">
-                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#fffdf5] ring-2 ring-action">
+                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-paper ring-2 ring-action">
                   <Image
-                    src="/logo.jpg"
+                    src="/icon-512.png"
                     alt="Escuela de Lenguaje Ruth Logo"
                     fill
                     sizes="48px"
-                    className="scale-[1.12] object-cover"
+                    className="object-contain"
                   />
                 </div>
                 <div>

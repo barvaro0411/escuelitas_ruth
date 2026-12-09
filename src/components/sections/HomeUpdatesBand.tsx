@@ -75,13 +75,13 @@ export default function HomeUpdatesBand() {
   return (
     <section
       id="agenda"
-      className="scroll-mt-24 bg-paper py-12 sm:py-16"
+      className="scroll-mt-24 border-y border-border/70 bg-surface-sunk/45 py-12 sm:py-16"
       aria-labelledby="home-updates-title"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl" data-reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-sunk px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary shadow-2xs">
               <CalendarDays className="h-3.5 w-3.5" aria-hidden="true" />
               Al día en Escuelitas Ruth
             </span>
@@ -157,10 +157,10 @@ export default function HomeUpdatesBand() {
             </div>
           )}
 
-          {/* Próximas fechas en bloque Bento celeste */}
+          {/* Próximas fechas en bloque Bento blanco destacado */}
           {events.length > 0 && (
             <div
-              className={`flex flex-col justify-between rounded-[2rem] border-2 border-border bg-surface-sunk/70 p-5 sm:p-6 ${updates.length > 0 ? "lg:col-span-5" : "lg:col-span-12"}`}
+              className={`flex flex-col justify-between rounded-[2rem] border-2 border-border bg-surface p-5 shadow-[0_6px_0_#bae6fd] sm:p-6 ${updates.length > 0 ? "lg:col-span-5" : "lg:col-span-12"}`}
             >
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-primary">

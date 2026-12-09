@@ -12,7 +12,16 @@ import ChristmasBanner from "@/components/seasonal/ChristmasBanner";
 import ChristmasLogoHat from "@/components/seasonal/ChristmasLogoHat";
 import ChristmasMode from "@/components/seasonal/ChristmasMode";
 
-const navigation = [
+const desktopNavigation = [
+  { name: "Inicio", href: "/" },
+  { name: "Matrícula", href: "/matriculas-2027-conchali" },
+  { name: "Niveles", href: "/programa-educativo#niveles" },
+  { name: "Sedes", href: "/sedes" },
+  { name: "Vida Escolar", href: "/vida-escolar" },
+  { name: "Contacto", href: "/contacto" },
+];
+
+const mobileNavigation = [
   { name: "Inicio", href: "/" },
   { name: "Matrícula", href: "/matriculas-2027-conchali" },
   { name: "Niveles", href: "/programa-educativo#niveles" },
@@ -91,13 +100,13 @@ export default function Header() {
               <ChristmasMode>
                 <ChristmasLogoHat />
               </ChristmasMode>
-              <div className="relative h-full w-full overflow-hidden rounded-full bg-[#fffdf5] ring-2 ring-sky-bright transition-transform duration-200 group-hover:scale-105">
+              <div className="relative h-full w-full overflow-hidden rounded-full bg-paper ring-2 ring-sky-bright transition-transform duration-200 group-hover:scale-105">
                 <Image
-                  src="/logo.jpg"
+                  src="/icon-512.png"
                   alt="Logo Escuela de Lenguaje Ruth"
                   fill
                   sizes="44px"
-                  className="scale-[1.12] object-cover"
+                  className="object-contain"
                   priority
                 />
               </div>
@@ -112,15 +121,15 @@ export default function Header() {
             </div>
           </Link>
 
-          <div className="hidden items-center gap-0.5 lg:flex xl:gap-1">
-            {navigation.map((item) => {
+          <div className="hidden items-center gap-1 lg:flex xl:gap-1.5">
+            {desktopNavigation.map((item) => {
               const active = isActiveRoute(pathname, item.href);
               return (
                 <Link
                   key={item.name}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`whitespace-nowrap rounded-full px-2 py-2 text-xs font-bold transition-colors xl:px-3 xl:text-[13px] ${
+                  className={`whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-bold transition-colors xl:px-3.5 xl:text-sm ${
                     active
                       ? "bg-surface-sunk text-primary ring-1 ring-border"
                       : "text-muted hover:bg-surface-sunk/70 hover:text-primary"
@@ -191,8 +200,8 @@ export default function Header() {
             Cupos 2027 · Conchalí · 100% Gratuita
           </p>
 
-          <div className="grid grid-cols-1 gap-1 pt-1">
-            {navigation.map((item) => {
+          <div className="grid grid-cols-2 gap-1.5 pt-1">
+            {mobileNavigation.map((item) => {
               const active = isActiveRoute(pathname, item.href);
               return (
                 <Link
@@ -200,9 +209,9 @@ export default function Header() {
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`block rounded-2xl px-4 py-2.5 text-base font-bold transition-colors ${
+                  className={`block rounded-2xl px-3.5 py-2.5 text-sm font-bold transition-colors ${
                     active
-                      ? "bg-surface-sunk text-primary"
+                      ? "bg-surface-sunk text-primary ring-1 ring-border"
                       : "text-ink/85 hover:bg-surface-sunk/60 hover:text-primary"
                   }`}
                 >
