@@ -42,24 +42,24 @@ const values = [
     description:
       "Acompañar y superar los trastornos de la comunicación presentes en la etapa preescolar a través de educación y fonoaudiología gratuita.",
     icon: Target,
-    tone: "border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]",
-    iconTone: "bg-primary text-white shadow-[0_3px_0_#082f49]",
+    tone: "border-border bg-surface-sunk",
+    iconTone: "bg-primary text-white",
   },
   {
     title: "Visión",
     description:
       "Entregar un servicio integral con apoyo preventivo y social, enfocado en el desarrollo pleno de cada niño y niña con valores.",
     icon: Eye,
-    tone: "border-action-line bg-surface-warm shadow-[0_6px_0_#fde047]",
-    iconTone: "bg-action text-action-ink shadow-[0_3px_0_#ca8a04]",
+    tone: "border-action-line bg-surface-warm",
+    iconTone: "bg-action text-action-ink",
   },
   {
     title: "Valores Institucionales",
     description:
       "El respeto, el diálogo, la tolerancia, la responsabilidad, la honestidad y la amistad son la base de nuestra convivencia escolar.",
     icon: Heart,
-    tone: "border-border bg-surface shadow-[0_6px_0_#cbe6f9]",
-    iconTone: "bg-surface-sunk text-primary ring-2 ring-border",
+    tone: "border-border bg-surface",
+    iconTone: "bg-surface-sunk text-primary ring-1 ring-border",
   },
 ];
 
@@ -69,21 +69,21 @@ const sellos = [
     description:
       "Valoramos y respetamos la singularidad y el ritmo de cada niño y niña.",
     icon: Heart,
-    iconBg: "bg-primary text-white shadow-[0_3px_0_#082f49]",
+    iconBg: "bg-primary text-white",
   },
   {
     title: "Autonomía y crecimiento",
     description:
       "Potenciamos activamente la independencia y seguridad personal en el día a día.",
     icon: Smile,
-    iconBg: "bg-action text-action-ink shadow-[0_3px_0_#ca8a04]",
+    iconBg: "bg-action text-action-ink",
   },
   {
     title: "Enfoque en procesos",
     description:
       "Nos centramos en el camino de aprendizaje y disfrute, no solo en los resultados.",
     icon: Eye,
-    iconBg: "bg-surface-sunk text-primary ring-2 ring-border",
+    iconBg: "bg-surface-sunk text-primary ring-1 ring-border",
   },
 ];
 
@@ -108,7 +108,7 @@ export default function NosotrosPage() {
           }
           lead="La Escuela de Lenguaje Ruth nació con el propósito de acompañar a las familias de Conchalí en el desarrollo comunicativo de sus hijos, poniendo el corazón en cada jornada."
           aside={
-            <figure className="relative h-full min-h-64 overflow-hidden rounded-[2rem] border-2 border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]">
+            <figure className="relative h-full min-h-64 overflow-hidden rounded-2xl border border-border bg-surface-sunk">
               <Image
                 src="/equipo-escuela-ruth.jpg"
                 alt="Equipo de educadoras y profesionales de Escuela de Lenguaje Ruth"
@@ -134,7 +134,7 @@ export default function NosotrosPage() {
               {values.map((item) => (
                 <article
                   key={item.title}
-                  className={`bento-tile border-2 p-6 sm:p-7 ${item.tone}`}
+                  className={`bento-tile border p-6 sm:p-7 ${item.tone}`}
                 >
                   <div
                     className={`mb-5 flex h-13 w-13 items-center justify-center rounded-2xl ${item.iconTone}`}
@@ -156,15 +156,15 @@ export default function NosotrosPage() {
         {/* Filosofía y Sellos Educativos */}
         <section data-reveal className="bg-paper py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 items-center gap-8 rounded-[2.25rem] border-2 border-border bg-surface p-6 sm:p-9 lg:grid-cols-12 lg:gap-12">
+            <div className="grid grid-cols-1 items-center gap-8 rounded-2xl border border-border bg-surface p-6 sm:p-9 lg:grid-cols-12 lg:gap-12">
               <div className="relative lg:col-span-5">
-                <figure className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border-2 border-action-line bg-surface-warm shadow-[0_6px_0_#fde047] lg:aspect-square">
+                <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-action-line bg-surface-warm lg:aspect-square">
                   <Image
-                    src="/dia-del-profesor-vascongados-1.jpg"
-                    alt="Educadoras y niños compartiendo con alegría en Escuela de Lenguaje Ruth"
+                    src="/comunidad-patio-techado.jpg"
+                    alt="Educadoras y párvulos sonriendo juntos en el patio techado de Escuela de Lenguaje Ruth"
                     fill
                     sizes="(min-width: 1024px) 42vw, 100vw"
-                    className="object-cover object-[center_35%]"
+                    className="object-cover object-[center_52%]"
                   />
                   <figcaption className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1 text-xs font-extrabold text-ink shadow-xs">
                     <Sparkles
@@ -192,7 +192,7 @@ export default function NosotrosPage() {
                   {sellos.map((sello) => (
                     <li
                       key={sello.title}
-                      className="bento-tile flex items-start gap-4 border-2 border-border bg-paper p-4 sm:p-5"
+                      className="bento-tile flex items-start gap-4 border border-border bg-paper p-4 sm:p-5"
                     >
                       <div
                         className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${sello.iconBg}`}

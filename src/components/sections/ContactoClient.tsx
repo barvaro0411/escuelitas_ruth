@@ -215,28 +215,19 @@ function ContactoForm() {
   };
 
   const fieldClass =
-    "min-h-12 w-full rounded-2xl border-2 border-border bg-paper px-4 py-3 text-base font-bold text-ink outline-none transition-colors hover:border-sky-bright focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/15";
+    "min-h-12 w-full rounded-2xl border border-border bg-paper px-4 py-3 text-base font-bold text-ink outline-none transition-colors hover:border-sky-bright focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/15";
 
   return (
-    <div className="seasonal-page-offset relative isolate overflow-hidden bg-paper pb-18 pt-22 sm:pt-26">
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-        aria-hidden="true"
-      >
-        <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-surface-sunk blur-2xl" />
-        <div className="absolute -right-20 top-6 h-80 w-80 rounded-full bg-surface-warm blur-2xl" />
-        <div className="dot-pattern absolute inset-0 opacity-45 [mask-image:radial-gradient(75%_65%_at_50%_28%,#000,transparent)]" />
-      </div>
-
+    <div className="relative isolate overflow-hidden bg-paper pb-16 pt-22 sm:pt-26">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Cabecera Bento compacta para mantener el formulario visible de entrada en móvil */}
-        <div className="relative mb-5 overflow-hidden rounded-[2rem] border-2 border-border bg-surface p-5 shadow-[0_12px_30px_-16px_rgba(12,74,110,0.16)] sm:mb-7 sm:p-8">
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+        {/* Cabecera limpia y compacta para mantener el formulario visible de entrada en móvil */}
+        <div className="mb-5 border-b border-border pb-5 sm:mb-7 sm:pb-6">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="inline-flex rounded-full border border-border bg-surface-sunk px-3 py-1 text-xs font-extrabold text-primary">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                 Contacto y admisión 2027
               </p>
-              <h1 className="mt-2.5 font-display text-2xl font-bold leading-tight text-ink sm:text-4xl">
+              <h1 className="mt-2 font-display text-2xl font-bold leading-tight text-ink sm:text-4xl">
                 Consulta cupos y agenda tu{" "}
                 <span className="marker-yellow text-ink">evaluación</span>
               </h1>
@@ -250,9 +241,9 @@ function ContactoForm() {
               target="_blank"
               rel="noopener noreferrer"
               data-cta="contacto-directo"
-              className="btn-action-glow inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-2xl bg-action px-5 py-3 text-sm font-extrabold text-action-ink hover:bg-action-hover"
+              className="btn-action-glow inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-action px-5 py-2.5 text-sm font-bold text-action-ink hover:bg-action-hover"
             >
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
               <span>WhatsApp sin formulario</span>
             </a>
           </div>
@@ -261,7 +252,7 @@ function ContactoForm() {
         <div className="grid items-start gap-6 lg:grid-cols-12">
           <section
             data-cta="formulario-contacto"
-            className="rounded-[2rem] border-2 border-border bg-surface p-5 shadow-[0_6px_0_#bae6fd] sm:p-8 lg:col-span-7"
+            className="rounded-2xl border border-border bg-surface p-5 sm:p-8 lg:col-span-7"
           >
             <div className="mb-5">
               <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
@@ -469,13 +460,13 @@ function ContactoForm() {
                   maxLength={500}
                   rows={4}
                   {...register("mensaje")}
-                  className="w-full resize-y rounded-2xl border-2 border-border bg-paper px-4 py-3 text-base font-bold text-ink outline-none transition-colors hover:border-sky-bright focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/15"
+                  className="w-full resize-y rounded-2xl border border-border bg-paper px-4 py-3 text-base font-bold text-ink outline-none transition-colors hover:border-sky-bright focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/15"
                   placeholder="Cuéntanos qué necesitas saber…"
                 />
               </div>
 
               <div>
-                <label className="flex items-start gap-3 rounded-2xl border-2 border-border bg-paper p-4 text-sm leading-relaxed text-muted">
+                <label className="flex items-start gap-3 rounded-2xl border border-border bg-paper p-4 text-sm leading-relaxed text-muted">
                   <input
                     type="checkbox"
                     aria-required="true"
@@ -521,7 +512,7 @@ function ContactoForm() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-5 text-left"
+                  className="rounded-2xl border border-emerald-300 bg-emerald-50 p-5 text-left"
                 >
                   <div className="flex items-start gap-3">
                     <CheckCircle2
@@ -552,7 +543,7 @@ function ContactoForm() {
                         <button
                           type="button"
                           onClick={handleCopyPrepared}
-                          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border-2 border-border bg-surface px-3.5 py-2 text-xs font-extrabold text-ink transition-colors hover:border-primary hover:text-primary cursor-pointer"
+                          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-extrabold text-ink transition-colors hover:border-primary hover:text-primary cursor-pointer"
                         >
                           {copied ? (
                             <Check
@@ -569,7 +560,7 @@ function ContactoForm() {
                         <button
                           type="button"
                           onClick={() => onEmailSubmit(preparedSubmission.data)}
-                          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border-2 border-border bg-surface px-3.5 py-2 text-xs font-extrabold text-ink transition-colors hover:border-primary hover:text-primary cursor-pointer"
+                          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-extrabold text-ink transition-colors hover:border-primary hover:text-primary cursor-pointer"
                         >
                           <Mail className="h-4 w-4" aria-hidden="true" />
                           <span>Enviar por correo</span>
@@ -618,7 +609,7 @@ function ContactoForm() {
           </section>
 
           <aside className="space-y-5 lg:col-span-5">
-            <div className="rounded-[2rem] border-2 border-action-line bg-surface-warm p-6 shadow-[0_6px_0_#fde047] sm:p-7">
+            <div className="rounded-2xl border border-action-line bg-surface-warm p-6 sm:p-7">
               <span className="inline-flex rounded-full bg-surface px-3 py-1 text-xs font-extrabold text-primary ring-1 ring-border">
                 Dónde encontrarnos
               </span>
@@ -656,14 +647,14 @@ function ContactoForm() {
               </div>
             </div>
 
-            <div className="rounded-[2rem] border-2 border-border bg-surface p-6 shadow-[0_6px_0_#bae6fd] sm:p-7">
+            <div className="rounded-2xl border border-border bg-surface p-6 sm:p-7">
               <h2 className="font-display text-2xl font-bold text-ink">
                 Canales directos
               </h2>
               <div className="mt-4 space-y-3 text-sm font-bold text-ink">
                 <a
                   href={siteConfig.contact.phone.href}
-                  className="flex items-center gap-3 rounded-2xl border-2 border-border bg-paper px-4 py-3 transition-colors hover:border-primary hover:text-primary"
+                  className="flex items-center gap-3 rounded-2xl border border-border bg-paper px-4 py-3 transition-colors hover:border-primary hover:text-primary"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-sunk text-primary">
                     <Phone className="h-4 w-4" aria-hidden="true" />
@@ -672,7 +663,7 @@ function ContactoForm() {
                 </a>
                 <a
                   href={siteConfig.contact.email.href}
-                  className="flex items-center gap-3 break-all rounded-2xl border-2 border-border bg-paper px-4 py-3 transition-colors hover:border-primary hover:text-primary"
+                  className="flex items-center gap-3 break-all rounded-2xl border border-border bg-paper px-4 py-3 transition-colors hover:border-primary hover:text-primary"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-surface-sunk text-primary">
                     <Mail className="h-4 w-4" aria-hidden="true" />
@@ -684,14 +675,14 @@ function ContactoForm() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram oficial de Escuelitas Ruth"
-                  className="flex items-center gap-3 rounded-2xl border-2 border-border bg-paper px-4 py-3 transition-colors hover:border-pink-300 hover:text-pink-700"
+                  className="flex items-center gap-3 rounded-2xl border border-border bg-paper px-4 py-3 transition-colors hover:border-pink-300 hover:text-pink-700"
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-pink-50 text-pink-600">
                     <Instagram className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <span>@escuelitasruthoficial_</span>
                 </a>
-                <p className="flex items-start gap-3 rounded-2xl border-2 border-border bg-surface-sunk/70 px-4 py-3 text-xs font-semibold leading-relaxed text-ink/85 sm:text-sm">
+                <p className="flex items-start gap-3 rounded-2xl border border-border bg-surface-sunk/70 px-4 py-3 text-xs font-semibold leading-relaxed text-ink/85 sm:text-sm">
                   <Clock
                     className="mt-0.5 h-4 w-4 shrink-0 text-primary"
                     aria-hidden="true"

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { DM_Sans, Outfit } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -19,22 +19,20 @@ import FiestasPatriasPageCta from "@/components/seasonal/FiestasPatriasPageCta";
 import FiestasPatriasMode from "@/components/seasonal/FiestasPatriasMode";
 import FiestasPatriasFallingDecorations from "@/components/seasonal/FiestasPatriasFallingDecorations";
 import ChristmasMode from "@/components/seasonal/ChristmasMode";
-import ChristmasFallingSnow from "@/components/seasonal/ChristmasFallingSnow";
+import ChristmasSnowfall from "@/components/seasonal/ChristmasSnowfall";
 import ChristmasPageCta from "@/components/seasonal/ChristmasPageCta";
 
-const nunito = Nunito({
-  variable: "--font-nunito",
+const dmSans = DM_Sans({
+  variable: "--font-body-face",
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-// Fredoka: redondeada, cálida y legible; conecta con el espíritu cercano del
-// logo de Escuelitas Ruth manteniendo orden y nitidez en titulares.
-const fredoka = Fredoka({
-  variable: "--font-fredoka",
+const outfit = Outfit({
+  variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "700"],
   display: "swap",
 });
 
@@ -120,7 +118,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${nunito.variable} ${fredoka.variable} antialiased`}
+        className={`${dmSans.variable} ${outfit.variable} antialiased`}
       >
         <JsonLd data={schoolJsonLd} />
         <a
@@ -137,7 +135,7 @@ export default function RootLayout({
           <FiestasPatriasFallingDecorations />
         </FiestasPatriasMode>
         <ChristmasMode>
-          <ChristmasFallingSnow />
+          <ChristmasSnowfall />
         </ChristmasMode>
         <main id="main-content" className="min-h-screen" tabIndex={-1}>
           {children}

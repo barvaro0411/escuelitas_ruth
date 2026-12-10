@@ -18,37 +18,37 @@ const activities = [
     title: "Cueca",
     description: "Movimiento, ritmo y expresión corporal.",
     icon: Sparkles,
-    color: "bg-red-50 text-[#a51f2b] ring-2 ring-red-200/80",
+    color: "bg-red-50 text-[#a51f2b] ring-1 ring-red-200/80",
   },
   {
     title: "Volantines",
     description: "Color, imaginación y tradición.",
     icon: Wind,
-    color: "bg-surface-sunk text-primary ring-2 ring-border",
+    color: "bg-surface-sunk text-primary ring-1 ring-border",
   },
   {
     title: "Juegos típicos",
     description: "Aprender y compartir jugando.",
     icon: Dices,
-    color: "bg-surface-warm text-ink ring-2 ring-action-line",
+    color: "bg-surface-warm text-ink ring-1 ring-action-line",
   },
   {
     title: "Actividades artísticas",
     description: "Crear con distintas formas y materiales.",
     icon: Palette,
-    color: "bg-surface-sunk text-primary ring-2 ring-border",
+    color: "bg-surface-sunk text-primary ring-1 ring-border",
   },
   {
     title: "Música chilena",
     description: "Sonidos y canciones de nuestro país.",
     icon: Music2,
-    color: "bg-surface-warm text-ink ring-2 ring-action-line",
+    color: "bg-surface-warm text-ink ring-1 ring-action-line",
   },
   {
     title: "Nuestras tradiciones",
     description: "Conocer Chile desde la infancia.",
     icon: Flower2,
-    color: "bg-primary text-white shadow-[0_2px_0_#082f49]",
+    color: "bg-primary text-white",
   },
 ];
 
@@ -61,7 +61,7 @@ export default function FiestasPatriasSection() {
       className="bg-paper py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[2.25rem] border-2 border-[#e5c58e] bg-[#fffaf0] p-6 pt-12 sm:p-9 sm:pt-14 lg:p-11">
+        <div className="relative overflow-hidden rounded-2xl border border-[#e5c58e] bg-[#fffaf0] p-6 pt-12 sm:p-9 sm:pt-14 lg:p-11">
           <ChileanBunting className="absolute inset-x-0 top-0 opacity-85" />
 
           <div className="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
@@ -89,7 +89,7 @@ export default function FiestasPatriasSection() {
                 {activities.map((activity) => (
                   <article
                     key={activity.title}
-                    className="bento-tile flex gap-3 border-2 border-border bg-surface p-4"
+                    className="bento-tile flex gap-3 border border-border bg-surface p-4"
                   >
                     <div
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${activity.color}`}
@@ -108,7 +108,7 @@ export default function FiestasPatriasSection() {
                 ))}
               </div>
 
-              <div className="mt-6 flex flex-col justify-between gap-4 rounded-[1.75rem] bg-primary-dark p-5 text-white sm:flex-row sm:items-center sm:p-6">
+              <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl bg-primary-dark p-5 text-white sm:flex-row sm:items-center sm:p-6">
                 <div>
                   <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-accent-on-dark">
                     Matrículas 2027
@@ -143,8 +143,8 @@ export default function FiestasPatriasSection() {
               </div>
             </div>
 
-            <figure className="overflow-hidden rounded-[2rem] border-2 border-[#e5c58e] bg-surface p-3 shadow-[0_6px_0_#fde047] lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.35rem]">
+            <figure className="overflow-hidden rounded-2xl border border-[#e5c58e] bg-surface p-3 lg:col-span-5">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
                 <Image
                   src="/patio-fiestas-patrias.jpg"
                   alt="Patio techado de Escuelitas Ruth ambientado para Fiestas Patrias con guirnaldas y banderas chilenas"

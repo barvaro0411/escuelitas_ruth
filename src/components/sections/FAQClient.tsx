@@ -49,7 +49,7 @@ export default function FAQClient({ faqs }: FAQClientProps) {
             <section
               key={category.category}
               aria-labelledby={`faq-category-${categoryIndex}`}
-              className={`rounded-[2rem] border-2 p-5 sm:p-8 ${
+              className={`rounded-2xl border p-5 sm:p-8 ${
                 categoryIndex % 2 === 1
                   ? "border-action-line bg-surface-warm/65"
                   : "border-border bg-surface-sunk/60"
@@ -78,7 +78,7 @@ export default function FAQClient({ faqs }: FAQClientProps) {
 
           <section
             id="consulta-final"
-            className="rounded-[2.25rem] border-2 border-primary-dark bg-primary-dark px-6 py-10 text-center text-white sm:px-10"
+            className="rounded-2xl border border-primary-dark bg-primary-dark px-6 py-10 text-center text-white sm:px-10"
           >
             <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
               ¿Tienes otra pregunta?

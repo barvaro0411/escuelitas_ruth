@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, MessageCircle, TreePine } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { createWhatsAppUrl } from "@/lib/site";
 
 type SeasonalMessage = {
@@ -13,65 +13,65 @@ type SeasonalMessage = {
 
 const pageMessages: Record<string, SeasonalMessage> = {
   "/nosotros": {
-    eyebrow: "Navidad junto al equipo",
+    eyebrow: "Diciembre junto al equipo",
     title: "Cerramos el año agradeciendo la confianza de cada familia",
     description:
-      "Mientras preparamos las celebraciones de diciembre, seguimos orientando con cercanía sobre matrículas 2027.",
+      "Mientras preparamos las celebraciones de fin de año, seguimos orientando sobre matrículas 2027 sin costo.",
   },
   "/programa-educativo": {
-    eyebrow: "Aprender también es celebrar",
-    title: "Villancicos, cuentos y lenguaje que florecen en diciembre",
+    eyebrow: "Diciembre en Escuelitas Ruth",
+    title: "Villancicos, cuentos y lenguaje que crecen en comunidad",
     description:
-      "Cada actividad navideña fortalece el vocabulario, la narración y la confianza al hablar en comunidad.",
+      "Cada actividad de fin de año fortalece el vocabulario, la narración y la seguridad al hablar.",
   },
   "/vida-escolar": {
-    eyebrow: "Diciembre en Escuelitas Ruth",
-    title: "Bailes de Navidad, fiesta de cierre y graduación de Kínder",
+    eyebrow: "Cierre de año escolar",
+    title: "Bailes de Navidad, convivencia y graduación de Kínder",
     description:
-      "Conoce el ambiente cálido y familiar que viven nuestros párvulos al cerrar un año lleno de avances.",
+      "Conoce las celebraciones con las que despedimos el año junto a nuestras familias en Conchalí.",
   },
   "/trastorno-especifico-lenguaje": {
-    eyebrow: "Orientación para tu familia",
+    eyebrow: "Orientación en diciembre",
     title: "Termina el año con tranquilidad y agenda tu evaluación gratuita",
     description:
       "Si notas dudas en el lenguaje de tu hijo(a), nuestras fonoaudiólogas pueden orientarte sin costo.",
   },
   "/admision": {
-    eyebrow: "Matrículas 2027 · Edición Navidad",
-    title: "Regala a tu familia un comienzo tranquilo para el año escolar 2027",
+    eyebrow: "Matrículas 2027 · Diciembre",
+    title: "Asegura el cupo escolar de tu hijo(a) antes de las vacaciones",
     description:
-      "Consulta requisitos, sede disponible y coordina tu evaluación fonoaudiológica gratuita antes de fin de año.",
+      "Consulta requisitos, sede disponible y coordina tu evaluación fonoaudiológica gratuita.",
   },
   "/contacto": {
-    eyebrow: "Conversemos este diciembre",
-    title: "Estamos listos para orientar a tu familia en estas fiestas",
+    eyebrow: "Atención en diciembre",
+    title: "Seguimos respondiendo consultas de matrícula 2027",
     description:
-      "Escríbenos para resolver dudas sobre cupos 2027, edades, sedes y evaluación fonoaudiológica sin costo.",
+      "Escríbenos para revisar cupos, edades, sedes y fechas de evaluación fonoaudiológica sin costo.",
   },
   "/preguntas-frecuentes": {
     eyebrow: "¿Aún tienes dudas?",
-    title: "Te acompañamos a preparar el 2027 con toda claridad",
+    title: "Te ayudamos a preparar el año escolar 2027 con claridad",
     description:
-      "Nuestro equipo responde tus preguntas de matrícula y evaluación por WhatsApp de manera directa.",
+      "Nuestro equipo responde tus preguntas de matrícula y evaluación directamente por WhatsApp.",
   },
 };
 
 function getPageMessage(pathname: string): SeasonalMessage {
   if (pathname.startsWith("/matriculas-2027")) {
     return {
-      eyebrow: "Navidad y matrículas 2027",
-      title: "Asegura hoy la vacante de tu hijo(a) para el 2027",
+      eyebrow: "Diciembre · Matrículas 2027",
+      title: "Asegura la vacante de tu hijo(a) antes de fin de año",
       description:
-        "Revisa la sede más cercana y consulta directamente por cupos, requisitos y evaluación fonoaudiológica gratuita.",
+        "Revisa la sede más cercana y consulta directamente por cupos, requisitos y evaluación gratuita.",
     };
   }
 
   return (
     pageMessages[pathname] ?? {
-      eyebrow: "Navidad en Escuelitas Ruth",
-      title: "Un cierre de año lleno de alegría y nuevas oportunidades",
+      eyebrow: "Diciembre en Escuelitas Ruth",
+      title: "Cerramos el año escolar acompañando a nuevas familias",
       description:
-        "Si estás buscando apoyo de lenguaje gratuito para tu hijo(a), conversemos sobre cupos 2027.",
+        "Si buscas apoyo de lenguaje gratuito para tu hijo(a), conversemos sobre cupos 2027.",
     }
   );
 }
@@ -87,43 +87,40 @@ export default function ChristmasPageCta() {
   return (
     <div className="navidad-only">
       <section
-        aria-label="Orientación de matrícula en Navidad"
-        className="bg-paper py-8 sm:py-10"
+        aria-label="Orientación de matrícula en diciembre"
+        className="border-t border-white/15 bg-gradient-to-r from-[#124b85] to-[#1b69b5] py-10 text-white sm:py-12"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 rounded-[2rem] border-2 border-[#bbf7d0] bg-[#f7fcf8] p-6 shadow-[0_6px_0_#fde047] sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-3xl">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#14532d]/20 bg-surface px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-[#14532d]">
-                <TreePine className="h-3.5 w-3.5 text-[#15803d]" aria-hidden="true" />
-                <span>{message.eyebrow}</span>
-              </p>
-              <h2 className="mt-3 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">
-                {message.title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
-                {message.description}
-              </p>
-            </div>
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#fde68a]">
+              {message.eyebrow}
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-bold leading-tight text-white sm:text-3xl">
+              {message.title}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-white/80 sm:text-base">
+              {message.description}
+            </p>
+          </div>
 
-            <div className="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto sm:flex-row lg:flex-col">
-              <a
-                href={whatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Abrir WhatsApp para consultar cupos y evaluación 2027"
-                className="btn-action-glow inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-action px-5 py-3 text-sm font-extrabold text-action-ink hover:bg-action-hover"
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>Consultar cupos 2027</span>
-              </a>
-              <Link
-                href="/matriculas-2027-conchali"
-                className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface px-5 py-3 text-sm font-extrabold text-primary hover:border-primary"
-              >
-                <span>Ver requisitos</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
+          <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+            <a
+              href={whatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir WhatsApp para consultar cupos y evaluación 2027"
+              className="btn-action-glow inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-action px-5 py-3 text-sm font-bold text-action-ink hover:bg-action-hover"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>Consultar cupos 2027</span>
+            </a>
+            <Link
+              href="/matriculas-2027-conchali"
+              className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-xl border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              <span>Ver requisitos</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

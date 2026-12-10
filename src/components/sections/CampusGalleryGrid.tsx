@@ -88,7 +88,7 @@ export default function CampusGalleryGrid({
               setSelectedIndex(index);
             }}
             aria-label={`Ampliar fotografía de ${campusName}: ${image.title}`}
-            className="group overflow-hidden rounded-2xl border-2 border-border bg-surface p-1.5 text-left transition-all duration-200 hover:-translate-y-1 hover:border-sky-bright hover:shadow-md cursor-pointer"
+            className="group overflow-hidden rounded-2xl border border-border bg-surface p-1.5 text-left transition-all duration-200 hover:-translate-y-1 hover:border-sky-bright hover:shadow-md cursor-pointer"
           >
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface-sunk">
               <Image

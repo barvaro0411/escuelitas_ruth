@@ -49,7 +49,7 @@ export default function ImportantDates({
       aria-labelledby="important-dates-title"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[2.25rem] border-2 border-border bg-surface-sunk/65 p-6 sm:p-8 lg:p-10">
+        <div className="rounded-2xl border border-border bg-surface-sunk/65 p-6 sm:p-8 lg:p-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl" data-reveal>
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
@@ -113,11 +113,11 @@ export default function ImportantDates({
                 return (
                   <article
                     key={event.id}
-                    className="bento-tile flex gap-4 border-2 border-border bg-surface p-5"
+                    className="bento-tile flex gap-4 border border-border bg-surface p-5"
                   >
                     <time
                       dateTime={event.date}
-                      className="flex h-16 w-16 shrink-0 flex-col overflow-hidden rounded-2xl border-2 border-sky-bright/70 bg-paper text-center shadow-[0_3px_0_#bae6fd]"
+                      className="flex h-16 w-16 shrink-0 flex-col overflow-hidden rounded-2xl border border-border bg-paper text-center"
                     >
                       <span className="bg-primary-dark py-1 text-[10px] font-extrabold tracking-[0.14em] text-accent-on-dark">
                         {month}
@@ -148,7 +148,7 @@ export default function ImportantDates({
               })}
             </div>
           ) : (
-            <div className="mt-7 rounded-[1.75rem] border-2 border-dashed border-action-line bg-surface/85 p-6">
+            <div className="mt-7 rounded-2xl border border-dashed border-action-line bg-surface/85 p-6">
               <p className="font-display text-lg font-bold text-ink">
                 No hay fechas confirmadas publicadas
               </p>

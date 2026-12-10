@@ -123,7 +123,7 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
 
   if (images.length === 0) {
     return (
-      <div className="rounded-[1.75rem] border-2 border-dashed border-border bg-surface-sunk/60 p-8 text-center">
+      <div className="rounded-2xl border border-dashed border-border bg-surface-sunk/60 p-8 text-center">
         <ImageIcon
           className="mx-auto h-8 w-8 text-primary"
           aria-hidden="true"
@@ -158,8 +158,8 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
                   onClick={() => handleFilterChange(tab.id)}
                   className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold transition-all sm:text-sm cursor-pointer ${
                     isActive
-                      ? "bg-primary text-white shadow-[0_3px_0_#082f49]"
-                      : "border-2 border-border bg-surface text-ink hover:border-sky-bright hover:bg-surface-sunk"
+                      ? "bg-primary text-white"
+                      : "border border-border bg-surface text-ink hover:border-sky-bright hover:bg-surface-sunk"
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -196,10 +196,10 @@ export default function PhotoGallery({ images }: { images: GalleryImage[] }) {
               openerRef.current = event.currentTarget;
               setSelectedIndex(index);
             }}
-            className="bento-tile group overflow-hidden border-2 border-border bg-surface p-3 text-left cursor-pointer"
+            className="bento-tile group overflow-hidden border border-border bg-surface p-3 text-left cursor-pointer"
             aria-label={`Ampliar fotografía: ${image.title}`}
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-surface-sunk">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface-sunk">
               <Image
                 src={image.src}
                 alt={image.alt}

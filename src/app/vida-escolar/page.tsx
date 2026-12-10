@@ -81,29 +81,26 @@ export default function VidaEscolarPage() {
           lead="Rutinas afectuosas, talleres prácticos, estimulación fonoaudiológica continua y patios techados diseñados para que los niños aprendan a hablar jugando."
           aside={
             <div className="grid h-full grid-cols-2 gap-3.5">
-              <figure className="relative col-span-2 min-h-48 overflow-hidden rounded-[2rem] border-2 border-action-line bg-surface-warm shadow-[0_6px_0_#fde047]">
+              <figure className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-surface-sunk">
                 <Image
-                  src="/celebracion-patio-techado.jpg"
-                  alt="Patio techado de Escuelitas Ruth preparado para celebración escolar"
+                  src="/alianza-verde-patio.jpg"
+                  alt="Niños y educadora disfrutando actividades recreativas con pompones verdes en el patio de Escuelitas Ruth"
                   fill
                   sizes="(min-width: 1024px) 42vw, 100vw"
-                  className="object-cover"
+                  className="object-cover object-[center_42%]"
                   priority
                 />
-                <figcaption className="absolute bottom-3 left-3 rounded-full bg-paper/95 px-3 py-1 text-xs font-extrabold text-ink shadow-xs">
-                  Celebraciones en patio techado
-                </figcaption>
               </figure>
-              <figure className="relative min-h-32 overflow-hidden rounded-[1.5rem] border-2 border-sky-bright/70 bg-surface-sunk shadow-[0_4px_0_#bae6fd]">
+              <figure className="relative min-h-36 overflow-hidden rounded-xl border border-border bg-surface-sunk">
                 <Image
-                  src="/dia-del-profesor-vascongados-1.jpg"
-                  alt="Educadoras y párvulos celebrando el Día del Profesor en sede Vascongados"
+                  src="/comunidad-patio-techado.jpg"
+                  alt="Educadoras y párvulos sonriendo juntos en el patio techado de sede Vascongados"
                   fill
                   sizes="(min-width: 1024px) 21vw, 50vw"
-                  className="object-cover object-[center_35%]"
+                  className="object-cover object-[center_52%]"
                 />
               </figure>
-              <figure className="relative min-h-32 overflow-hidden rounded-[1.5rem] border-2 border-border bg-surface-sunk shadow-[0_4px_0_#bae6fd]">
+              <figure className="relative min-h-36 overflow-hidden rounded-xl border border-border bg-surface-sunk">
                 <Image
                   src="/vista-cordillera-escuela.jpg"
                   alt="Vista a la cordillera desde la escuela"
@@ -158,16 +155,16 @@ export default function VidaEscolarPage() {
                 {publishedEvents.map((event) => (
                   <article
                     key={event.id}
-                    className="bento-tile group flex flex-col overflow-hidden border-2 border-border bg-surface p-3.5"
+                    className="bento-tile group flex flex-col overflow-hidden border border-border bg-surface p-3.5"
                   >
                     {event.images && event.images.length > 0 && (
-                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.25rem] bg-surface-sunk">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface-sunk">
                         <Image
                           src={event.images[0].src}
                           alt={event.images[0].alt}
                           fill
                           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          className="object-cover object-[center_48%] transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                         {event.images.length > 1 && (
                           <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1 rounded-full bg-paper/95 px-2.5 py-1 text-[11px] font-extrabold text-ink shadow-xs">
@@ -219,7 +216,7 @@ export default function VidaEscolarPage() {
           aria-labelledby="gallery-title"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[2.25rem] border-2 border-border bg-surface-sunk/60 p-5 sm:p-8 lg:p-10">
+            <div className="rounded-2xl border border-border bg-surface-sunk/60 p-5 sm:p-8 lg:p-10">
               <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div className="max-w-3xl">
                   <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
@@ -243,8 +240,8 @@ export default function VidaEscolarPage() {
                 </span>
               </div>
 
-              <div className="mb-8 flex flex-col gap-4 rounded-[1.75rem] border-2 border-border bg-surface p-5 sm:flex-row sm:items-center sm:p-6">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-surface-sunk text-primary ring-2 ring-border">
+              <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:p-6">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-surface-sunk text-primary ring-1 ring-border">
                   <ShieldCheck className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
@@ -264,7 +261,7 @@ export default function VidaEscolarPage() {
               <PhotoGallery images={galleryImages} />
 
               {/* Tarjeta comunitaria Instagram en formato Bento */}
-              <div className="mt-10 rounded-[2rem] border-2 border-action-line bg-surface-warm p-6 shadow-[0_6px_0_#fde047] sm:p-8">
+              <div className="mt-10 rounded-2xl border border-action-line bg-surface-warm p-6 sm:p-8">
                 <div className="flex flex-col items-center justify-between gap-6 text-center lg:flex-row lg:text-left">
                   <div className="max-w-2xl">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-1 text-xs font-extrabold text-pink-700 ring-1 ring-pink-200">
@@ -285,7 +282,7 @@ export default function VidaEscolarPage() {
                       href={siteConfig.social.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-instagram inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-pink-300 bg-surface px-6 py-3 text-sm font-extrabold text-pink-700 cursor-pointer"
+                      className="btn-instagram inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-pink-300 bg-surface px-6 py-3 text-sm font-extrabold text-pink-700 cursor-pointer"
                     >
                       <Instagram className="h-5 w-5" aria-hidden="true" />
                       <span>Seguir en Instagram</span>

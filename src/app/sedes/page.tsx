@@ -66,10 +66,10 @@ export default function SedesPage() {
                 <a
                   key={campus.id}
                   href={`#${campus.id}`}
-                  className={`group relative min-h-48 overflow-hidden rounded-[1.75rem] border-2 bg-surface-sunk ${
+                  className={`group relative min-h-48 overflow-hidden rounded-2xl border bg-surface-sunk ${
                     index === 0
-                      ? "border-sky-bright/70 shadow-[0_6px_0_#bae6fd]"
-                      : "border-action-line shadow-[0_6px_0_#fde047]"
+                      ? "border-border"
+                      : "border-action-line"
                   }`}
                 >
                   <Image
@@ -93,7 +93,7 @@ export default function SedesPage() {
               <a
                 key={campus.id}
                 href={`#${campus.id}`}
-                className="btn-soft-tactile inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-border bg-surface-sunk/65 px-4 py-2 text-xs font-extrabold text-primary hover:border-sky-bright sm:text-sm"
+                className="btn-soft-tactile inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface-sunk/65 px-4 py-2 text-xs font-extrabold text-primary hover:border-sky-bright sm:text-sm"
               >
                 <Building2 className="h-4 w-4" aria-hidden="true" />
                 <span>Ir a {campus.name}</span>
@@ -124,16 +124,16 @@ export default function SedesPage() {
                   id={campus.id}
                   key={campus.id}
                   data-reveal
-                  className={`scroll-mt-28 rounded-[2.25rem] border-2 bg-surface p-5 sm:p-8 ${
+                  className={`scroll-mt-28 rounded-2xl border bg-surface p-5 sm:p-8 ${
                     isWarm
-                      ? "border-action-line shadow-[0_8px_0_#fde047]"
-                      : "border-border shadow-[0_8px_0_#bae6fd]"
+                      ? "border-action-line"
+                      : "border-border"
                   }`}
                 >
                   <div className="grid gap-7 lg:grid-cols-12">
                     {/* Tarjeta Bento de identidad de la sede */}
                     <div
-                      className={`flex flex-col justify-between rounded-[1.75rem] border-2 p-6 sm:p-7 lg:col-span-5 ${
+                      className={`flex flex-col justify-between rounded-2xl border p-6 sm:p-7 lg:col-span-5 ${
                         isWarm
                           ? "border-action-line/80 bg-surface-warm"
                           : "border-border bg-surface-sunk/75"
@@ -144,8 +144,8 @@ export default function SedesPage() {
                           <div
                             className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
                               isWarm
-                                ? "bg-action text-action-ink shadow-[0_3px_0_#ca8a04]"
-                                : "bg-primary text-white shadow-[0_3px_0_#082f49]"
+                                ? "bg-action text-action-ink"
+                                : "bg-primary text-white"
                             }`}
                           >
                             <Building2 className="h-6 w-6" aria-hidden="true" />
@@ -213,7 +213,7 @@ export default function SedesPage() {
                           href={campus.mapHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-1.5 rounded-2xl border-2 border-border bg-surface px-4 py-3 text-sm font-extrabold text-primary hover:border-primary"
+                          className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-1.5 rounded-2xl border border-border bg-surface px-4 py-3 text-sm font-extrabold text-primary hover:border-primary"
                         >
                           <span>Mapa</span>
                           <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -224,7 +224,7 @@ export default function SedesPage() {
                     {/* Información educativa + galería de la sede */}
                     <div className="space-y-5 lg:col-span-7">
                       <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="rounded-2xl border-2 border-border bg-paper p-5">
+                        <div className="rounded-2xl border border-border bg-paper p-5">
                           <p className="text-xs font-extrabold uppercase tracking-[0.1em] text-primary">
                             Niveles impartidos
                           </p>
@@ -244,7 +244,7 @@ export default function SedesPage() {
                           </ul>
                         </div>
 
-                        <div className="rounded-2xl border-2 border-border bg-paper p-5">
+                        <div className="rounded-2xl border border-border bg-paper p-5">
                           <p className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.1em] text-primary">
                             <CalendarClock
                               className="h-4 w-4"
@@ -265,7 +265,7 @@ export default function SedesPage() {
                         </div>
                       </div>
 
-                      <div className="rounded-2xl border-2 border-border bg-paper p-5">
+                      <div className="rounded-2xl border border-border bg-paper p-5">
                         <div className="mb-4 flex items-center justify-between gap-3">
                           <div className="flex items-center gap-2.5">
                             <Camera
@@ -294,7 +294,7 @@ export default function SedesPage() {
                                 {campus.media.panoramas.map((image) => (
                                   <figure
                                     key={image.src}
-                                    className="overflow-hidden rounded-2xl border-2 border-border bg-surface"
+                                    className="overflow-hidden rounded-2xl border border-border bg-surface"
                                   >
                                     <div className="relative aspect-[2/1]">
                                       <Image

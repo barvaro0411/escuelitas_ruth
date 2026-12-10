@@ -22,8 +22,8 @@ export default function Error({
 
   return (
     <div className="flex min-h-[78vh] items-center justify-center bg-paper px-4 pb-20 pt-28 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-lg rounded-[2.25rem] border-2 border-action-line bg-surface p-7 text-center shadow-[0_8px_0_#fde047] sm:p-10">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-warm text-ink ring-2 ring-action-line">
+      <div className="mx-auto max-w-lg rounded-2xl border border-action-line bg-surface p-7 text-center sm:p-10">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-surface-warm text-ink ring-1 ring-action-line">
           <AlertTriangle className="h-8 w-8 text-primary" aria-hidden="true" />
         </div>
 
@@ -48,7 +48,7 @@ export default function Error({
 
           <Link
             href="/"
-            className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-paper px-6 py-3 text-sm font-extrabold text-primary hover:border-primary"
+            className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-border bg-paper px-6 py-3 text-sm font-extrabold text-primary hover:border-primary"
           >
             <Home className="h-4 w-4" aria-hidden="true" />
             <span>Ir al inicio</span>

@@ -84,32 +84,32 @@ const guarantees = [
     title: "$0 Costo Total",
     body: "Escuela particular subvencionada 100% gratuita por el Estado. No cobramos matrícula, mensualidades ni cuotas de centro de padres.",
     foot: "Gratuidad Oficial MINEDUC",
-    tone: "border-action-line bg-surface-warm shadow-[0_6px_0_#fde047]",
-    iconTone: "bg-action text-action-ink shadow-[0_3px_0_#ca8a04]",
+    tone: "border-action-line bg-surface-warm",
+    iconTone: "bg-action text-action-ink",
   },
   {
     icon: ClipboardCheck,
     title: "Evaluación TEL Gratuita",
     body: "¿No tienes diagnóstico? Nuestras fonoaudiólogas evalúan a tu hijo en la escuela sin costo alguno para orientar si requiere apoyo.",
     foot: "Sin necesidad de informe previo",
-    tone: "border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]",
-    iconTone: "bg-primary text-white shadow-[0_3px_0_#082f49]",
+    tone: "border-border bg-surface-sunk",
+    iconTone: "bg-primary text-white",
   },
   {
     icon: PackageCheck,
     title: "Materiales Incluidos",
     body: "Todos los útiles, cuadernos y materiales pedagógicos son entregados directamente en la sala de clases. Sin listas costosas.",
     foot: "Alivio al presupuesto familiar",
-    tone: "border-border bg-surface shadow-[0_6px_0_#cbe6f9]",
-    iconTone: "bg-surface-sunk text-primary ring-2 ring-border",
+    tone: "border-border bg-surface",
+    iconTone: "bg-surface-sunk text-primary ring-1 ring-border",
   },
   {
     icon: Users,
     title: "Grupos Reducidos",
     body: "Atención cercana de Educadora Diferencial y sesiones continuas con Fonoaudióloga para avanzar con seguridad y cariño.",
     foot: "Mayor avance y cuidado",
-    tone: "border-action-line/80 bg-surface shadow-[0_6px_0_#fde047]",
-    iconTone: "bg-surface-warm text-ink ring-2 ring-action-line",
+    tone: "border-action-line/80 bg-surface",
+    iconTone: "bg-surface-warm text-ink ring-1 ring-action-line",
   },
 ];
 
@@ -171,7 +171,7 @@ export default function MatriculasConchaliPage() {
           }
           aside={
             <div className="flex h-full flex-col gap-3.5">
-              <figure className="relative flex-1 min-h-60 overflow-hidden rounded-[2rem] border-2 border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]">
+              <figure className="relative flex-1 min-h-60 overflow-hidden rounded-2xl border border-border bg-surface-sunk">
                 <Image
                   src="/dia-del-profesor-vascongados-1.jpg"
                   alt="Educadoras y párvulos en Escuela de Lenguaje Ruth en Conchalí"
@@ -185,8 +185,8 @@ export default function MatriculasConchaliPage() {
                 </figcaption>
               </figure>
 
-              <div className="flex items-center gap-3.5 rounded-[1.5rem] border-2 border-action-line bg-surface-warm p-4 shadow-[0_4px_0_#fde047]">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-action text-action-ink shadow-[0_2px_0_#ca8a04]">
+              <div className="flex items-center gap-3.5 rounded-xl border border-action-line bg-surface-warm p-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-action text-action-ink">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="text-xs">
@@ -234,7 +234,7 @@ export default function MatriculasConchaliPage() {
 
             <a
               href={siteConfig.contact.phone.href}
-              className="btn-soft-tactile inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface-sunk/65 px-5 py-3.5 text-sm font-extrabold text-primary hover:border-sky-bright"
+              className="btn-soft-tactile inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl border border-border bg-surface-sunk/65 px-5 py-3.5 text-sm font-extrabold text-primary hover:border-sky-bright"
             >
               <PhoneCall className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{siteConfig.contact.phone.label}</span>
@@ -265,7 +265,7 @@ export default function MatriculasConchaliPage() {
                 return (
                   <article
                     key={item.title}
-                    className={`bento-tile flex flex-col justify-between border-2 p-6 ${item.tone}`}
+                    className={`bento-tile flex flex-col justify-between border p-6 ${item.tone}`}
                   >
                     <div>
                       <div
@@ -299,7 +299,7 @@ export default function MatriculasConchaliPage() {
           className="bg-paper py-12 sm:py-16"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="matricula-band rounded-[2.25rem] border-2 border-action-line p-6 sm:p-9 lg:p-11">
+            <div className="matricula-band rounded-2xl border border-action-line p-6 sm:p-9 lg:p-11">
               <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-5">
                   <span className="inline-flex rounded-full bg-primary-dark px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-accent-on-dark">
@@ -313,7 +313,7 @@ export default function MatriculasConchaliPage() {
                     sin costo y matricular sin trámites innecesarios.
                   </p>
 
-                  <div className="mt-5 rounded-2xl border-2 border-action-line bg-surface p-4">
+                  <div className="mt-5 rounded-2xl border border-action-line bg-surface p-4">
                     <p className="text-xs font-semibold leading-relaxed text-muted">
                       <strong className="text-ink">Importante:</strong> Los
                       cupos por nivel (Medio Mayor, Pre-Kínder y Kínder) son
@@ -334,7 +334,7 @@ export default function MatriculasConchaliPage() {
                     </a>
                     <Link
                       href="/admision"
-                      className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-1.5 rounded-2xl border-2 border-border bg-surface px-5 py-3 text-sm font-extrabold text-primary hover:border-primary"
+                      className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-1.5 rounded-2xl border border-border bg-surface px-5 py-3 text-sm font-extrabold text-primary hover:border-primary"
                     >
                       <span>Ver requisitos</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -346,9 +346,9 @@ export default function MatriculasConchaliPage() {
                   {admissionSteps.map((item) => (
                     <li
                       key={item.step}
-                      className="bento-tile flex items-start gap-4 border-2 border-action-line/80 bg-surface p-5 shadow-[0_4px_0_#fde047]"
+                      className="bento-tile flex items-start gap-4 border border-action-line/80 bg-surface p-5"
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary-dark font-display text-lg font-bold text-accent-on-dark shadow-[0_3px_0_#082f49]">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary-dark font-display text-lg font-bold text-accent-on-dark">
                         {item.step}
                       </span>
                       <div>
@@ -385,7 +385,7 @@ export default function MatriculasConchaliPage() {
               {faqsConchali.map((faq) => (
                 <article
                   key={faq.question}
-                  className="bento-tile border-2 border-border bg-surface p-6 shadow-[0_4px_0_#bae6fd]"
+                  className="bento-tile border border-border bg-surface p-6"
                 >
                   <h3 className="flex items-start gap-3 font-display text-lg font-bold text-ink">
                     <HelpCircle

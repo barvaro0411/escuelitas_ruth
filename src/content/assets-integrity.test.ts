@@ -37,6 +37,9 @@ describe("Integridad de Imágenes Públicas (Cero 404)", () => {
       "vista-cordillera-escuela.jpg",
       "dia-del-profesor-vascongados-1.jpg",
       "dia-del-profesor-vascongados-2.jpg",
+      "alianza-verde-patio.jpg",
+      "comunidad-patio-techado.jpg",
+      "sala-clases-lenguaje.jpg",
     ];
 
     for (const filename of essentialAssets) {

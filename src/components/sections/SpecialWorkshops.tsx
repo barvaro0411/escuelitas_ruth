@@ -31,8 +31,8 @@ const workshops: Workshop[] = [
       "Coordinación viso-motriz de dedos y manos",
     ],
     icon: Utensils,
-    cardTone: "border-action-line bg-surface-warm shadow-[0_6px_0_#fde047]",
-    iconBg: "bg-action text-action-ink shadow-[0_3px_0_#ca8a04]",
+    cardTone: "border-action-line bg-surface-warm",
+    iconBg: "bg-action text-action-ink",
   },
   {
     title: "Cuentacuentos y Títeres",
@@ -46,8 +46,8 @@ const workshops: Workshop[] = [
       "Comprensión de narraciones orales",
     ],
     icon: Smile,
-    cardTone: "border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]",
-    iconBg: "bg-primary text-white shadow-[0_3px_0_#082f49]",
+    cardTone: "border-border bg-surface-sunk",
+    iconBg: "bg-primary text-white",
   },
   {
     title: "Rondas, Rimas y Música",
@@ -61,8 +61,8 @@ const workshops: Workshop[] = [
       "Desarrollo del ritmo y coordinación auditiva",
     ],
     icon: Music,
-    cardTone: "border-border bg-surface shadow-[0_6px_0_#cbe6f9]",
-    iconBg: "bg-surface-sunk text-primary ring-2 ring-border",
+    cardTone: "border-border bg-surface",
+    iconBg: "bg-surface-sunk text-primary ring-1 ring-border",
   },
   {
     title: "Pequeños Científicos",
@@ -76,8 +76,8 @@ const workshops: Workshop[] = [
       "Asombro y trabajo cooperativo en equipo",
     ],
     icon: Compass,
-    cardTone: "border-action-line/80 bg-surface shadow-[0_6px_0_#fde047]",
-    iconBg: "bg-surface-warm text-ink ring-2 ring-action-line",
+    cardTone: "border-action-line/80 bg-surface",
+    iconBg: "bg-surface-warm text-ink ring-1 ring-action-line",
   },
 ];
 
@@ -116,7 +116,7 @@ export default function SpecialWorkshops() {
             return (
               <article
                 key={workshop.title}
-                className={`bento-tile flex flex-col justify-between border-2 p-6 ${workshop.cardTone}`}
+                className={`bento-tile flex flex-col justify-between border p-6 ${workshop.cardTone}`}
               >
                 <div>
                   <div className="mb-4 flex items-center justify-between gap-2">

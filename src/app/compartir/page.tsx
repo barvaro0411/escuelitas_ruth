@@ -53,7 +53,7 @@ export default function CompartirPage() {
         <div className="dot-pattern absolute inset-0 opacity-45" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 rounded-[2.25rem] border-2 border-border bg-surface p-7 text-center shadow-[0_10px_0_#bae6fd] sm:p-9">
+      <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 rounded-2xl border border-border bg-surface p-7 text-center shadow-[0_10px_0_#bae6fd] sm:p-9">
         <div className="flex flex-col items-center gap-3">
           <div className="relative h-20 w-20 overflow-hidden rounded-full bg-[#fffdf5] ring-4 ring-sky-bright/70">
             <Image
@@ -84,7 +84,7 @@ export default function CompartirPage() {
           {pills.map((label) => (
             <div
               key={label}
-              className="flex w-full items-center gap-3 rounded-2xl border-2 border-border bg-paper px-4 py-3 text-left text-sm font-extrabold text-ink"
+              className="flex w-full items-center gap-3 rounded-2xl border border-border bg-paper px-4 py-3 text-left text-sm font-extrabold text-ink"
             >
               <CheckCircle2
                 className="h-5 w-5 shrink-0 text-primary"

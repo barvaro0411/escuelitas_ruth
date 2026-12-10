@@ -229,6 +229,10 @@ export const schoolLifeEvents: SchoolLifeEvent[] = [
     campusIds: ["vascongados"],
     images: [
       {
+        src: "/comunidad-patio-techado.jpg",
+        alt: "Educadoras y párvulos sonriendo con flores y regalos en el patio techado de sede Vascongados",
+      },
+      {
         src: "/dia-del-profesor-vascongados-1.jpg",
         alt: "Educadoras diferenciales, fonoaudiólogas y párvulos celebrando el Día del Profesor en sede Vascongados",
       },

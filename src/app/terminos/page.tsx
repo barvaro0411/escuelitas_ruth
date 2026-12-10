@@ -37,7 +37,7 @@ export default function TerminosPage() {
 
       <div className="bg-paper pb-18 pt-4">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="space-y-5 rounded-[2rem] border-2 border-border bg-surface p-6 text-base leading-relaxed text-muted shadow-[0_6px_0_#bae6fd] sm:p-9">
+          <div className="space-y-5 rounded-2xl border border-border bg-surface p-6 text-base leading-relaxed text-muted sm:p-9">
             <p className="inline-flex rounded-full bg-surface-sunk px-3.5 py-1 text-xs font-extrabold text-primary">
               Última actualización: 24 de agosto de 2026
             </p>

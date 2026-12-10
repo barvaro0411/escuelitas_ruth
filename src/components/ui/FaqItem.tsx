@@ -22,15 +22,15 @@ export default function FaqItem({
 
   return (
     <article
-      className={`group relative overflow-hidden rounded-[1.5rem] border-2 bg-surface transition-[border-color,box-shadow] duration-250 ${
+      className={`group relative overflow-hidden rounded-xl border bg-surface transition-[border-color,box-shadow] duration-200 ${
         isOpen
-          ? "border-primary shadow-[0_5px_0_#bae6fd]"
-          : "border-border hover:border-sky-bright"
+          ? "border-primary/50 shadow-xs"
+          : "border-border hover:border-primary/40"
       }`}
     >
       <span
         aria-hidden="true"
-        className={`absolute inset-y-3 left-0 w-1.5 origin-top rounded-r-full bg-action transition-transform duration-250 ease-out ${
+        className={`absolute inset-y-2.5 left-0 w-1 origin-top rounded-r-full bg-primary transition-transform duration-200 ease-out ${
           isOpen ? "scale-y-100" : "scale-y-0"
         }`}
       />

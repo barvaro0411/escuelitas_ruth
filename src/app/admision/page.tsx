@@ -78,8 +78,8 @@ export default function AdmisionPage() {
           lead="Te orientamos paso a paso para consultar cupo, agendar la evaluación fonoaudiológica gratuita y completar la matrícula sin trámites difíciles."
           aside={
             <div className="grid h-full grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-1">
-              <div className="flex items-center gap-4 rounded-[1.75rem] border-2 border-action-line bg-surface-warm p-5 shadow-[0_5px_0_#fde047]">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-action font-display text-xl font-bold text-action-ink shadow-[0_3px_0_#ca8a04]">
+              <div className="flex items-center gap-4 rounded-2xl border border-action-line bg-surface-warm p-5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-action font-display text-xl font-bold text-action-ink">
                   $0
                 </div>
                 <div>
@@ -92,8 +92,8 @@ export default function AdmisionPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 rounded-[1.75rem] border-2 border-sky-bright/70 bg-surface-sunk p-5 shadow-[0_5px_0_#bae6fd]">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-[0_3px_0_#082f49]">
+              <div className="flex items-center gap-4 rounded-2xl border border-border bg-surface-sunk p-5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-white">
                   <ShieldCheck className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <div>
@@ -120,7 +120,7 @@ export default function AdmisionPage() {
             </a>
             <Link
               href="/contacto"
-              className="btn-soft-tactile inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface-sunk/65 px-5 py-3.5 text-base font-extrabold text-primary hover:border-sky-bright"
+              className="btn-soft-tactile inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl border border-border bg-surface-sunk/65 px-5 py-3.5 text-base font-extrabold text-primary hover:border-sky-bright"
             >
               <span>Formulario de contacto</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -141,7 +141,7 @@ export default function AdmisionPage() {
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-              <div className="rounded-[2rem] border-2 border-border bg-surface p-6 shadow-[0_6px_0_#bae6fd] sm:p-9 lg:col-span-7">
+              <div className="rounded-2xl border border-border bg-surface p-6 sm:p-9 lg:col-span-7">
                 <span className="inline-flex rounded-full bg-surface-sunk px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
                   Documentación simple
                 </span>
@@ -152,7 +152,7 @@ export default function AdmisionPage() {
                   {documents.map((doc) => (
                     <li
                       key={doc}
-                      className="flex items-start gap-3.5 rounded-2xl border-2 border-border bg-paper p-4"
+                      className="flex items-start gap-3.5 rounded-2xl border border-border bg-paper p-4"
                     >
                       <CheckCircle
                         className="mt-0.5 h-5 w-5 shrink-0 text-primary"
@@ -165,7 +165,7 @@ export default function AdmisionPage() {
                   ))}
                 </ul>
 
-                <div className="mt-6 flex items-start gap-3.5 rounded-2xl border-2 border-action-line bg-surface-warm p-5">
+                <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-action-line bg-surface-warm p-5">
                   <Info
                     className="mt-0.5 h-6 w-6 shrink-0 text-primary"
                     aria-hidden="true"
@@ -184,8 +184,8 @@ export default function AdmisionPage() {
               </div>
 
               <div data-reveal-group className="space-y-4 lg:col-span-5">
-                <article className="bento-tile border-2 border-border bg-surface-sunk/70 p-6">
-                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-white shadow-[0_3px_0_#082f49]">
+                <article className="bento-tile border border-border bg-surface-sunk/70 p-6">
+                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-white">
                     <Users className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="font-display text-xl font-bold text-ink">
@@ -201,8 +201,8 @@ export default function AdmisionPage() {
                   </p>
                 </article>
 
-                <article className="bento-tile border-2 border-action-line bg-surface-warm p-6 shadow-[0_5px_0_#fde047]">
-                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-action font-display text-lg font-bold text-action-ink shadow-[0_3px_0_#ca8a04]">
+                <article className="bento-tile border border-action-line bg-surface-warm p-6">
+                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-action font-display text-lg font-bold text-action-ink">
                     $0
                   </div>
                   <h3 className="font-display text-xl font-bold text-ink">
@@ -216,8 +216,8 @@ export default function AdmisionPage() {
                   </p>
                 </article>
 
-                <article className="bento-tile border-2 border-border bg-surface p-6">
-                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-surface-sunk text-primary ring-2 ring-border">
+                <article className="bento-tile border border-border bg-surface p-6">
+                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-surface-sunk text-primary ring-1 ring-border">
                     <CalendarClock className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="font-display text-xl font-bold text-ink">

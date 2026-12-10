@@ -59,8 +59,8 @@ const programs = [
     description:
       "Iniciamos el camino del lenguaje a través del juego libre, la música y la exploración sensorial. Fomentamos la interacción y el descubrimiento.",
     icon: Music,
-    cardTone: "border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]",
-    iconTone: "bg-surface text-primary ring-2 ring-border",
+    cardTone: "border-border bg-surface-sunk",
+    iconTone: "bg-surface text-primary ring-1 ring-border",
   },
   {
     title: "Pre-Kínder",
@@ -69,8 +69,8 @@ const programs = [
     description:
       "Fortalecemos la estructura del lenguaje y la interacción social en un ambiente lúdico. Comenzamos a integrar rutinas escolares y habilidades pre-académicas.",
     icon: Users2,
-    cardTone: "border-action-line bg-surface-warm shadow-[0_6px_0_#fde047]",
-    iconTone: "bg-action text-action-ink shadow-[0_3px_0_#ca8a04]",
+    cardTone: "border-action-line bg-surface-warm",
+    iconTone: "bg-action text-action-ink",
   },
   {
     title: "Kínder",
@@ -79,8 +79,8 @@ const programs = [
     description:
       "Preparamos la transición a la educación básica regular con énfasis en la conciencia fonológica y el desarrollo integral de sus habilidades de comunicación.",
     icon: BookOpen,
-    cardTone: "border-border bg-surface shadow-[0_6px_0_#cbe6f9]",
-    iconTone: "bg-primary text-white shadow-[0_3px_0_#082f49]",
+    cardTone: "border-border bg-surface",
+    iconTone: "bg-primary text-white",
   },
 ];
 
@@ -90,28 +90,28 @@ const focusAreas = [
     description:
       "Aprendemos a través del juego libre, la música y la exploración sensorial.",
     icon: Baby,
-    iconBg: "bg-surface-sunk text-primary ring-2 ring-border",
+    iconBg: "bg-surface-sunk text-primary ring-1 ring-border",
   },
   {
     title: "Comunicación y lenguaje",
     description:
       "Estimulamos la interacción y el desarrollo del lenguaje en un ambiente lúdico.",
     icon: MessageCircle,
-    iconBg: "bg-action text-action-ink shadow-[0_3px_0_#ca8a04]",
+    iconBg: "bg-action text-action-ink",
   },
   {
     title: "Socialización",
     description:
       "Fomentamos la interacción social, las rutinas y las habilidades pre-académicas.",
     icon: Users2,
-    iconBg: "bg-surface-warm text-ink ring-2 ring-action-line",
+    iconBg: "bg-surface-warm text-ink ring-1 ring-action-line",
   },
   {
     title: "Transición escolar",
     description:
       "Preparamos la entrada a la educación básica con conciencia fonológica.",
     icon: GraduationCap,
-    iconBg: "bg-primary text-white shadow-[0_3px_0_#082f49]",
+    iconBg: "bg-primary text-white",
   },
 ];
 
@@ -138,13 +138,13 @@ export default function ProgramaPage() {
           }
           lead="Un enfoque centrado en el bienestar, el juego y el desarrollo natural de las habilidades de comunicación de tu hijo(a) de 3 a 5 años."
           aside={
-            <figure className="relative h-full min-h-64 overflow-hidden rounded-[2rem] border-2 border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]">
+            <figure className="relative h-full min-h-64 overflow-hidden rounded-2xl border border-border bg-surface-sunk">
               <Image
-                src="/gambino-casa-de-juegos.jpeg"
-                alt="Espacio lúdico de aprendizaje en Escuela de Lenguaje Ruth"
+                src="/alianza-verde-patio.jpg"
+                alt="Párvulos y educadora participando en actividades lúdicas y de lenguaje en el patio de Escuelitas Ruth"
                 fill
                 sizes="(min-width: 1024px) 42vw, 100vw"
-                className="object-cover"
+                className="object-cover object-[center_48%]"
                 priority
               />
               <figcaption className="absolute bottom-3 left-3 rounded-full bg-paper/95 px-3 py-1 text-xs font-extrabold text-ink shadow-xs">
@@ -165,7 +165,7 @@ export default function ProgramaPage() {
             </a>
             <Link
               href="/trastorno-especifico-lenguaje"
-              className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface-sunk/65 px-5 py-3 text-sm font-extrabold text-primary hover:border-sky-bright sm:text-base"
+              className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-border bg-surface-sunk/65 px-5 py-3 text-sm font-extrabold text-primary hover:border-sky-bright sm:text-base"
             >
               <span>Guía completa sobre el TEL</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -176,7 +176,7 @@ export default function ProgramaPage() {
         {/* ¿Qué es el TEL? en contenedor Bento cálido */}
         <section data-reveal className="bg-paper py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[2.25rem] border-2 border-primary-dark bg-primary-dark p-6 text-white sm:p-10 lg:p-12">
+            <div className="rounded-2xl border border-primary-dark bg-primary-dark p-6 text-white sm:p-10 lg:p-12">
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-7">
                   <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.14em] text-accent-on-dark">
@@ -252,7 +252,7 @@ export default function ProgramaPage() {
                   </div>
                 </div>
 
-                <figure className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border-2 border-white/25 bg-surface-sunk lg:col-span-5 lg:aspect-square">
+                <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/25 bg-surface-sunk lg:col-span-5 lg:aspect-square">
                   <Image
                     src="/tel-fonoaudiologia.jpg"
                     alt="Educadora y fonoaudióloga realizando estimulación del lenguaje a niños preescolares con juegos educativos"
@@ -293,7 +293,7 @@ export default function ProgramaPage() {
               {focusAreas.map((area) => (
                 <article
                   key={area.title}
-                  className="bento-tile border-2 border-border bg-surface p-6"
+                  className="bento-tile border border-border bg-surface p-6"
                 >
                   <div
                     className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${area.iconBg}`}
@@ -339,7 +339,7 @@ export default function ProgramaPage() {
               {programs.map((program) => (
                 <article
                   key={program.title}
-                  className={`bento-tile flex flex-col justify-between border-2 p-6 sm:p-7 ${program.cardTone}`}
+                  className={`bento-tile flex flex-col justify-between border p-6 sm:p-7 ${program.cardTone}`}
                 >
                   <div>
                     <div className="mb-5 flex items-center justify-between gap-3">

@@ -29,9 +29,9 @@ export const metadata: Metadata = {
 };
 
 const cardTones = [
-  "border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]",
-  "border-action-line bg-surface-warm shadow-[0_6px_0_#fde047]",
-  "border-border bg-surface shadow-[0_6px_0_#cbe6f9]",
+  "border-border bg-surface-sunk",
+  "border-action-line bg-surface-warm",
+  "border-border bg-surface",
 ];
 
 export default function FamiliasPage() {
@@ -55,7 +55,7 @@ export default function FamiliasPage() {
           }
           lead="Ideas claras, juegos cotidianos y lecturas breves para acompañar la comunicación y el lenguaje de tu hijo en casa con tranquilidad."
           aside={
-            <figure className="relative h-full min-h-56 overflow-hidden rounded-[2rem] border-2 border-action-line bg-surface-warm shadow-[0_6px_0_#fde047]">
+            <figure className="relative h-full min-h-56 overflow-hidden rounded-2xl border border-action-line bg-surface-warm">
               <Image
                 src="/family-support.jpg"
                 alt="Familia compartiendo lectura y juegos del lenguaje en casa"
@@ -77,11 +77,11 @@ export default function FamiliasPage() {
               {familyResources.map((resource, index) => (
                 <article
                   key={resource.slug}
-                  className={`bento-tile flex flex-col justify-between border-2 p-6 sm:p-7 ${cardTones[index % cardTones.length]}`}
+                  className={`bento-tile flex flex-col justify-between border p-6 sm:p-7 ${cardTones[index % cardTones.length]}`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-surface text-primary ring-2 ring-border">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-surface text-primary ring-1 ring-border">
                         <BookHeart className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <span className="rounded-full bg-surface px-3 py-1 text-[11px] font-extrabold text-primary">
@@ -114,7 +114,7 @@ export default function FamiliasPage() {
               ))}
             </div>
 
-            <div className="mt-8 flex items-start gap-3.5 rounded-[1.75rem] border-2 border-border bg-surface-sunk/70 p-6">
+            <div className="mt-8 flex items-start gap-3.5 rounded-2xl border border-border bg-surface-sunk/70 p-6">
               <Info
                 className="mt-0.5 h-5 w-5 shrink-0 text-primary"
                 aria-hidden="true"

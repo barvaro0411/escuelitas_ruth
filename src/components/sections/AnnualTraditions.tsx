@@ -43,7 +43,7 @@ export default function AnnualTraditions() {
           <div
             role="group"
             aria-label="Filtrar plan anual por nivel"
-            className="flex flex-wrap gap-1.5 rounded-full border-2 border-border bg-surface p-1.5 shadow-2xs"
+            className="flex flex-wrap gap-1.5 rounded-full border border-border bg-surface p-1.5 shadow-2xs"
           >
             {[
               { id: "all" as const, label: "Todos", icon: null },
@@ -65,7 +65,7 @@ export default function AnnualTraditions() {
                   onClick={() => setSelectedLevel(tab.id)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold transition-all cursor-pointer ${
                     active
-                      ? "bg-primary text-white shadow-[0_2px_0_#082f49]"
+                      ? "bg-primary text-white"
                       : "text-muted hover:bg-surface-sunk hover:text-ink"
                   }`}
                 >
@@ -83,10 +83,10 @@ export default function AnnualTraditions() {
             return (
               <article
                 key={unit.id}
-                className={`bento-tile flex flex-col justify-between border-2 bg-surface p-6 ${
+                className={`bento-tile flex flex-col justify-between border bg-surface p-6 ${
                   isWarm
-                    ? "border-action-line shadow-[0_5px_0_#fde047]"
-                    : "border-border shadow-[0_5px_0_#bae6fd]"
+                    ? "border-action-line"
+                    : "border-border"
                 }`}
               >
                 <div>

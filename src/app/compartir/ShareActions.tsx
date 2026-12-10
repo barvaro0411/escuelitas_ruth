@@ -59,7 +59,7 @@ export default function ShareActions() {
       <button
         type="button"
         onClick={handleCopy}
-        className="btn-soft-tactile inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border-2 border-border bg-paper px-4 py-2.5 text-xs font-extrabold text-primary hover:border-primary cursor-pointer"
+        className="btn-soft-tactile inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-paper px-4 py-2.5 text-xs font-extrabold text-primary hover:border-primary cursor-pointer"
       >
         {shareCopied ? (
           <>

@@ -85,7 +85,7 @@ export default async function FamilyResourcePage({
 
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           {/* Cabecera Bento del artículo */}
-          <header className="rounded-[2rem] border-2 border-border bg-surface p-6 shadow-[0_10px_28px_-16px_rgba(12,74,110,0.16)] sm:p-9">
+          <header className="rounded-2xl border border-border bg-surface p-6 shadow-[0_10px_28px_-16px_rgba(12,74,110,0.16)] sm:p-9">
             <Link
               href="/familias"
               className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-paper px-4 py-1.5 text-xs font-extrabold text-primary transition-colors hover:border-primary hover:bg-surface-sunk"
@@ -110,7 +110,7 @@ export default async function FamilyResourcePage({
           </header>
 
           {/* Cuerpo Bento */}
-          <div className="mt-6 space-y-6 rounded-[2rem] border-2 border-border bg-surface p-6 sm:p-9">
+          <div className="mt-6 space-y-6 rounded-2xl border border-border bg-surface p-6 sm:p-9">
             {resource.sections.map((section) => (
               <section
                 key={section.title}
@@ -130,7 +130,7 @@ export default async function FamilyResourcePage({
                   ))}
                 </div>
                 {section.tips && (
-                  <ul className="mt-5 space-y-2.5 rounded-2xl border-2 border-action-line/80 bg-surface-warm/70 p-5">
+                  <ul className="mt-5 space-y-2.5 rounded-2xl border border-action-line/80 bg-surface-warm/70 p-5">
                     {section.tips.map((tip) => (
                       <li
                         key={tip}
@@ -148,7 +148,7 @@ export default async function FamilyResourcePage({
               </section>
             ))}
 
-            <div className="flex items-start gap-3 rounded-2xl border-2 border-border bg-surface-sunk/70 p-5">
+            <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface-sunk/70 p-5">
               <Info
                 className="mt-0.5 h-5 w-5 shrink-0 text-primary"
                 aria-hidden="true"

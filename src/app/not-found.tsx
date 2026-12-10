@@ -17,7 +17,7 @@ export default function NotFound() {
         <div className="absolute -right-20 bottom-10 h-80 w-80 rounded-full bg-surface-warm blur-2xl" />
       </div>
 
-      <div className="mx-auto max-w-2xl rounded-[2.25rem] border-2 border-border bg-surface p-6 text-center shadow-[0_8px_0_#bae6fd] sm:p-10">
+      <div className="mx-auto max-w-2xl rounded-2xl border border-border bg-surface p-6 text-center sm:p-10">
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-sunk px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
           <Search className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Página no encontrada (Error 404)</span>
@@ -36,7 +36,7 @@ export default function NotFound() {
         <div className="mt-7 grid grid-cols-1 gap-3 text-left sm:grid-cols-3">
           <Link
             href="/"
-            className="bento-tile flex flex-col justify-between border-2 border-border bg-surface-sunk/60 p-4"
+            className="bento-tile flex flex-col justify-between border border-border bg-surface-sunk/60 p-4"
           >
             <div>
               <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-white">
@@ -56,7 +56,7 @@ export default function NotFound() {
 
           <Link
             href="/sedes"
-            className="bento-tile flex flex-col justify-between border-2 border-action-line bg-surface-warm p-4"
+            className="bento-tile flex flex-col justify-between border border-action-line bg-surface-warm p-4"
           >
             <div>
               <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-action text-action-ink">
@@ -76,10 +76,10 @@ export default function NotFound() {
 
           <Link
             href="/admision"
-            className="bento-tile flex flex-col justify-between border-2 border-border bg-paper p-4"
+            className="bento-tile flex flex-col justify-between border border-border bg-paper p-4"
           >
             <div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-surface text-primary ring-2 ring-border">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-surface text-primary ring-1 ring-border">
                 <Search className="h-5 w-5" aria-hidden="true" />
               </div>
               <h2 className="mt-3 font-display text-base font-bold text-ink">

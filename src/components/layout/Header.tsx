@@ -8,9 +8,6 @@ import { Instagram, Menu, MessageCircle, PhoneCall, X } from "lucide-react";
 import { createWhatsAppUrl, siteConfig } from "@/lib/site";
 import FiestasPatriasBanner from "@/components/seasonal/FiestasPatriasBanner";
 import FiestasPatriasMode from "@/components/seasonal/FiestasPatriasMode";
-import ChristmasBanner from "@/components/seasonal/ChristmasBanner";
-import ChristmasLogoHat from "@/components/seasonal/ChristmasLogoHat";
-import ChristmasMode from "@/components/seasonal/ChristmasMode";
 
 const desktopNavigation = [
   { name: "Inicio", href: "/" },
@@ -47,7 +44,7 @@ export default function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 16);
+    const handleScroll = () => setScrolled(window.scrollY > 12);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -78,50 +75,42 @@ export default function Header() {
       <FiestasPatriasMode>
         <FiestasPatriasBanner />
       </FiestasPatriasMode>
-      <ChristmasMode>
-        <ChristmasBanner />
-      </ChristmasMode>
 
-      <div className="mx-auto max-w-7xl px-3 pt-2.5 sm:px-6 lg:px-8">
-        <nav
-          aria-label="Navegación principal"
-          className={`flex items-center justify-between gap-3 rounded-full border-2 px-3 py-2 transition-[background-color,border-color,box-shadow] duration-250 sm:px-4 ${
-            scrolled
-              ? "border-border bg-surface/95 shadow-[0_12px_28px_-14px_rgba(12,74,110,0.22)] backdrop-blur-md"
-              : "border-border/80 bg-paper/92 shadow-[0_6px_20px_-12px_rgba(12,74,110,0.12)] backdrop-blur-md"
-          }`}
-        >
+      <nav
+        aria-label="Navegación principal"
+        className={`border-b transition-[background-color,box-shadow,border-color] duration-200 ${
+          scrolled
+            ? "border-border bg-white/96 shadow-[0_6px_20px_-14px_rgba(12,45,72,0.18)] backdrop-blur-md"
+            : "border-border/80 bg-white/95 backdrop-blur-md"
+        }`}
+      >
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-[4.5rem] sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="group flex shrink-0 items-center gap-2.5 pl-0.5"
+            className="flex shrink-0 items-center gap-3"
             aria-label="Ir al inicio de Escuela de Lenguaje Ruth"
           >
-            <div className="relative h-10 w-10 shrink-0 sm:h-11 sm:w-11">
-              <ChristmasMode>
-                <ChristmasLogoHat />
-              </ChristmasMode>
-              <div className="relative h-full w-full overflow-hidden rounded-full bg-paper ring-2 ring-sky-bright transition-transform duration-200 group-hover:scale-105">
-                <Image
-                  src="/icon-512.png"
-                  alt="Logo Escuela de Lenguaje Ruth"
-                  fill
-                  sizes="44px"
-                  className="object-contain"
-                  priority
-                />
-              </div>
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full sm:h-11 sm:w-11">
+              <Image
+                src="/icon-512.png"
+                alt="Logo Escuela de Lenguaje Ruth"
+                fill
+                sizes="44px"
+                className="object-contain"
+                priority
+              />
             </div>
             <div className="flex flex-col leading-tight">
               <span className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
                 Escuelitas Ruth
               </span>
-              <span className="text-[10px] font-extrabold uppercase tracking-[0.11em] text-primary lg:hidden xl:block">
-                Escuela de Lenguaje Gratuita
+              <span className="text-[11px] font-medium text-muted">
+                Escuela de Lenguaje · Conchalí
               </span>
             </div>
           </Link>
 
-          <div className="hidden items-center gap-1 lg:flex xl:gap-1.5">
+          <div className="hidden items-center gap-1 lg:flex">
             {desktopNavigation.map((item) => {
               const active = isActiveRoute(pathname, item.href);
               return (
@@ -129,10 +118,10 @@ export default function Header() {
                   key={item.name}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`whitespace-nowrap rounded-full px-3 py-2 text-[13px] font-bold transition-colors xl:px-3.5 xl:text-sm ${
+                  className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-surface-sunk text-primary ring-1 ring-border"
-                      : "text-muted hover:bg-surface-sunk/70 hover:text-primary"
+                      ? "bg-surface-sunk font-semibold text-primary"
+                      : "text-ink/80 hover:bg-surface-sunk/60 hover:text-primary"
                   }`}
                 >
                   {item.name}
@@ -140,13 +129,15 @@ export default function Header() {
               );
             })}
 
+            <div className="mx-2 h-5 w-px bg-border" aria-hidden="true" />
+
             <a
               href={siteConfig.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram oficial de Escuelitas Ruth"
-              title="Visitar Instagram oficial @escuelitasruthoficial_"
-              className="btn-instagram ml-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-border bg-surface text-pink-600 cursor-pointer xl:ml-1.5 xl:h-10 xl:w-10"
+              title="Instagram @escuelitasruthoficial_"
+              className="btn-instagram inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-muted cursor-pointer"
             >
               <Instagram size={16} aria-hidden="true" />
             </a>
@@ -156,7 +147,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Abrir WhatsApp para consultar disponibilidad 2027"
-              className="btn-action-glow ml-1 inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-action px-3.5 py-2 text-xs font-extrabold text-action-ink hover:bg-action-hover cursor-pointer xl:ml-1.5 xl:px-4.5 xl:text-sm"
+              className="btn-primary-glow ml-1.5 inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-[#10457a] cursor-pointer"
             >
               <MessageCircle size={15} aria-hidden="true" />
               <span>Consultar cupos</span>
@@ -166,7 +157,7 @@ export default function Header() {
           <button
             ref={menuButtonRef}
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-border bg-surface text-ink transition-colors hover:border-primary hover:bg-surface-sunk hover:text-primary lg:hidden cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-ink transition-colors hover:bg-surface-sunk hover:text-primary lg:hidden cursor-pointer"
             onClick={() => setMobileMenuOpen((open) => !open)}
             aria-controls="mobile-navigation"
             aria-expanded={mobileMenuOpen}
@@ -174,12 +165,12 @@ export default function Header() {
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
-        </nav>
-      </div>
+        </div>
+      </nav>
 
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 top-[4.5rem] -z-10 bg-primary-dark/35 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 top-16 -z-10 bg-primary-dark/30 backdrop-blur-xs lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
@@ -189,18 +180,18 @@ export default function Header() {
         id="mobile-navigation"
         aria-hidden={!mobileMenuOpen}
         inert={!mobileMenuOpen}
-        className={`mx-3 mt-2 overflow-hidden rounded-3xl border-2 border-border bg-paper/98 shadow-xl backdrop-blur-md transition-all duration-250 ease-out sm:mx-6 lg:hidden ${
+        className={`border-b border-border bg-white shadow-lg transition-all duration-200 ease-out lg:hidden ${
           mobileMenuOpen
-            ? "max-h-[calc(100dvh-5.5rem)] overflow-y-auto opacity-100"
+            ? "max-h-[calc(100dvh-4rem)] overflow-y-auto opacity-100"
             : "pointer-events-none max-h-0 border-transparent opacity-0"
         }`}
       >
-        <div className="space-y-1.5 p-4 pb-5">
-          <p className="inline-flex items-center rounded-full bg-surface-warm px-3 py-1 text-xs font-extrabold text-ink">
-            Cupos 2027 · Conchalí · 100% Gratuita
+        <div className="mx-auto max-w-7xl space-y-3 px-4 pb-6 pt-4">
+          <p className="text-xs font-semibold text-primary">
+            Matrícula 2027 · Conchalí · 100% Gratuita
           </p>
 
-          <div className="grid grid-cols-2 gap-1.5 pt-1">
+          <div className="grid grid-cols-2 gap-1.5">
             {mobileNavigation.map((item) => {
               const active = isActiveRoute(pathname, item.href);
               return (
@@ -209,9 +200,9 @@ export default function Header() {
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`block rounded-2xl px-3.5 py-2.5 text-sm font-bold transition-colors ${
+                  className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-surface-sunk text-primary ring-1 ring-border"
+                      ? "bg-surface-sunk font-semibold text-primary"
                       : "text-ink/85 hover:bg-surface-sunk/60 hover:text-primary"
                   }`}
                 >
@@ -227,17 +218,17 @@ export default function Header() {
             rel="noopener noreferrer"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Abrir WhatsApp para consultar disponibilidad 2027"
-            className="btn-action-glow mt-3 flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl bg-action px-5 py-3.5 text-base font-extrabold text-action-ink hover:bg-action-hover"
+            className="btn-action-glow flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-action px-5 py-3 text-sm font-bold text-action-ink hover:bg-action-hover"
           >
-            <MessageCircle size={19} aria-hidden="true" />
-            Consultar disponibilidad por WhatsApp
+            <MessageCircle size={18} aria-hidden="true" />
+            <span>Consultar disponibilidad por WhatsApp</span>
           </a>
 
-          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <a
               href={siteConfig.contact.phone.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-11 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface px-4 py-2 text-xs font-extrabold text-primary transition-colors hover:border-primary hover:bg-surface-sunk"
+              className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
             >
               <PhoneCall size={15} aria-hidden="true" />
               <span>Llamar: {siteConfig.contact.phone.label}</span>
@@ -248,18 +239,14 @@ export default function Header() {
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Instagram de Escuelitas Ruth"
-              className="btn-instagram flex min-h-11 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface px-4 py-2 text-xs font-extrabold text-muted"
+              className="btn-instagram flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-xs font-semibold text-muted"
             >
-              <Instagram
-                size={15}
-                className="text-pink-600"
-                aria-hidden="true"
-              />
+              <Instagram size={15} aria-hidden="true" />
               <span>@escuelitasruthoficial_</span>
             </a>
           </div>
 
-          <p className="pt-2 text-center text-xs font-semibold text-muted">
+          <p className="pt-1 text-center text-xs text-muted">
             {siteConfig.contact.hours}
           </p>
         </div>

@@ -91,7 +91,7 @@ export default function FiestasPatriasPageCta() {
         className="bg-paper py-8 sm:py-10"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-6 rounded-[2rem] border-2 border-[#e5c58e] bg-[#fffaf0] p-6 shadow-[0_6px_0_#fde047] sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-6 rounded-2xl border border-[#e5c58e] bg-[#fffaf0] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-3xl">
               <p className="inline-flex items-center gap-2 rounded-full border border-[#b4232e]/20 bg-surface px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-[#9f1d29]">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -118,7 +118,7 @@ export default function FiestasPatriasPageCta() {
               </a>
               <Link
                 href="/matriculas-2027-conchali"
-                className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface px-5 py-3 text-sm font-extrabold text-primary hover:border-primary"
+                className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-border bg-surface px-5 py-3 text-sm font-extrabold text-primary hover:border-primary"
               >
                 <span>Ver requisitos</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

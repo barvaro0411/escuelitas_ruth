@@ -32,7 +32,7 @@ const routineSteps: RoutineStep[] = [
     description:
       "Recibimiento afectuoso en sala. Cantamos la canción del saludo, revisamos el panel del tiempo y conversamos cómo nos sentimos hoy.",
     icon: Heart,
-    iconTone: "bg-surface-warm text-ink ring-2 ring-action-line",
+    iconTone: "bg-surface-warm text-ink ring-1 ring-action-line",
   },
   {
     morningTime: "08:45 – 09:45",
@@ -42,7 +42,7 @@ const routineSteps: RoutineStep[] = [
     description:
       "Sesiones en grupos pequeños con fonoaudiólogas: juegos frente al espejo, rimas, cuentos y articulación de sonidos.",
     icon: MessageCircle,
-    iconTone: "bg-primary text-white shadow-[0_3px_0_#082f49]",
+    iconTone: "bg-primary text-white",
   },
   {
     morningTime: "09:45 – 10:30",
@@ -52,7 +52,7 @@ const routineSteps: RoutineStep[] = [
     description:
       "Plastilinas, pintura, papel volantín y encajes que fortalecen la motricidad fina, la imaginación y el vocabulario.",
     icon: Palette,
-    iconTone: "bg-action text-action-ink shadow-[0_3px_0_#ca8a04]",
+    iconTone: "bg-action text-action-ink",
   },
   {
     morningTime: "10:30 – 11:00",
@@ -62,7 +62,7 @@ const routineSteps: RoutineStep[] = [
     description:
       "Lavado de manos, abrir sus colaciones con autonomía y compartir la mesa practicando conversación con sus pares.",
     icon: Apple,
-    iconTone: "bg-surface-sunk text-primary ring-2 ring-border",
+    iconTone: "bg-surface-sunk text-primary ring-1 ring-border",
   },
   {
     morningTime: "11:00 – 11:45",
@@ -72,7 +72,7 @@ const routineSteps: RoutineStep[] = [
     description:
       "Casa de juegos, rayuela y movimiento en patios techados protegidos del sol y la lluvia, siempre con supervisión cercana.",
     icon: Smile,
-    iconTone: "bg-surface-warm text-ink ring-2 ring-action-line",
+    iconTone: "bg-surface-warm text-ink ring-1 ring-action-line",
   },
   {
     morningTime: "11:45 – 12:15",
@@ -82,7 +82,7 @@ const routineSteps: RoutineStep[] = [
     description:
       "Canción de despedida, entrega de sus trabajitos y encuentro cariñoso con apoderados contando cómo estuvo su día.",
     icon: Star,
-    iconTone: "bg-primary-dark text-accent-on-dark shadow-[0_3px_0_#082f49]",
+    iconTone: "bg-primary-dark text-accent-on-dark",
   },
 ];
 
@@ -95,7 +95,7 @@ export default function DailyRoutine() {
       className="bg-paper py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[2.25rem] border-2 border-border bg-surface-sunk/65 p-5 sm:p-8 lg:p-10">
+        <div className="rounded-2xl border border-border bg-surface-sunk/65 p-5 sm:p-8 lg:p-10">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
@@ -117,14 +117,14 @@ export default function DailyRoutine() {
               </p>
             </div>
 
-            <div className="inline-flex rounded-full border-2 border-border bg-surface p-1.5 shadow-2xs">
+            <div className="inline-flex rounded-full border border-border bg-surface p-1.5 shadow-2xs">
               <button
                 type="button"
                 onClick={() => setActiveShift("manana")}
                 aria-pressed={activeShift === "manana"}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-extrabold transition-all sm:text-sm cursor-pointer ${
                   activeShift === "manana"
-                    ? "bg-action text-action-ink shadow-[0_2px_0_#ca8a04]"
+                    ? "bg-action text-action-ink"
                     : "text-muted hover:text-ink"
                 }`}
               >
@@ -138,7 +138,7 @@ export default function DailyRoutine() {
                 aria-pressed={activeShift === "tarde"}
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-extrabold transition-all sm:text-sm cursor-pointer ${
                   activeShift === "tarde"
-                    ? "bg-primary text-white shadow-[0_2px_0_#082f49]"
+                    ? "bg-primary text-white"
                     : "text-muted hover:text-ink"
                 }`}
               >
@@ -160,7 +160,7 @@ export default function DailyRoutine() {
               return (
                 <article
                   key={step.title}
-                  className="bento-tile flex flex-col justify-between border-2 border-border bg-surface p-6"
+                  className="bento-tile flex flex-col justify-between border border-border bg-surface p-6"
                 >
                   <div>
                     <div className="mb-4 flex items-start justify-between gap-3">

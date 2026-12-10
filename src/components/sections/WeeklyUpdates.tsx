@@ -19,11 +19,11 @@ const icons = {
 } satisfies Record<WeeklyUpdate["icon"], typeof BookOpen>;
 
 const iconPalettes: Record<WeeklyUpdate["icon"], string> = {
-  calendar: "bg-surface-sunk text-primary ring-2 ring-border",
-  community: "bg-emerald-100 text-emerald-800 ring-2 ring-emerald-200",
-  book: "bg-surface-warm text-ink ring-2 ring-action-line",
-  music: "bg-sky-100 text-primary-dark ring-2 ring-sky-200",
-  palette: "bg-amber-100 text-amber-900 ring-2 ring-amber-200",
+  calendar: "bg-surface-sunk text-primary ring-1 ring-border",
+  community: "bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200",
+  book: "bg-surface-warm text-ink ring-1 ring-action-line",
+  music: "bg-sky-100 text-primary-dark ring-1 ring-sky-200",
+  palette: "bg-amber-100 text-amber-900 ring-1 ring-amber-200",
 };
 
 export default function WeeklyUpdates({
@@ -92,7 +92,7 @@ export default function WeeklyUpdates({
               return (
                 <article
                   key={update.id}
-                  className="bento-tile flex flex-col justify-between border-2 border-border bg-surface p-5 sm:p-6"
+                  className="bento-tile flex flex-col justify-between border border-border bg-surface p-5 sm:p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -119,7 +119,7 @@ export default function WeeklyUpdates({
             })}
           </div>
         ) : (
-          <div className="mt-7 rounded-[1.75rem] border-2 border-dashed border-border bg-surface-sunk/60 px-6 py-7 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div className="mt-7 rounded-2xl border border-dashed border-border bg-surface-sunk/60 px-6 py-7 sm:flex sm:items-center sm:justify-between sm:gap-6">
             <div>
               <p className="font-display text-lg font-bold text-ink">
                 Sin novedades publicadas por ahora

@@ -18,6 +18,30 @@ export type GalleryImage = {
 
 export const schoolLifeGallery: GalleryImage[] = [
   {
+    id: "sala-clases-lenguaje",
+    src: "/sala-clases-lenguaje.jpg",
+    alt: "Párvulos participando en sala de clases con sus educadoras en Escuela de Lenguaje Ruth",
+    title: "Aprendizaje participativo y estimulación en sala de clases",
+    category: "Aprendiendo juntos",
+    campusId: "vascongados",
+  },
+  {
+    id: "alianza-verde-patio",
+    src: "/alianza-verde-patio.jpg",
+    alt: "Párvulos y educadora participando con pompones y cintillos verdes durante jornada recreativa en el patio",
+    title: "Jornada recreativa y juegos en equipo en patio escolar",
+    category: "Actividades",
+    campusId: "vascongados",
+  },
+  {
+    id: "comunidad-patio-techado",
+    src: "/comunidad-patio-techado.jpg",
+    alt: "Educadoras y niños sonriendo juntos en el patio techado de sede Vascongados",
+    title: "Comunidad y afecto diario junto a nuestras educadoras",
+    category: "Celebraciones",
+    campusId: "vascongados",
+  },
+  {
     id: "dia-del-profesor-vascongados-1",
     src: "/dia-del-profesor-vascongados-1.jpg",
     alt: "Educadoras diferenciales, fonoaudiólogas y párvulos celebrando el Día del Profesor en el patio techado de sede Vascongados",

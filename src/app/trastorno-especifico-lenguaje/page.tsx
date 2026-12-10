@@ -107,19 +107,19 @@ const telFacts = [
   {
     label: "de los niños en edad preescolar presentan TEL",
     value: "7–10%",
-    tone: "border-sky-bright/70 bg-surface-sunk shadow-[0_5px_0_#bae6fd]",
+    tone: "border-border bg-surface-sunk",
     badge: "bg-primary text-white",
   },
   {
     label: "mejoran notablemente con apoyo temprano",
     value: "9 de 10",
-    tone: "border-action-line bg-surface-warm shadow-[0_5px_0_#fde047]",
+    tone: "border-action-line bg-surface-warm",
     badge: "bg-action text-action-ink",
   },
   {
     label: "evaluación diagnóstica en nuestra escuela",
     value: "$0",
-    tone: "border-border bg-surface shadow-[0_5px_0_#cbe6f9]",
+    tone: "border-border bg-surface",
     badge: "bg-primary-dark text-accent-on-dark",
   },
 ];
@@ -188,7 +188,7 @@ export default function TrastornoEspecificoLenguajePage() {
               {telFacts.map((fact) => (
                 <div
                   key={fact.label}
-                  className={`flex items-center gap-4 rounded-[1.5rem] border-2 p-4 ${fact.tone}`}
+                  className={`flex items-center gap-4 rounded-xl border p-4 ${fact.tone}`}
                 >
                   <span
                     className={`shrink-0 rounded-2xl px-3.5 py-2 font-display text-xl font-bold ${fact.badge}`}
@@ -215,7 +215,7 @@ export default function TrastornoEspecificoLenguajePage() {
             </a>
             <Link
               href="/admision"
-              className="btn-soft-tactile inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface-sunk/65 px-5 py-3.5 text-base font-extrabold text-primary hover:border-sky-bright"
+              className="btn-soft-tactile inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl border border-border bg-surface-sunk/65 px-5 py-3.5 text-base font-extrabold text-primary hover:border-sky-bright"
             >
               <span>Ver requisitos</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -244,9 +244,9 @@ export default function TrastornoEspecificoLenguajePage() {
               {warningSigns.map((sign) => (
                 <article
                   key={sign.title}
-                  className="bento-tile border-2 border-border bg-surface p-5"
+                  className="bento-tile border border-border bg-surface p-5"
                 >
-                  <div className="mb-3.5 flex h-11 w-11 items-center justify-center rounded-2xl bg-surface-sunk text-primary ring-2 ring-border">
+                  <div className="mb-3.5 flex h-11 w-11 items-center justify-center rounded-2xl bg-surface-sunk text-primary ring-1 ring-border">
                     <sign.icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <h3 className="font-display text-base font-bold leading-snug text-ink">
@@ -259,7 +259,7 @@ export default function TrastornoEspecificoLenguajePage() {
               ))}
             </div>
 
-            <div className="mt-8 flex items-start gap-3.5 rounded-[1.75rem] border-2 border-action-line bg-surface-warm p-5 sm:p-6">
+            <div className="mt-8 flex items-start gap-3.5 rounded-2xl border border-action-line bg-surface-warm p-5 sm:p-6">
               <CheckCircle2
                 className="mt-0.5 h-6 w-6 shrink-0 text-primary"
                 aria-hidden="true"
@@ -281,7 +281,7 @@ export default function TrastornoEspecificoLenguajePage() {
         <section className="bg-paper py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-              <div className="rounded-[2rem] border-2 border-border bg-surface p-6 sm:p-8 lg:col-span-6">
+              <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:col-span-6">
                 <span className="inline-flex rounded-full bg-surface-sunk px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
                   Definición clara
                 </span>
@@ -341,9 +341,9 @@ export default function TrastornoEspecificoLenguajePage() {
                 ].map((card) => (
                   <article
                     key={card.title}
-                    className="bento-tile flex items-start gap-4 border-2 border-border bg-surface-sunk/60 p-5"
+                    className="bento-tile flex items-start gap-4 border border-border bg-surface-sunk/60 p-5"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-surface text-primary ring-2 ring-border">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-surface text-primary ring-1 ring-border">
                       <card.icon className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
@@ -364,7 +364,7 @@ export default function TrastornoEspecificoLenguajePage() {
         {/* Rol de una escuela de lenguaje en bloque Bento profundo */}
         <section className="bg-paper py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[2.25rem] border-2 border-primary-dark bg-primary-dark p-6 text-white sm:p-10 lg:p-12">
+            <div className="rounded-2xl border border-primary-dark bg-primary-dark p-6 text-white sm:p-10 lg:p-12">
               <div className="mb-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-7">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-accent-on-dark">
@@ -394,7 +394,7 @@ export default function TrastornoEspecificoLenguajePage() {
                   </div>
                 </div>
 
-                <figure className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border-2 border-white/25 lg:col-span-5">
+                <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/25 lg:col-span-5">
                   <Image
                     src="/tel-fonoaudiologia.jpg"
                     alt="Sesión de estimulación del lenguaje con fonoaudióloga y niños preescolares"
@@ -412,7 +412,7 @@ export default function TrastornoEspecificoLenguajePage() {
                 {schoolFeatures.map((feature) => (
                   <div
                     key={feature.title}
-                    className="rounded-[1.5rem] border border-white/15 bg-white/10 p-5"
+                    className="rounded-xl border border-white/15 bg-white/10 p-5"
                   >
                     <div className="mb-3.5 flex h-11 w-11 items-center justify-center rounded-2xl bg-action text-action-ink">
                       <feature.icon className="h-5 w-5" aria-hidden="true" />
@@ -436,7 +436,7 @@ export default function TrastornoEspecificoLenguajePage() {
         <section data-cta="requisitos-tel" className="bg-paper py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-              <div className="rounded-[2rem] border-2 border-border bg-surface p-6 sm:p-8 lg:col-span-7">
+              <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:col-span-7">
                 <span className="inline-flex rounded-full bg-surface-sunk px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
                   Requisitos de ingreso
                 </span>
@@ -479,7 +479,7 @@ export default function TrastornoEspecificoLenguajePage() {
                   </a>
                   <Link
                     href="/admision"
-                    className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface-sunk/65 px-5 py-3 text-sm font-extrabold text-primary hover:border-sky-bright"
+                    className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-border bg-surface-sunk/65 px-5 py-3 text-sm font-extrabold text-primary hover:border-sky-bright"
                   >
                     <span>Ver proceso de admisión</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -487,7 +487,7 @@ export default function TrastornoEspecificoLenguajePage() {
                 </div>
               </div>
 
-              <div className="rounded-[2rem] border-2 border-action-line bg-surface-warm p-6 shadow-[0_6px_0_#fde047] sm:p-8 lg:col-span-5">
+              <div className="rounded-2xl border border-action-line bg-surface-warm p-6 sm:p-8 lg:col-span-5">
                 <h3 className="font-display text-2xl font-bold leading-tight text-ink">
                   ¿No tienes diagnóstico todavía?
                 </h3>

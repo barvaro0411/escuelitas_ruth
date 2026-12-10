@@ -55,24 +55,24 @@ const highlights = [
     description:
       "Escuela particular subvencionada, 100% gratuita para todas las familias.",
     icon: WalletCards,
-    tone: "border-action-line bg-surface-warm shadow-[0_6px_0_#fde047]",
-    iconTone: "bg-action text-action-ink shadow-[0_3px_0_#ca8a04]",
+    tone: "border-action-line bg-surface-warm",
+    iconTone: "bg-action text-action-ink",
   },
   {
     title: "Evaluación gratuita",
     description:
       "Si no tienes diagnóstico previo, te orientamos y evaluamos en la escuela sin costo.",
     icon: ClipboardCheck,
-    tone: "border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]",
-    iconTone: "bg-primary text-white shadow-[0_3px_0_#082f49]",
+    tone: "border-border bg-surface-sunk",
+    iconTone: "bg-primary text-white",
   },
   {
     title: "3 a 5 años 11 meses",
     description:
       "Medio Mayor, Pre-Kínder y Kínder, según edad cumplida al 31 de marzo.",
     icon: CalendarCheck,
-    tone: "border-border bg-surface shadow-[0_6px_0_#cbe6f9]",
-    iconTone: "bg-surface-sunk text-primary ring-2 ring-border",
+    tone: "border-border bg-surface",
+    iconTone: "bg-surface-sunk text-primary ring-1 ring-border",
   },
 ];
 
@@ -142,7 +142,7 @@ export default function MatriculasSantiagoNortePage() {
           lead="Recibimos familias de Conchalí, Huechuraba, Renca, Independencia, Recoleta y Quilicura. Evaluación fonoaudiológica gratuita y educación 100% sin costo."
           aside={
             <div className="flex h-full flex-col gap-3.5">
-              <figure className="relative flex-1 min-h-56 overflow-hidden rounded-[2rem] border-2 border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]">
+              <figure className="relative flex-1 min-h-56 overflow-hidden rounded-2xl border border-border bg-surface-sunk">
                 <Image
                   src="/vista-cordillera-escuela.jpg"
                   alt="Muros amarillos y celestes de Escuela de Lenguaje Ruth en Conchalí con vista a la cordillera"
@@ -155,7 +155,7 @@ export default function MatriculasSantiagoNortePage() {
                   Conchalí · Acceso directo zona norte
                 </figcaption>
               </figure>
-              <div className="rounded-[1.5rem] border-2 border-action-line bg-surface-warm p-4 text-xs shadow-[0_4px_0_#fde047]">
+              <div className="rounded-xl border border-action-line bg-surface-warm p-4 text-xs">
                 <p className="flex items-center gap-2 font-display text-sm font-bold text-ink">
                   <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
                   2 Sedes en Conchalí
@@ -180,7 +180,7 @@ export default function MatriculasSantiagoNortePage() {
             </a>
             <Link
               href="/contacto"
-              className="btn-soft-tactile inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface-sunk/65 px-5 py-3.5 text-base font-extrabold text-primary hover:border-sky-bright"
+              className="btn-soft-tactile inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl border border-border bg-surface-sunk/65 px-5 py-3.5 text-base font-extrabold text-primary hover:border-sky-bright"
             >
               <span>Dejar mis datos</span>
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -194,7 +194,7 @@ export default function MatriculasSantiagoNortePage() {
               {highlights.map((item) => (
                 <article
                   key={item.title}
-                  className={`bento-tile border-2 p-6 ${item.tone}`}
+                  className={`bento-tile border p-6 ${item.tone}`}
                 >
                   <div
                     className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${item.iconTone}`}
@@ -215,7 +215,7 @@ export default function MatriculasSantiagoNortePage() {
 
         <section className="bg-paper py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-[2.25rem] border-2 border-border bg-surface-sunk/65 p-6 sm:p-9 lg:p-11">
+            <div className="rounded-2xl border border-border bg-surface-sunk/65 p-6 sm:p-9 lg:p-11">
               <div className="mb-8 max-w-2xl">
                 <span className="inline-flex rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-primary">
                   Cobertura norte de Santiago
@@ -234,7 +234,7 @@ export default function MatriculasSantiagoNortePage() {
                 {comunas.map((comuna) => (
                   <article
                     key={comuna.name}
-                    className="bento-tile border-2 border-border bg-surface p-5 sm:p-6"
+                    className="bento-tile border border-border bg-surface p-5 sm:p-6"
                   >
                     <h3 className="flex items-center gap-2 font-display text-xl font-bold text-ink">
                       <MapPin
@@ -263,7 +263,7 @@ export default function MatriculasSantiagoNortePage() {
         <section data-cta="cierre-santiago-norte" className="bg-paper py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-              <div className="rounded-[2rem] border-2 border-border bg-surface p-6 sm:p-8 lg:col-span-6">
+              <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:col-span-6">
                 <span className="inline-flex rounded-full bg-surface-warm px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-ink ring-1 ring-action-line">
                   Proceso simple
                 </span>
@@ -288,7 +288,7 @@ export default function MatriculasSantiagoNortePage() {
                   </a>
                   <a
                     href={siteConfig.contact.phone.href}
-                    className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-paper px-6 py-3 text-sm font-extrabold text-primary hover:border-primary"
+                    className="btn-soft-tactile inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-border bg-paper px-6 py-3 text-sm font-extrabold text-primary hover:border-primary"
                   >
                     <PhoneCall className="h-5 w-5" aria-hidden="true" />
                     <span>{siteConfig.contact.phone.label}</span>
@@ -296,7 +296,7 @@ export default function MatriculasSantiagoNortePage() {
                 </div>
               </div>
 
-              <div className="rounded-[2rem] border-2 border-action-line bg-surface-warm p-6 shadow-[0_6px_0_#fde047] sm:p-8 lg:col-span-6">
+              <div className="rounded-2xl border border-action-line bg-surface-warm p-6 sm:p-8 lg:col-span-6">
                 <h3 className="font-display text-2xl font-bold text-ink">
                   Pasos de postulación
                 </h3>

@@ -13,7 +13,6 @@ import {
   GraduationCap,
   Lightbulb,
   MessageCircle,
-  Sparkles,
 } from "lucide-react";
 import { createWhatsAppUrl } from "@/lib/site";
 import {
@@ -237,7 +236,7 @@ export default function AgeCalculator() {
     setHasCalculated(false);
   };
 
-  const selectClass = `block w-full min-w-0 cursor-pointer rounded-2xl border-2 bg-paper px-2 py-3 text-sm font-bold text-ink outline-none transition-all duration-200 focus:bg-surface focus:ring-4 sm:px-3 ${
+  const selectClass = `block w-full min-w-0 cursor-pointer rounded-xl border bg-paper px-2 py-3 text-sm font-semibold text-ink outline-none transition-colors duration-200 focus:bg-surface focus:ring-4 sm:px-3 ${
     hasDateError
       ? "border-red-500 focus:border-red-600 focus:ring-red-500/15"
       : "border-border focus:border-primary focus:ring-primary/15 hover:border-sky-bright"
@@ -273,34 +272,35 @@ export default function AgeCalculator() {
     <section
       id="calculadora"
       data-cta="calculadora"
-      className="relative w-full scroll-mt-24 overflow-hidden bg-paper py-12 sm:py-16"
+      className="relative w-full scroll-mt-24 overflow-hidden border-b border-border bg-surface-sunk/60 py-16 sm:py-20"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Contenedor Bento amplio en celeste suave */}
-        <div className="rounded-[2.25rem] border-2 border-border bg-surface-sunk/65 p-5 sm:p-8 lg:p-10">
-          <div className="mb-6 max-w-3xl sm:mb-8" data-reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-primary shadow-2xs">
-              <Sparkles className="h-3.5 w-3.5 text-action-hover" aria-hidden="true" />
-              <span>Calculadora de Nivel {admissionCutoff.year}</span>
-            </div>
+        <div>
+          <div className="mb-8 max-w-3xl" data-reveal>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+              Calculadora de nivel {admissionCutoff.year}
+            </p>
 
-            <h2 className="mt-3 font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">
               ¿Qué nivel le corresponde a tu hijo?
             </h2>
 
             <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
               Ingresa su fecha de nacimiento para verificar su nivel según el
               corte oficial al{" "}
-              <strong className="text-ink">{admissionCutoff.label}</strong>.
+              <strong className="font-semibold text-ink">
+                {admissionCutoff.label}
+              </strong>
+              .
             </p>
           </div>
 
-          <div className="grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-6">
+          <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
             {/* Panel de entrada */}
             <form
               noValidate
               onSubmit={handleSubmit}
-              className="min-w-0 w-full rounded-[1.75rem] border-2 border-border bg-surface p-5 shadow-[0_6px_0_#bae6fd] sm:p-7 lg:col-span-5"
+              className="min-w-0 w-full rounded-2xl border border-border bg-surface p-5 sm:p-7 lg:col-span-5"
             >
               <fieldset
                 aria-invalid={hasDateError}
@@ -311,7 +311,7 @@ export default function AgeCalculator() {
                 <legend className="sr-only">Fecha de nacimiento</legend>
 
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface-warm text-ink ring-2 ring-action-line">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface-warm text-ink ring-1 ring-action-line">
                     <Calendar className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
@@ -461,7 +461,7 @@ export default function AgeCalculator() {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex min-h-12 items-center justify-center rounded-2xl border-2 border-border bg-paper px-3.5 text-xs font-extrabold text-muted transition-colors hover:border-primary hover:text-ink cursor-pointer"
+                    className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border bg-paper px-3.5 text-xs font-semibold text-muted transition-colors hover:border-primary hover:text-ink cursor-pointer"
                     title="Limpiar fecha"
                   >
                     Limpiar
@@ -485,7 +485,7 @@ export default function AgeCalculator() {
               className="min-w-0 w-full scroll-mt-4 lg:col-span-7"
             >
               {!result ? (
-                <div className="min-w-0 rounded-[1.75rem] border-2 border-border bg-surface p-6 sm:p-7">
+                <div className="min-w-0 rounded-2xl border border-border bg-surface p-6 sm:p-7">
                   <span className="inline-flex rounded-full bg-surface-warm px-3 py-1 text-xs font-extrabold text-ink ring-1 ring-action-line">
                     ¿Cómo funciona el corte?
                   </span>
@@ -501,7 +501,7 @@ export default function AgeCalculator() {
                   </p>
 
                   <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-2xl border-2 border-sky-bright/70 bg-surface-sunk/65 p-4">
+                    <div className="rounded-xl border border-border bg-surface-sunk/60 p-4">
                       <span className="inline-flex rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-extrabold text-primary">
                         Antes del 31 de marzo
                       </span>
@@ -514,7 +514,7 @@ export default function AgeCalculator() {
                       </p>
                     </div>
 
-                    <div className="rounded-2xl border-2 border-action-line bg-surface-warm/75 p-4">
+                    <div className="rounded-xl border border-action-line/80 bg-surface-warm/70 p-4">
                       <span className="inline-flex rounded-full bg-surface px-2.5 py-0.5 text-[11px] font-extrabold text-ink">
                         Después del 31 de marzo
                       </span>
@@ -543,14 +543,14 @@ export default function AgeCalculator() {
                   </div>
                 </div>
               ) : (
-                <div className="animate-fade-up relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[1.75rem] border-2 border-primary/40 bg-surface p-5 shadow-[0_8px_0_#bae6fd] sm:p-7">
+                <div className="animate-fade-up relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-primary/35 bg-surface p-5 shadow-xs sm:p-7">
                   <div className="mb-4 flex min-w-0 items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
                       <div
                         className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${
                           result.status === "eligible"
-                            ? "bg-primary text-white shadow-[0_3px_0_#082f49]"
-                            : "bg-surface-warm text-ink ring-2 ring-action-line"
+                            ? "bg-primary text-white"
+                            : "bg-surface-warm text-ink ring-1 ring-action-line"
                         }`}
                       >
                         <result.icon className="h-6 w-6" />
@@ -598,7 +598,7 @@ export default function AgeCalculator() {
                     </span>
                   </a>
 
-                  <div className="mb-4 flex items-center justify-between rounded-2xl border-2 border-border bg-surface-sunk/70 p-4">
+                  <div className="mb-4 flex items-center justify-between rounded-xl border border-border bg-surface-sunk/60 p-4">
                     <div>
                       <p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-primary">
                         Edad al {admissionCutoff.label}
@@ -666,7 +666,7 @@ export default function AgeCalculator() {
                   <div className="mt-5 flex flex-col gap-2 sm:flex-row">
                     <Link
                       href={contactPrefillHref}
-                      className="group flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-border bg-surface-sunk/60 px-4 py-2.5 text-center text-xs font-extrabold text-primary transition-colors hover:border-primary hover:bg-surface-sunk sm:text-sm"
+                      className="group flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface-sunk/60 px-4 py-2.5 text-center text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-surface-sunk sm:text-sm"
                     >
                       <span>Formulario con estos datos</span>
                       <ArrowRight
@@ -677,7 +677,7 @@ export default function AgeCalculator() {
                     {result.status === "eligible" && (
                       <Link
                         href="/sedes"
-                        className="group flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-border bg-surface px-4 py-2.5 text-center text-xs font-bold text-ink transition-colors hover:border-primary hover:text-primary sm:text-sm"
+                        className="group flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2.5 text-center text-xs font-semibold text-ink transition-colors hover:border-primary hover:text-primary sm:text-sm"
                       >
                         <span>Ver fotos y sedes</span>
                         <ArrowRight

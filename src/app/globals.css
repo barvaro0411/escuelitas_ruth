@@ -1,41 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  /* ── Dirección visual: Bento Cálido & Ilustrado · Escuelitas Ruth ─────
-     Fiel a los colores reales de la escuela y su logo:
-     Crema soleado, celeste cielo confiable y amarillo alegre táctil. */
+  /* ── Identidad Escuelitas Ruth: Postal Nórdica Luminosa ────────────── */
 
-  /* Neutros cálidos y luminosos */
-  --paper: #fffdf7; /* fondo crema muy suave inspirado en el logo */
-  --surface: #ffffff; /* tarjetas Bento nítidas */
-  --surface-sunk: #eaf6ff; /* celeste aireado para bloques y secciones */
-  --surface-warm: #fef9dc; /* amarillo mantequilla suave para bloques cálidos */
-  --ink: #0f2942; /* tinta azul marino cálida de alto contraste */
-  --muted: #466079; /* texto secundario legible (WCAG AA sobre blanco/crema) */
-  --border: #cbe6f9; /* bordes celeste cielo suaves */
+  /* Superficies claras y limpias */
+  --paper: #f7fafd;
+  --surface: #ffffff;
+  --surface-sunk: #eaf3fb;
+  --surface-warm: #fef9e7;
+  --ink: #0e2a47;
+  --muted: #466380;
+  --border: #d8e6f2;
 
-  /* Celeste & Azul institucional (Delantales, muros y logo) */
-  --primary: #0369a1; /* Azul celeste institucional WCAG AA */
-  --primary-dark: #0c4a6e; /* Azul marino profundo y cálido */
-  --sky-bright: #38bdf8; /* Celeste alegre para acentos y marcos */
+  /* Azul institucional luminoso */
+  --primary: #155799;
+  --primary-dark: #0e2a47;
+  --sky-bright: #38bdf8;
+  --accent: #155799;
 
-  /* Acento institucional */
-  --accent: #0369a1;
-
-  /* Amarillo escolar de marca: Acción, sol y alegría */
-  --action: #facc15; /* Amarillo sol vibrante */
-  --action-hover: #f5b800; /* Amarillo cálido al interactuar */
-  --action-ink: #0f2942; /* Texto oscuro de máximo contraste */
-  --accent-on-dark: #fde047; /* Amarillo luminoso sobre fondos oscuros */
-  --action-tint: #fffceb; /* crema soleado */
-  --action-soft: #fef3c7; /* ámbar mantequilla */
-  --action-line: #fcd34d; /* filete dorado suave */
+  /* Amarillo escolar (acción principal) */
+  --action: #f5c01a;
+  --action-hover: #e5b112;
+  --action-ink: #14202b;
+  --accent-on-dark: #fde68a;
+  --action-tint: #fef9e7;
+  --action-soft: #f9efc9;
+  --action-line: #ead596;
 
   /* Semántico */
   --danger: #b91c1c;
 
-  --font-fredoka: "Fredoka", "Nunito", ui-rounded, sans-serif;
-  --font-nunito: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display-face: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-body-face: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme inline {
@@ -60,19 +56,19 @@
   --color-action-soft: var(--action-soft);
   --color-action-line: var(--action-line);
   --color-danger: var(--danger);
-  --font-sans: var(--font-nunito);
-  --font-display: var(--font-fredoka);
+  --font-sans: var(--font-body-face);
+  --font-display: var(--font-display-face);
 }
 
-/* ===== Base & Custom Scrollbar ===== */
+/* ===== Base & Scrollbar ===== */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
 }
 
 ::-webkit-scrollbar-track {
@@ -80,10 +76,9 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #7dd3fc;
+  background: #b9cedf;
   border-radius: 9999px;
   border: 2px solid var(--paper);
-  transition: background-color 0.25s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -92,19 +87,19 @@ html {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #7dd3fc var(--paper);
+  scrollbar-color: #b9cedf var(--paper);
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family:
-    var(--font-nunito), "Nunito", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-body-face), "DM Sans", ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 
+/* ===== Visibilidad de temas estacionales ===== */
 .fiestas-only,
 .navidad-only {
   display: none !important;
@@ -118,56 +113,41 @@ html[data-navidad="true"] .navidad-only {
   display: contents !important;
 }
 
+html[data-navidad="true"] .non-navidad-only {
+  display: none !important;
+}
+
+.christmas-snow-canvas {
+  display: none;
+}
+
+html[data-navidad="true"] .christmas-snow-canvas {
+  display: block;
+}
+
 html[data-fiestas-patrias="true"] .fiestas-hero {
-  padding-top: 9.5rem;
+  padding-top: 8.5rem;
 }
 
 @media (min-width: 640px) {
   html[data-fiestas-patrias="true"] .fiestas-hero {
-    padding-top: 10.5rem;
+    padding-top: 9.5rem;
   }
 }
 
-html[data-navidad="true"] .seasonal-page-offset {
-  padding-top: 7.25rem;
+/* ===== Portada luminosa (cielo de invierno en Navidad, celeste suave todo el año) ===== */
+.hero-postal-surface {
+  background: linear-gradient(180deg, #ebf4fc 0%, #f7fafd 100%);
 }
 
-@media (min-width: 640px) {
-  html[data-navidad="true"] .seasonal-page-offset {
-    padding-top: 8rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  html[data-navidad="true"] .seasonal-page-offset {
-    padding-top: 7.75rem;
-  }
-}
-
-/* Sutil atmósfera navideña en barra de desplazamiento y acentos */
-html[data-navidad="true"] ::-webkit-scrollbar-thumb {
-  background: #15803d;
-}
-
-html[data-navidad="true"] ::-webkit-scrollbar-thumb:hover {
-  background: #b91c1c;
-}
-
-html[data-navidad="true"] .footer-accent-bar {
-  background-image: linear-gradient(
-    90deg,
-    #15803d 0%,
-    #b91c1c 35%,
-    #facc15 50%,
-    #b91c1c 65%,
-    #15803d 100%
-  );
+html[data-navidad="true"] .hero-postal-surface {
+  background: linear-gradient(180deg, #c9e2f7 0%, #e4f1fc 48%, #f7fafd 100%);
 }
 
 :where(a, button, input, select, textarea):focus-visible {
-  outline: 3px solid #ffffff !important;
+  outline: 2px solid #ffffff !important;
   outline-offset: 2px;
-  box-shadow: 0 0 0 6px var(--primary) !important;
+  box-shadow: 0 0 0 5px var(--primary) !important;
 }
 
 h1,
@@ -176,208 +156,134 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-fredoka), "Fredoka", "Nunito", sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display-face), "Outfit", ui-sans-serif, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
-/* ===== Destacador cálido tipo marcador escolar ===== */
+/* Énfasis limpio sin recuadro tipo resaltador artificial */
 .marker-yellow {
-  position: relative;
-  display: inline-block;
-  z-index: 0;
-  padding-inline: 0.22em;
+  color: var(--primary);
+  text-decoration-line: underline;
+  text-decoration-color: var(--action);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
 }
 
-.marker-yellow::before {
-  content: "";
-  position: absolute;
-  inset: 0.12em -0.04em 0.04em;
-  z-index: -1;
-  border-radius: 0.35em 0.5em 0.3em 0.45em;
-  background: #fef08a;
-  transform: rotate(-0.8deg);
-}
-
-/* ===== Superficie Bento cálida ===== */
-.bento-tile {
-  border-radius: 1.75rem;
+/* ===== Tarjetas y botones limpios (sin sombras 3D de bloque) ===== */
+.bento-tile,
+.card-interactive {
+  border-radius: 1rem;
   transition:
-    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.2s ease;
-}
-
-.bento-tile:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 18px 34px -14px rgba(12, 74, 110, 0.14),
-    0 4px 10px -4px rgba(15, 41, 66, 0.05);
-}
-
-.bento-frame-sky {
-  box-shadow: 0 8px 0 #bae6fd;
-}
-
-.bento-frame-yellow {
-  box-shadow: 0 8px 0 #fde047;
-}
-
-/* ===== Botones táctiles (reemplazan el brillo SaaS genérico) ===== */
-.btn-action-glow {
-  position: relative;
-  transition:
-    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.18s ease;
-  box-shadow: 0 4px 0 #ca8a04;
-}
-
-.btn-action-glow:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 0 #ca8a04;
-}
-
-.btn-action-glow:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #ca8a04;
-}
-
-.btn-primary-glow {
-  position: relative;
-  transition:
-    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.18s ease;
-  box-shadow: 0 4px 0 #082f49;
-}
-
-.btn-primary-glow:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 0 #082f49;
-}
-
-.btn-primary-glow:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #082f49;
-}
-
-.btn-soft-tactile {
-  transition:
-    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.18s ease,
-    background-color 0.18s ease;
-  box-shadow: 0 3px 0 #bae6fd;
-}
-
-.btn-soft-tactile:hover {
-  transform: translateY(-1.5px);
-  box-shadow: 0 5px 0 #7dd3fc;
-}
-
-.btn-soft-tactile:active {
-  transform: translateY(1.5px);
-  box-shadow: 0 1px 0 #bae6fd;
-}
-
-.btn-instagram {
-  transition:
-    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.2s ease,
     border-color 0.2s ease;
 }
 
-.btn-instagram:hover {
-  transform: translateY(-2px);
-  border-color: rgba(236, 72, 153, 0.55);
-  background-image: linear-gradient(
-    135deg,
-    rgba(131, 58, 180, 0.94),
-    rgba(253, 29, 29, 0.94),
-    rgba(252, 176, 69, 0.94)
-  );
-  color: #ffffff !important;
-  box-shadow: 0 6px 16px -4px rgba(225, 48, 108, 0.4);
-}
-
-.btn-instagram:hover svg {
-  color: #ffffff !important;
-}
-
-.card-interactive {
-  transition:
-    transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.2s ease;
-}
-
+.bento-tile:hover,
 .card-interactive:hover {
-  transform: translateY(-4px);
-  border-color: #7dd3fc;
-  box-shadow:
-    0 18px 34px -14px rgba(12, 74, 110, 0.14),
-    0 4px 10px -4px rgba(15, 41, 66, 0.05);
+  border-color: #b7d2e6;
+  box-shadow: 0 12px 28px -18px rgba(12, 45, 72, 0.22);
 }
 
-/* ===== Animaciones personalizadas & Scroll Reveal ===== */
+.btn-action-glow {
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.15s ease;
+  box-shadow: 0 1px 2px rgba(15, 37, 55, 0.12);
+}
+
+.btn-action-glow:hover {
+  box-shadow: 0 6px 16px -6px rgba(180, 128, 0, 0.35);
+}
+
+.btn-action-glow:active {
+  transform: translateY(1px);
+}
+
+.btn-primary-glow {
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.15s ease;
+  box-shadow: 0 1px 2px rgba(12, 45, 72, 0.18);
+}
+
+.btn-primary-glow:hover {
+  box-shadow: 0 6px 16px -6px rgba(3, 105, 161, 0.36);
+}
+
+.btn-primary-glow:active {
+  transform: translateY(1px);
+}
+
+.btn-soft-tactile {
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.btn-instagram {
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn-instagram:hover {
+  border-color: rgba(219, 39, 119, 0.45);
+  background-color: #fdf2f8;
+  color: #be185d;
+}
+
+/* ===== Scroll Reveal discreto ===== */
 .js [data-reveal],
 .js [data-reveal-group] > * {
   opacity: 0;
-  transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 22px), 0)
-    scale(var(--reveal-scale, 1));
+  transform: translate3d(var(--reveal-x, 0), var(--reveal-y, 14px), 0);
   transition:
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
 }
 
 .js [data-reveal="left"] {
   @variant lg {
-    --reveal-x: -24px;
+    --reveal-x: -16px;
     --reveal-y: 0;
   }
 }
 
 .js [data-reveal="right"] {
   @variant lg {
-    --reveal-x: 24px;
+    --reveal-x: 16px;
     --reveal-y: 0;
   }
-}
-
-.js [data-reveal="zoom"] {
-  --reveal-y: 14px;
-  --reveal-scale: 0.97;
 }
 
 .js [data-reveal].is-revealed,
 .js [data-reveal-group].is-revealed > * {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  will-change: auto;
+  transform: translate3d(0, 0, 0);
 }
 
 .js [data-reveal-group] > *:nth-child(2) {
-  --reveal-delay: 80ms;
+  --reveal-delay: 60ms;
 }
 .js [data-reveal-group] > *:nth-child(3) {
-  --reveal-delay: 160ms;
+  --reveal-delay: 120ms;
 }
 .js [data-reveal-group] > *:nth-child(4) {
-  --reveal-delay: 240ms;
+  --reveal-delay: 180ms;
 }
-.js [data-reveal-group] > *:nth-child(5) {
-  --reveal-delay: 320ms;
-}
-.js [data-reveal-group] > *:nth-child(n + 6) {
-  --reveal-delay: 380ms;
+.js [data-reveal-group] > *:nth-child(n + 5) {
+  --reveal-delay: 220ms;
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -386,20 +292,7 @@ h6 {
 }
 
 .animate-fade-up {
-  animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-delay-100 {
-  animation-delay: 100ms;
-}
-.animate-delay-200 {
-  animation-delay: 200ms;
-}
-.animate-delay-300 {
-  animation-delay: 300ms;
-}
-.animate-delay-400 {
-  animation-delay: 400ms;
+  animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* ===== Decoración estacional Fiestas Patrias ===== */
@@ -499,135 +392,14 @@ h6 {
   pointer-events: none !important;
 }
 
-/* ===== Decoración estacional Navidad ===== */
-@keyframes christmas-twinkle {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-    filter: drop-shadow(0 0 5px var(--bulb-glow, rgba(250, 204, 21, 0.75)));
-  }
-  50% {
-    opacity: 0.58;
-    transform: scale(0.92);
-    filter: drop-shadow(0 0 1px var(--bulb-glow, rgba(250, 204, 21, 0.35)));
-  }
-}
-
-@keyframes christmas-sway {
-  0%,
-  100% {
-    transform: rotate(-1.4deg);
-  }
-  50% {
-    transform: rotate(1.4deg);
-  }
-}
-
-@keyframes christmas-snow-fall {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -6vh, 0) rotate(0deg);
-  }
-  10% {
-    opacity: var(--snow-opacity);
-  }
-  55% {
-    opacity: var(--snow-opacity);
-    transform: translate3d(var(--snow-mid-drift), 52vh, 0)
-      rotate(var(--snow-mid-rotation));
-  }
-  88% {
-    opacity: calc(var(--snow-opacity) * 0.55);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--snow-drift), 108vh, 0)
-      rotate(var(--snow-rotation));
-  }
-}
-
-.christmas-bulb {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: christmas-twinkle 2.8s ease-in-out infinite;
-}
-
-.christmas-ornament-sway {
-  transform-box: fill-box;
-  transform-origin: top center;
-  animation: christmas-sway 4.8s ease-in-out infinite;
-}
-
-.christmas-falling-decorations {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  width: 100vw;
-  height: 100dvh;
-  overflow: hidden;
-  pointer-events: none;
-  contain: strict;
-}
-
-.christmas-falling-item {
-  position: absolute;
-  top: -2.5rem;
-  display: block;
-  opacity: 0;
-  pointer-events: none !important;
-  filter: drop-shadow(0 1px 2px rgb(12 74 110 / 0.16));
-  animation: christmas-snow-fall var(--snow-duration) linear var(--snow-delay)
-    infinite;
-  will-change: transform, opacity;
-}
-
-.christmas-falling-item svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none !important;
-}
-
 @media (max-width: 639px) {
-  .fiestas-falling-item.fiestas-falling-desktop,
-  .christmas-falling-item.christmas-falling-desktop {
+  .fiestas-falling-item.fiestas-falling-desktop {
     display: none;
   }
-
-  .fiestas-falling-item,
-  .christmas-falling-item {
-    filter: drop-shadow(0 1px 1px rgb(39 50 70 / 0.08));
-  }
-
-  .christmas-falling-decorations {
-    opacity: 0.58;
-  }
-}
-
-/* ===== Patrones suaves de fondo ===== */
-.dot-pattern {
-  background-image: radial-gradient(
-    rgba(3, 105, 161, 0.12) 1.5px,
-    transparent 1.5px
-  );
-  background-size: 24px 24px;
-}
-
-.dot-pattern-amber {
-  background-image: radial-gradient(
-    rgba(202, 138, 4, 0.15) 1.5px,
-    transparent 1.5px
-  );
-  background-size: 22px 22px;
 }
 
 .matricula-band {
-  background: linear-gradient(
-    180deg,
-    var(--action-tint) 0%,
-    var(--action-soft) 100%
-  );
+  background-color: var(--action-tint);
 }
 
 /* Espacio inferior para barra móvil fija */
@@ -643,8 +415,8 @@ h6 {
 
 @media (prefers-reduced-motion: reduce), (update: slow) {
   .fiestas-falling-decorations,
-  .christmas-falling-decorations {
-    display: none;
+  .christmas-snow-canvas {
+    display: none !important;
   }
 }
 
@@ -665,18 +437,7 @@ h6 {
   .animate-fade-up,
   .fiestas-bunting-flag,
   .fiestas-kite,
-  .fiestas-handkerchief,
-  .christmas-bulb,
-  .christmas-ornament-sway {
+  .fiestas-handkerchief {
     animation: none !important;
-  }
-
-  .btn-action-glow:hover,
-  .btn-primary-glow:hover,
-  .btn-soft-tactile:hover,
-  .btn-instagram:hover,
-  .card-interactive:hover,
-  .bento-tile:hover {
-    transform: none !important;
   }
 }

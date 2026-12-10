@@ -32,8 +32,8 @@ export default function WhatsAppButton() {
       }`}
     >
       {showTooltip && !tooltipDismissed && isVisible && (
-        <div className="pointer-events-auto flex items-center gap-2 rounded-full border-2 border-border bg-surface/98 px-4 py-2 shadow-md backdrop-blur-md animate-fade-up">
-          <span className="text-xs font-extrabold text-ink">
+        <div className="pointer-events-auto flex items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2 shadow-md animate-fade-up">
+          <span className="text-xs font-semibold text-ink">
             ¿Dudas de matrícula? Escríbenos
           </span>
           <button
@@ -43,7 +43,7 @@ export default function WhatsAppButton() {
               setTooltipDismissed(true);
             }}
             aria-label="Cerrar aviso de WhatsApp"
-            className="rounded-full p-1 text-muted transition-colors hover:bg-surface-sunk hover:text-ink cursor-pointer"
+            className="rounded-md p-1 text-muted transition-colors hover:bg-surface-sunk hover:text-ink cursor-pointer"
           >
             <X size={13} />
           </button>
@@ -57,11 +57,11 @@ export default function WhatsAppButton() {
         aria-label="Abrir WhatsApp para consultar disponibilidad 2027"
         aria-hidden={!isVisible}
         tabIndex={isVisible ? 0 : -1}
-        className={`flex h-14 w-14 items-center justify-center rounded-full bg-[#22c55e] text-white shadow-[0_4px_0_#15803d] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#16a34a] hover:shadow-[0_6px_0_#15803d] active:translate-y-0.5 active:shadow-[0_1px_0_#15803d] ${
+        className={`flex h-13 w-13 items-center justify-center rounded-full bg-[#16a34a] text-white shadow-lg transition-colors duration-200 hover:bg-[#15803d] ${
           isVisible ? "pointer-events-auto" : "pointer-events-none"
         }`}
       >
-        <MessageCircle size={25} aria-hidden="true" />
+        <MessageCircle size={23} aria-hidden="true" />
       </a>
     </div>
   );

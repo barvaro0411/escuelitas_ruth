@@ -36,8 +36,8 @@ const teamAreasData: TeamArea[] = [
       "Plan de Apoyo Individualizado y seguimiento continuo",
     ],
     icon: MessageCircle,
-    cardTone: "border-sky-bright/70 bg-surface-sunk shadow-[0_6px_0_#bae6fd]",
-    iconBg: "bg-primary text-white shadow-[0_3px_0_#082f49]",
+    cardTone: "border-border bg-surface-sunk",
+    iconBg: "bg-primary text-white",
   },
   {
     title: "Educación Diferencial",
@@ -51,8 +51,8 @@ const teamAreasData: TeamArea[] = [
       "Grupos reducidos por sala para mayor dedicación",
     ],
     icon: GraduationCap,
-    cardTone: "border-action-line bg-surface-warm shadow-[0_6px_0_#fde047]",
-    iconBg: "bg-action text-action-ink shadow-[0_3px_0_#ca8a04]",
+    cardTone: "border-action-line bg-surface-warm",
+    iconBg: "bg-action text-action-ink",
   },
   {
     title: "Asistentes de Aula",
@@ -66,8 +66,8 @@ const teamAreasData: TeamArea[] = [
       "Supervisión atenta en patios techados de juegos",
     ],
     icon: Heart,
-    cardTone: "border-border bg-surface shadow-[0_6px_0_#cbe6f9]",
-    iconBg: "bg-surface-sunk text-primary ring-2 ring-border",
+    cardTone: "border-border bg-surface",
+    iconBg: "bg-surface-sunk text-primary ring-1 ring-border",
   },
   {
     title: "Dirección y Convivencia",
@@ -81,8 +81,8 @@ const teamAreasData: TeamArea[] = [
       "Gestión transparente de matrículas y cupos",
     ],
     icon: Users,
-    cardTone: "border-action-line/80 bg-surface shadow-[0_6px_0_#fde047]",
-    iconBg: "bg-surface-warm text-ink ring-2 ring-action-line",
+    cardTone: "border-action-line/80 bg-surface",
+    iconBg: "bg-surface-warm text-ink ring-1 ring-action-line",
   },
 ];
 
@@ -112,7 +112,7 @@ export default function TeamSection() {
         </div>
 
         {/* Tarjeta Bento resumen de equidad entre sedes */}
-        <div className="mt-8 rounded-[2.25rem] border-2 border-border bg-surface-sunk/65 p-6 sm:p-8 lg:p-9">
+        <div className="mt-8 rounded-2xl border border-border bg-surface-sunk/65 p-6 sm:p-8 lg:p-9">
           <div className="flex flex-col items-start justify-between gap-6 border-b border-border pb-7 md:flex-row md:items-center">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-extrabold text-primary ring-1 ring-border">
@@ -130,7 +130,7 @@ export default function TeamSection() {
             </div>
 
             <div className="flex w-full shrink-0 flex-col gap-3 sm:flex-row md:w-auto md:flex-col">
-              <div className="rounded-2xl border-2 border-border bg-surface px-4 py-3.5">
+              <div className="rounded-2xl border border-border bg-surface px-4 py-3.5">
                 <div className="flex items-center gap-2 text-xs font-extrabold text-primary">
                   <Building2 className="h-4 w-4" aria-hidden="true" />
                   <span>Sede Vascongados 4314</span>
@@ -140,7 +140,7 @@ export default function TeamSection() {
                   RBD 26106-8 · Conchalí
                 </p>
               </div>
-              <div className="rounded-2xl border-2 border-action-line bg-surface-warm px-4 py-3.5">
+              <div className="rounded-2xl border border-action-line bg-surface-warm px-4 py-3.5">
                 <div className="flex items-center gap-2 text-xs font-extrabold text-ink">
                   <Building2 className="h-4 w-4 text-primary" aria-hidden="true" />
                   <span>Sede Gral. Gambino 4613</span>
@@ -155,7 +155,7 @@ export default function TeamSection() {
 
           <div className="mt-7 grid gap-5 sm:grid-cols-3">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-surface text-primary ring-2 ring-border">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-surface text-primary ring-1 ring-border">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
@@ -169,7 +169,7 @@ export default function TeamSection() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-action text-action-ink shadow-[0_2px_0_#ca8a04]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-action text-action-ink">
                 <Smile className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
@@ -183,7 +183,7 @@ export default function TeamSection() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-[0_2px_0_#082f49]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary text-white">
                 <Heart className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
@@ -208,7 +208,7 @@ export default function TeamSection() {
             return (
               <article
                 key={area.title}
-                className={`bento-tile flex flex-col justify-between border-2 p-6 ${area.cardTone}`}
+                className={`bento-tile flex flex-col justify-between border p-6 ${area.cardTone}`}
               >
                 <div>
                   <div className="mb-4 flex items-center justify-between gap-2">
